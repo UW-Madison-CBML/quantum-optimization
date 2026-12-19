@@ -1,0 +1,46 @@
+000 (10074946.000.000) 2026-12-19 13:45:12 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10074946.000.000) 2026-12-19 13:45:17 Started transferring input files
+	Transferring to host: <128.105.68.141:9618?addrs=[2607-f388-2200-100-b226-28ff-fe24-f732]-9618+128.105.68.141-9618&alias=gpu2001.chtc.wisc.edu&noUDP&sock=slot2_1_2101360_f7c4_30888>
+...
+040 (10074946.000.000) 2026-12-19 13:45:18 Finished transferring input files
+...
+001 (10074946.000.000) 2026-12-19 13:45:27 Job executing on host: <128.105.68.141:9618?addrs=[2607-f388-2200-100-b226-28ff-fe24-f732]-9618+128.105.68.141-9618&alias=gpu2001.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_1@gpu2001.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_ddc1c098 }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_1105095/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_ddc1c098 = [ Id = "GPU-ddc1c098"; Vendor = "NVIDIA"; Capability = 6.0; DeviceName = "Tesla P100-PCIE-16GB"; DeviceUuid = "ddc1c098-16dd-3c4e-0463-5888fb3af09c"; ECCEnabled = true; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:3B:00.0"; GlobalMemoryMb = 16269; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10074946.000.000) 2026-12-19 13:48:27 Image size of job updated: 630
+	630  -  MemoryUsage of job (MB)
+	645552  -  ResidentSetSize of job (KB)
+...
+040 (10074946.000.000) 2026-12-19 13:48:27 Started transferring output files
+...
+040 (10074946.000.000) 2026-12-19 13:48:27 Finished transferring output files
+...
+004 (10074946.000.000) 2026-12-19 13:48:27 Job was evicted. Code 1023 Subcode 0
+	(0) CPU times
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+	148008  -  Run Bytes Sent By Job
+	56092588  -  Run Bytes Received By Job
+	Reason: via condor_rm (by user blazimy)
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :     0           4         4 
+	   Disk (KB)            : 55011    20971520  20971520 
+	   GPUs                 :     0.01        1         1 "GPU-ddc1c098"
+	   GpusMemory (MB)      :   117                       
+	   IoHeavy              :                           0 
+	   Memory (MB)          :   630       16384     16384 
+	   TimeExecute (s)      :   172                       
+	   TimeSlotBusy (s)     :   190                       
+...
+009 (10074946.000.000) 2026-12-19 13:48:27 Job was aborted.
+	via condor_rm (by user blazimy)
+...
