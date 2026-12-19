@@ -1,9 +1,9 @@
 universe = container
 container_image = docker://barkailazimy/bvae_qevo:latest
 
-executable = chtc/run_train.sh
+executable = CHTC/run_train.sh
 
-transfer_input_files = train.py, src, data
+transfer_input_files = execute_train.py, src, data
 
 should_transfer_files = YES
 when_to_transfer_output = ON_EXIT_OR_EVICT

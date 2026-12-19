@@ -29,7 +29,6 @@ test_dataloader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False,
 
 encoder = MaterialBinaryVAEEncoder(
     num_elements=100,
-    in_dim=64,
     hidden_dim=64,
     latent_bits=K_BITS,
     num_gaussians=32,
