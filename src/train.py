@@ -170,7 +170,6 @@ def evaluate_binary_vae(
     evaluated_structs = 0
 
     for batch in test_dataloader:
-        h = batch["h"].to(device)
         pos = batch["pos"].to(device)
         edge_index = batch["edge_index"].to(device)
         edge_dist = batch["edge_dist"].to(device)
@@ -271,7 +270,7 @@ def calibrate_encoder_bn(model: nn.Module, dataloader: DataLoader, device: torch
     model.train()
     for batch in dataloader:
         model(
-            batch["h"].to(device),
+            batch["atom_types"].to(device),
             batch["pos"].to(device),
             batch["edge_index"].to(device),
             batch["edge_dist"].to(device),
@@ -288,7 +287,7 @@ def evaluate_bit_health(model: nn.Module, dataloader: DataLoader, device: torch.
     all_z = []
     for batch in dataloader:
         out = model(
-            batch["h"].to(device),
+            batch["atom_types"].to(device),
             batch["pos"].to(device),
             batch["edge_index"].to(device),
             batch["edge_dist"].to(device),
