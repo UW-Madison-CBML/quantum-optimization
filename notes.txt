@@ -1,0 +1,28 @@
+
+
+parameters for V5 model
+
+encoder = CarbonBinaryVAEEncoder(
+    in_dim=1,
+    hidden_dim=64,
+    latent_bits=K_BITS,
+    num_gaussians=32,
+    cutoff=5.0
+)
+decoder = CarbonCrystalDecoder(
+    latent_bits=K_BITS,
+    max_atoms=MAX_ATOMS,
+    hidden_dim=64
+)
+test_VAE = FullBinaryVAE(encoder, decoder)
+
+# 1. Load the outer checkpoint dictionary
+checkpoint = torch.load(
+    "./vae_checkpoints/binary_vae_epoch_80.pt",
+    weights_only=True,
+    map_location=torch.device("cpu")
+)
+
+# 2. Extract only the model weights
+test_VAE.load_state_dict(checkpoint["model_state_dict"])
+\

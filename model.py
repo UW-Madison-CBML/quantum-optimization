@@ -7,6 +7,7 @@ import numpy as np
 from pymatgen.core import Lattice, Structure
 from torch.utils.data import Dataset, DataLoader
 from pymatgen.analysis.structure_matcher import StructureMatcher
+from scipy.optimize import linear_sum_assignment
 
 def cif_to_periodic_graph(cif_str: str, radius: float = 5.0, max_num_nbr: int = 12):
     """
@@ -228,6 +229,66 @@ class FullBinaryVAE(nn.Module):
             "discrete_z": discrete_z
         }
 
+def lattice_params_to_matrix(lat: torch.Tensor) -> torch.Tensor:
+    """
+    Converts [a, b, c, alpha, beta, gamma] (in Å and degrees) into a 3x3 row-vector
+    lattice matrix so fractional differences convert cleanly to Cartesian Ångströms.
+    """
+    a, b, c = lat[0], lat[1], lat[2]
+    deg2rad = torch.pi / 180.0
+    alpha, beta, gamma = lat[3] * deg2rad, lat[4] * deg2rad, lat[5] * deg2rad
+
+    cos_a, cos_b, cos_g = torch.cos(alpha), torch.cos(beta), torch.cos(gamma)
+    sin_g = torch.clamp(torch.sin(gamma), min=1e-6)
+
+    va = torch.stack([a, torch.zeros_like(a), torch.zeros_like(a)])
+    vb = torch.stack([b * cos_g, b * sin_g, torch.zeros_like(b)])
+    cx = c * cos_b
+    cy = c * (cos_a - cos_b * cos_g) / sin_g
+    cz = torch.sqrt(torch.clamp(c**2 - cx**2 - cy**2, min=1e-8))
+    vc = torch.stack([cx, cy, cz])
+
+    return torch.stack([va, vb, vc], dim=0)  # [3, 3]
+
+
+def periodic_hungarian_coord_loss(
+    pred_coords: torch.Tensor,
+    target_coords: torch.Tensor,
+    target_lattice: torch.Tensor,
+    num_target_atoms: torch.Tensor
+) -> torch.Tensor:
+    """
+    Translation-invariant (origin-aligned), permutation-invariant (1-to-1 Hungarian),
+    and metric-aware (Cartesian Å) periodic coordinate loss.
+    """
+    batch_size = pred_coords.size(0)
+    total_loss = 0.0
+
+    for b in range(batch_size):
+        n = num_target_atoms[b].item()
+        pred_b = pred_coords[b, :n, :]       # [N, 3]
+        target_b = target_coords[b, :n, :]   # [N, 3]
+        lat_mat = lattice_params_to_matrix(target_lattice[b])  # [3, 3]
+
+        # Test aligning each predicted atom k to target atom 0 to remove periodic origin shift
+        pred_anchored = pred_b.unsqueeze(0) - pred_b.unsqueeze(1)        # [N_anchors, N_pred, 3]
+        target_anchored = target_b - target_b[0:1]                       # [N_target, 3]
+
+        diff = pred_anchored.unsqueeze(2) - target_anchored.unsqueeze(0).unsqueeze(1)
+        diff = diff - torch.round(diff)                                  # Periodic wrap [-0.5, 0.5]
+        cart_diff = torch.matmul(diff, lat_mat)                          # Real Ångström vectors
+        dists = torch.sqrt((cart_diff ** 2).sum(dim=-1) + 1e-8)          # [N_anchors, N_pred, N_target]
+
+        # Pick best origin anchor via fast Chamfer score, then solve exact 1-to-1 assignment
+        anchor_scores = dists.min(dim=2)[0].mean(dim=1) + dists.min(dim=1)[0].mean(dim=1)
+        best_anchor = torch.argmin(anchor_scores)
+        best_dist_matrix = dists[best_anchor]                            # [N, N]
+
+        row_ind, col_ind = linear_sum_assignment(best_dist_matrix.detach().cpu().numpy())
+        total_loss += best_dist_matrix[row_ind, col_ind].mean()
+
+    return total_loss / batch_size
+
 class BinaryVAELoss(nn.Module):
     def __init__(self, w_lattice: float = 10.0, w_mask: float = 1.0, w_coord: float = 2.0, beta: float = 0.5):
         super().__init__()
@@ -334,7 +395,8 @@ class InfoMaxBinaryVAELoss(nn.Module):
             target_mask[b, :num_target_atoms[b]] = 1.0
         loss_mask = F.binary_cross_entropy_with_logits(pred_mask_logits, target_mask)
 
-        loss_coord = self.periodic_chamfer_frac(pred_coords, target_coords, num_target_atoms)
+        # loss_coord = self.periodic_chamfer_frac(pred_coords, target_coords, num_target_atoms)
+        loss_coord = periodic_hungarian_coord_loss(pred_coords, target_coords, target_lattice, num_target_atoms)
         loss_mi = self.mutual_info_regularizer(encoder_logits) if encoder_logits.size(0) > 1 else torch.tensor(0.0, device=pred_lattice.device)
 
         loss_recon = self.w_lattice * loss_lattice + self.w_mask * loss_mask + self.w_coord * loss_coord

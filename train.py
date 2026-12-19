@@ -6,9 +6,13 @@ import pandas as pd
 import numpy as np
 import os
 from pymatgen.core import Structure
+from tqdm import tqdm
+from pymatgen.core import Structure, Lattice
+from pymatgen.analysis.structure_matcher import StructureMatcher
 
 def parse_cif_for_vae(cif_str: str, radius: float = 5.0, max_num_nbr: int = 12, max_atoms: int = 24):
     struct = Structure.from_str(cif_str, fmt="cif")
+    struct = struct.get_reduced_structure()
     
     lat = struct.lattice
     target_lattice = torch.tensor(
@@ -50,18 +54,34 @@ def parse_cif_for_vae(cif_str: str, radius: float = 5.0, max_num_nbr: int = 12, 
     }
 
 class CIFDataset(Dataset):
-    def __init__(self, df: pd.DataFrame, cif_col: str = 'cif', radius: float = 5.0, max_atoms: int = 24):
-        self.df = df
-        self.cif_col = cif_col
-        self.radius = radius
-        self.max_atoms = max_atoms
+    def __init__(
+        self,
+        df: pd.DataFrame,
+        cif_col: str = 'cif',
+        radius: float = 5.0,
+        max_num_nbr: int = 12,
+        max_atoms: int = 24,
+        show_progress: bool = True
+    ):
+        self.cached_graphs = []
+        cif_series = df[cif_col].tolist()
+        iterator = tqdm(cif_series, desc="Pre-caching crystal graphs") if show_progress else cif_series
+
+        for cif_str in iterator:
+            self.cached_graphs.append(
+                parse_cif_for_vae(
+                    cif_str,
+                    radius=radius,
+                    max_num_nbr=max_num_nbr,
+                    max_atoms=max_atoms
+                )
+            )
 
     def __len__(self):
-        return len(self.df)
+        return len(self.cached_graphs)
 
     def __getitem__(self, idx):
-        cif_str = self.df[self.cif_col].iloc[idx]
-        return parse_cif_for_vae(cif_str, radius=self.radius, max_atoms=self.max_atoms)
+        return self.cached_graphs[idx]
 
 def collate_vae_batch(batch):
     batch_h, batch_pos, batch_edge_index, batch_edge_dist, batch_idx = [], [], [], [], []
@@ -91,37 +111,306 @@ def collate_vae_batch(batch):
         "target_coords": torch.cat(target_coords, dim=0),
         "num_target_atoms": torch.cat(num_target_atoms, dim=0)
     }
+    
+def decode_to_pymatgen_structure(pred_lattice, pred_coords, pred_mask_logits, threshold: float = 0.5) -> Structure:
+    """Converts single-sample decoder outputs into a Pymatgen Structure of Carbon atoms."""
+    lat = pred_lattice.detach().cpu().numpy()
+    lattice = Lattice.from_parameters(
+        a=float(lat[0]), b=float(lat[1]), c=float(lat[2]),
+        alpha=float(lat[3]), beta=float(lat[4]), gamma=float(lat[5])
+    )
+    probs = torch.sigmoid(pred_mask_logits).detach().cpu()
+    active = probs > threshold
+    if active.sum().item() == 0:
+        active[torch.argmax(probs)] = True  # Guarantee at least 1 atom so Structure is valid
 
+    coords = (pred_coords[active].detach().cpu().numpy()) % 1.0
+    species = ["C"] * len(coords)
+    return Structure(lattice, species, coords)
+
+@torch.no_grad()
+def evaluate_binary_vae(
+    model: nn.Module,
+    criterion: nn.Module,
+    test_dataloader: DataLoader,
+    train_dataloader: DataLoader = None,
+    device: torch.device = None,
+    compute_rms: bool = False,
+    max_rms_samples: int = 200
+) -> dict:
+    """
+    Evaluates FullBinaryVAE on a test DataLoader.
+    If train_dataloader is provided, calibrates encoder BatchNorm stats on train data first
+    so eval() thresholds match current weights without leaking test statistics.
+    """
+    if device is None:
+        device = next(model.parameters()).device
+
+    if train_dataloader is not None:
+        calibrate_encoder_bn(model, train_dataloader, device)
+
+    model.eval()
+    metrics = {
+        "total": 0.0, "recon": 0.0, "lat": 0.0, "mask": 0.0, "coord": 0.0, "kl": 0.0
+    }
+    all_bitstrings = []
+    matcher = StructureMatcher(ltol=0.3, stol=0.5, angle_tol=10.0) if compute_rms else None
+    rms_values = []
+    matched_count = 0
+    evaluated_structs = 0
+
+    for batch in test_dataloader:
+        h = batch["h"].to(device)
+        pos = batch["pos"].to(device)
+        edge_index = batch["edge_index"].to(device)
+        edge_dist = batch["edge_dist"].to(device)
+        batch_idx = batch["batch_idx"].to(device)
+        target_lattice = batch["target_lattice"].to(device)
+        target_coords = batch["target_coords"].to(device)
+        num_target_atoms = batch["num_target_atoms"].to(device)
+
+        outputs = model(
+            h, pos, edge_index, edge_dist,
+            batch_idx=batch_idx,
+            target_lattice=target_lattice,
+            temp=0.1,
+            hard=True
+        )
+
+        _, breakdown = criterion(
+            outputs["pred_lattice"],
+            outputs["pred_coords"],
+            outputs["pred_mask_logits"],
+            outputs["encoder_logits"],
+            target_lattice,
+            target_coords,
+            num_target_atoms
+        )
+
+        metrics["total"] += breakdown["loss_total"]
+        metrics["recon"] += breakdown["loss_recon"]
+        metrics["lat"] += breakdown["loss_lattice"]
+        metrics["mask"] += breakdown["loss_mask"]
+        metrics["coord"] += breakdown["loss_coord"]
+        metrics["kl"] += breakdown["loss_kl"]
+
+        all_bitstrings.append(outputs["discrete_z"].int().cpu())
+
+        # Optional crystallographic StructureMatcher RMS evaluation
+        if compute_rms and evaluated_structs < max_rms_samples:
+            batch_size = target_lattice.size(0)
+            for b in range(batch_size):
+                if evaluated_structs >= max_rms_samples:
+                    break
+                n = num_target_atoms[b].item()
+                t_lat = target_lattice[b].cpu().numpy()
+                orig_struct = Structure(
+                    Lattice.from_parameters(*t_lat),
+                    ["C"] * n,
+                    target_coords[b, :n].cpu().numpy()
+                )
+                recon_struct = decode_to_pymatgen_structure(
+                    outputs["pred_lattice"][b],
+                    outputs["pred_coords"][b],
+                    outputs["pred_mask_logits"][b]
+                )
+                rms_res = matcher.get_rms_dist(orig_struct, recon_struct)
+                if rms_res is not None:
+                    matched_count += 1
+                    rms_values.append(rms_res[0])
+                evaluated_structs += 1
+
+    num_batches = max(1, len(test_dataloader))
+    for k in metrics:
+        metrics[k] /= num_batches
+
+    z_all = torch.cat(all_bitstrings, dim=0)
+    unique_codes = len(set(map(tuple, z_all.tolist())))
+    bit_rates = z_all.float().mean(dim=0)
+    active_bits = ((bit_rates >= 0.05) & (bit_rates <= 0.95)).sum().item()
+
+    metrics["unique_bitstrings"] = unique_codes
+    metrics["total_samples"] = z_all.size(0)
+    metrics["active_bits"] = active_bits
+    metrics["total_bits"] = z_all.size(1)
+
+    if compute_rms and evaluated_structs > 0:
+        metrics["match_rate"] = matched_count / evaluated_structs
+        metrics["mean_rms"] = float(sum(rms_values) / len(rms_values)) if rms_values else float("nan")
+
+    return metrics
+
+@torch.no_grad()
+def calibrate_encoder_bn(model: nn.Module, dataloader: DataLoader, device: torch.device):
+    """Computes exact dataset-wide mean and variance for bit_bn."""
+    bn = model.encoder.bit_bn
+    old_momentum = bn.momentum
+    bn.reset_running_stats()
+    bn.momentum = None  # Cumulative moving average = exact dataset mean/var
+
+    model.train()
+    for batch in dataloader:
+        model(
+            batch["h"].to(device),
+            batch["pos"].to(device),
+            batch["edge_index"].to(device),
+            batch["edge_dist"].to(device),
+            batch_idx=batch["batch_idx"].to(device),
+            target_lattice=batch["target_lattice"].to(device),
+        )
+
+    bn.momentum = old_momentum
+    model.eval()
+
+@torch.no_grad()
+def evaluate_bit_health(model: nn.Module, dataloader: DataLoader, device: torch.device):
+    model.eval()
+    all_z = []
+    for batch in dataloader:
+        out = model(
+            batch["h"].to(device),
+            batch["pos"].to(device),
+            batch["edge_index"].to(device),
+            batch["edge_dist"].to(device),
+            batch_idx=batch["batch_idx"].to(device),
+            target_lattice=batch["target_lattice"].to(device),
+        )
+        all_z.append(out["discrete_z"].int().cpu())
+
+    z = torch.cat(all_z, dim=0)  # [N_total, 32]
+    unique_count = len(set(map(tuple, z.tolist())))
+    bit_rates = z.float().mean(dim=0)
+    dead_bits = ((bit_rates < 0.05) | (bit_rates > 0.95)).sum().item()
+
+    print(f"Dataset-wide unique bitstrings: {unique_count} / {z.size(0)}")
+    print(f"Dead/saturated bits (<5% or >95%): {dead_bits} / {z.size(1)}")
+    print("Per-bit activation rates:", bit_rates.round(decimals=2).tolist())
+
+# def train_binary_vae_pipeline(
+#     model: nn.Module,
+#     criterion: nn.Module,
+#     dataloader: DataLoader,
+#     num_epochs: int = 50,
+#     lr: float = 1e-3,
+#     beta_max: float = 0.1,
+#     warmup_epochs: int = 10,
+#     save_every: int = 5,
+#     checkpoint_dir: str = "./checkpoints"
+# ):
+#     os.makedirs(checkpoint_dir, exist_ok=True)
+#     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
+#     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+#     model.to(device)
+
+#     temp_start = 1.0
+#     temp_min = 0.1
+
+#     print(f"=== Training Binary VAE on Device: {device} ===")
+
+#     for epoch in range(1, num_epochs + 1):
+#         model.train()
+        
+#         # 1. Temperature Annealing: High tau (smooth gradients) -> Low tau (discrete bits)
+#         # current_temp = max(temp_min, temp_start * (0.95 ** (epoch - 1)))
+#         current_temp = max(0.2, 1.0 * (0.97 ** (epoch - 1)))
+        
+#         # 2. Beta KL Warm-Up: Linear ramp to prevent bit collapse in early epochs
+#         current_beta = beta_max * min(1.0, epoch / max(1, warmup_epochs))
+#         criterion.beta = current_beta
+
+#         epoch_metrics = {
+#             "total": 0.0, "recon": 0.0, "lat": 0.0, "mask": 0.0, "coord": 0.0, "kl": 0.0
+#         }
+
+#         for batch in dataloader:
+#             h = batch["h"].to(device)
+#             pos = batch["pos"].to(device)
+#             edge_index = batch["edge_index"].to(device)
+#             edge_dist = batch["edge_dist"].to(device)
+#             batch_idx = batch["batch_idx"].to(device)
+            
+#             target_lattice = batch["target_lattice"].to(device)
+#             target_coords = batch["target_coords"].to(device)
+#             num_target_atoms = batch["num_target_atoms"].to(device)
+
+#             optimizer.zero_grad()
+
+#             outputs = model(
+#                 h, pos, edge_index, edge_dist, batch_idx=batch_idx, temp=current_temp, hard=False, target_lattice=target_lattice
+#             )
+
+#             loss, breakdown = criterion(
+#                 outputs["pred_lattice"],
+#                 outputs["pred_coords"],
+#                 outputs["pred_mask_logits"],
+#                 outputs["encoder_logits"],
+#                 target_lattice,
+#                 target_coords,
+#                 num_target_atoms
+#             )
+
+#             loss.backward()
+            
+#             torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+#             optimizer.step()
+
+#             # Accumulate logs
+#             epoch_metrics["total"] += breakdown["loss_total"]
+#             epoch_metrics["recon"] += breakdown["loss_recon"]
+#             epoch_metrics["lat"] += breakdown["loss_lattice"]
+#             epoch_metrics["mask"] += breakdown["loss_mask"]
+#             epoch_metrics["coord"] += breakdown["loss_coord"]
+#             epoch_metrics["kl"] += breakdown["loss_kl"]
+
+#         # Average metrics per batch
+#         num_batches = len(dataloader)
+#         for k in epoch_metrics:
+#             epoch_metrics[k] /= num_batches
+
+#         print(
+#             f"Epoch [{epoch:02d}/{num_epochs:02d}] | "
+#             f"Loss: {epoch_metrics['total']:.4f} (Rec: {epoch_metrics['recon']:.4f}, KL: {epoch_metrics['kl']:.4f}) | "
+#             f"τ: {current_temp:.3f} | β: {current_beta:.3f}"
+#         )
+
+#         # Save Checkpoint
+#         if epoch % save_every == 0 or epoch == num_epochs:
+#             calibrate_encoder_bn(model, dataloader, device)
+#             checkpoint_path = os.path.join(checkpoint_dir, f"binary_vae_epoch_{epoch}.pt")
+#             torch.save({
+#                 'epoch': epoch,
+#                 'model_state_dict': model.state_dict(),
+#                 'optimizer_state_dict': optimizer.state_dict(),
+#                 'loss': epoch_metrics['total'],
+#                 'temp': current_temp,
+#                 'beta': current_beta
+#             }, checkpoint_path)
+#             print(f" -> Checkpoint saved (calibrated): {checkpoint_path}")
 
 def train_binary_vae_pipeline(
     model: nn.Module,
     criterion: nn.Module,
     dataloader: DataLoader,
-    num_epochs: int = 50,
+    test_dataloader: DataLoader = None,
+    num_epochs: int = 80,
     lr: float = 1e-3,
-    beta_max: float = 0.1,
+    beta_max: float = 0.005,
     warmup_epochs: int = 10,
-    save_every: int = 5,
-    checkpoint_dir: str = "./checkpoints"
+    eval_every: int = 5,
+    save_every: int = 10,
+    checkpoint_dir: str = "./vae_checkpoints"
 ):
     os.makedirs(checkpoint_dir, exist_ok=True)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device)
 
-    temp_start = 1.0
-    temp_min = 0.1
-
+    best_test_recon = float("inf")
     print(f"=== Training Binary VAE on Device: {device} ===")
 
     for epoch in range(1, num_epochs + 1):
         model.train()
-        
-        # 1. Temperature Annealing: High tau (smooth gradients) -> Low tau (discrete bits)
-        # current_temp = max(temp_min, temp_start * (0.95 ** (epoch - 1)))
         current_temp = max(0.2, 1.0 * (0.97 ** (epoch - 1)))
-        
-        # 2. Beta KL Warm-Up: Linear ramp to prevent bit collapse in early epochs
         current_beta = beta_max * min(1.0, epoch / max(1, warmup_epochs))
         criterion.beta = current_beta
 
@@ -135,7 +424,6 @@ def train_binary_vae_pipeline(
             edge_index = batch["edge_index"].to(device)
             edge_dist = batch["edge_dist"].to(device)
             batch_idx = batch["batch_idx"].to(device)
-            
             target_lattice = batch["target_lattice"].to(device)
             target_coords = batch["target_coords"].to(device)
             num_target_atoms = batch["num_target_atoms"].to(device)
@@ -143,7 +431,11 @@ def train_binary_vae_pipeline(
             optimizer.zero_grad()
 
             outputs = model(
-                h, pos, edge_index, edge_dist, batch_idx=batch_idx, temp=current_temp, hard=False, target_lattice=target_lattice
+                h, pos, edge_index, edge_dist,
+                batch_idx=batch_idx,
+                target_lattice=target_lattice,
+                temp=current_temp,
+                hard=True
             )
 
             loss, breakdown = criterion(
@@ -157,11 +449,9 @@ def train_binary_vae_pipeline(
             )
 
             loss.backward()
-            
             torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             optimizer.step()
 
-            # Accumulate logs
             epoch_metrics["total"] += breakdown["loss_total"]
             epoch_metrics["recon"] += breakdown["loss_recon"]
             epoch_metrics["lat"] += breakdown["loss_lattice"]
@@ -169,26 +459,56 @@ def train_binary_vae_pipeline(
             epoch_metrics["coord"] += breakdown["loss_coord"]
             epoch_metrics["kl"] += breakdown["loss_kl"]
 
-        # Average metrics per batch
         num_batches = len(dataloader)
         for k in epoch_metrics:
             epoch_metrics[k] /= num_batches
 
-        print(
+        log_msg = (
             f"Epoch [{epoch:02d}/{num_epochs:02d}] | "
-            f"Loss: {epoch_metrics['total']:.4f} (Rec: {epoch_metrics['recon']:.4f}, KL: {epoch_metrics['kl']:.4f}) | "
-            f"τ: {current_temp:.3f} | β: {current_beta:.3f}"
+            f"Train Loss: {epoch_metrics['total']:.4f} "
+            f"(Rec: {epoch_metrics['recon']:.4f}, Coord: {epoch_metrics['coord']:.3f} Å) | "
+            f"β: {current_beta:.4f}"
         )
 
-        # Save Checkpoint
+        # Periodic evaluation on test_dataloader
+        if test_dataloader is not None and (epoch % eval_every == 0 or epoch == num_epochs):
+            test_metrics = evaluate_binary_vae(
+                model=model,
+                criterion=criterion,
+                test_dataloader=test_dataloader,
+                train_dataloader=dataloader,
+                device=device,
+                compute_rms=(epoch == num_epochs)  # Full StructureMatcher RMS on final epoch
+            )
+            log_msg += (
+                f" || Test Rec: {test_metrics['recon']:.4f} "
+                f"(Coord: {test_metrics['coord']:.3f} Å) | "
+                f"Unique: {test_metrics['unique_bitstrings']}/{test_metrics['total_samples']}"
+            )
+
+            # Save best model based on held-out test reconstruction loss
+            if test_metrics["recon"] < best_test_recon:
+                best_test_recon = test_metrics["recon"]
+                best_path = os.path.join(checkpoint_dir, "best_binary_vae.pt")
+                torch.save({
+                    "epoch": epoch,
+                    "model_state_dict": model.state_dict(),
+                    "optimizer_state_dict": optimizer.state_dict(),
+                    "test_recon": best_test_recon,
+                    "test_metrics": test_metrics
+                }, best_path)
+                log_msg += " [Best Saved]"
+
+        print(log_msg)
+
         if epoch % save_every == 0 or epoch == num_epochs:
+            calibrate_encoder_bn(model, dataloader, device)
             checkpoint_path = os.path.join(checkpoint_dir, f"binary_vae_epoch_{epoch}.pt")
             torch.save({
-                'epoch': epoch,
-                'model_state_dict': model.state_dict(),
-                'optimizer_state_dict': optimizer.state_dict(),
-                'loss': epoch_metrics['total'],
-                'temp': current_temp,
-                'beta': current_beta
+                "epoch": epoch,
+                "model_state_dict": model.state_dict(),
+                "optimizer_state_dict": optimizer.state_dict(),
+                "loss": epoch_metrics["total"],
+                "temp": current_temp,
+                "beta": current_beta
             }, checkpoint_path)
-            print(f" -> Checkpoint saved: {checkpoint_path}")
