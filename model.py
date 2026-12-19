@@ -97,11 +97,14 @@ class EGNNLayer(nn.Module):
         h_out = h + h_new if h.shape == h_new.shape else h_new
         return self.norm(h_out)
 
-class CarbonBinaryVAEEncoder(nn.Module):
-    def __init__(self, in_dim: int = 1, hidden_dim: int = 128, latent_bits: int = 12, num_gaussians: int = 32, cutoff: float = 5.0):
+class MaterialBinaryVAEEncoder(nn.Module):
+    def __init__(self, num_elements: int = 100, hidden_dim: int = 128, latent_bits: int = 12, num_gaussians: int = 32, cutoff: float = 5.0):
         super().__init__()
+        
+        self.atom_emb = nn.Embedding(num_elements, hidden_dim, padding_idx=0)
+        
         self.rbf = GaussianRBF(start=0.0, stop=cutoff, num_gaussians=num_gaussians)
-        self.egnn1 = EGNNLayer(in_dim, hidden_dim, edge_dim=num_gaussians)
+        self.egnn1 = EGNNLayer(hidden_dim, hidden_dim, edge_dim=num_gaussians)
         self.egnn2 = EGNNLayer(hidden_dim, hidden_dim, edge_dim=num_gaussians)
         self.egnn3 = EGNNLayer(hidden_dim, hidden_dim, edge_dim=num_gaussians)
 
@@ -121,7 +124,8 @@ class CarbonBinaryVAEEncoder(nn.Module):
         # Whitens each bit channel across the batch (mean=0, std=1) -> prevents collapse
         self.bit_bn = nn.BatchNorm1d(latent_bits, affine=False)
 
-    def forward(self, h, pos, edge_index, edge_dist, batch_idx=None, target_lattice=None, num_atoms=None, temp: float = 1.0, hard: bool = True):
+    def forward(self, atom_types, pos, edge_index, edge_dist, batch_idx=None, target_lattice=None, num_atoms=None, temp: float = 1.0, hard: bool = True):
+        h = self.atom_emb(atom_types)
         edge_rbf = self.rbf(edge_dist)
         h = self.egnn1(h, pos, edge_index, edge_rbf)
         h = self.egnn2(h, pos, edge_index, edge_rbf)
@@ -179,16 +183,18 @@ class ResidualDecoderBlock(nn.Module):
         return F.silu(x + self.block(x))
 
 
-class CarbonCrystalDecoder(nn.Module):
-    def __init__(self, latent_bits: int = 12, max_atoms: int = 24, hidden_dim: int = 256):
+class MaterialDecoder(nn.Module):
+    def __init__(self, latent_bits: int = 12, max_atoms: int = 24, num_elements: int = 100, hidden_dim: int = 256):
         super().__init__()
         self.max_atoms = max_atoms
+        self.num_elements = num_elements
 
         self.in_proj = nn.Sequential(
             nn.Linear(latent_bits, hidden_dim),
             nn.LayerNorm(hidden_dim),
             nn.SiLU()
         )
+        
         self.res1 = ResidualDecoderBlock(hidden_dim)
         self.res2 = ResidualDecoderBlock(hidden_dim)
         self.res3 = ResidualDecoderBlock(hidden_dim)
@@ -196,6 +202,7 @@ class CarbonCrystalDecoder(nn.Module):
         self.fc_lattice = nn.Linear(hidden_dim, 6)
         self.fc_coords = nn.Linear(hidden_dim, max_atoms * 3)
         self.fc_mask = nn.Linear(hidden_dim, max_atoms)
+        self.fc_types = nn.Linear(hidden_dim, max_atoms * num_elements)
 
     def forward(self, z):
         h = self.res3(self.res2(self.res1(self.in_proj(z))))
@@ -207,24 +214,28 @@ class CarbonCrystalDecoder(nn.Module):
 
         frac_coords = torch.sigmoid(self.fc_coords(h).view(-1, self.max_atoms, 3))
         mask_logits = self.fc_mask(h)
-        return lattice_params, frac_coords, mask_logits
-    
-    
+        
+        type_logits = self.fc_types(h).view(-1, self.max_atoms, self.num_elements)
+        
+        return lattice_params, frac_coords, mask_logits, type_logits
+
+
 class FullBinaryVAE(nn.Module):
     def __init__(self, encoder, decoder):
         super().__init__()
         self.encoder = encoder
         self.decoder = decoder
-
-    def forward(self, h, pos, edge_index, edge_dist, batch_idx=None, target_lattice=None, temp: float = 1.0, hard: bool = True):
+        
+    def forward(self, atom_types, pos, edge_index, edge_dist, batch_idx=None, target_lattice=None, temp: float = 1.0, hard: bool = True):
         discrete_z, enc_logits = self.encoder(
-            h, pos, edge_index, edge_dist, batch_idx=batch_idx, target_lattice=target_lattice, temp=temp, hard=hard
+            atom_types, pos, edge_index, edge_dist, batch_idx=batch_idx, target_lattice=target_lattice, temp=temp, hard=hard
         )
-        pred_lattice, pred_coords, pred_mask_logits = self.decoder(discrete_z)
+        pred_lattice, pred_coords, pred_mask_logits, pred_type_logits = self.decoder(discrete_z)
         return {
             "pred_lattice": pred_lattice,
             "pred_coords": pred_coords,
             "pred_mask_logits": pred_mask_logits,
+            "pred_type_logits": pred_type_logits,
             "encoder_logits": enc_logits,
             "discrete_z": discrete_z
         }
@@ -289,74 +300,138 @@ def periodic_hungarian_coord_loss(
 
     return total_loss / batch_size
 
-class BinaryVAELoss(nn.Module):
-    def __init__(self, w_lattice: float = 10.0, w_mask: float = 1.0, w_coord: float = 2.0, beta: float = 0.5):
-        super().__init__()
-        self.w_lattice = w_lattice
-        self.w_mask = w_mask
-        self.w_coord = w_coord
-        self.beta = beta
 
-    def batch_marginal_kl(self, logits: torch.Tensor) -> torch.Tensor:
-        """
-        Encourages each bit to fire ~50% of the time across the batch while allowing
-        individual crystals to have confident 0 or 1 assignments.
-        """
-        q = torch.sigmoid(logits)
-        q_mean = torch.clamp(q.mean(dim=0), 1e-6, 1.0 - 1e-6)
-        kl = q_mean * torch.log(q_mean / 0.5) + (1.0 - q_mean) * torch.log((1.0 - q_mean) / 0.5)
-        return torch.sum(kl)
+def periodic_hungarian_joint_loss(
+    pred_coords: torch.Tensor,       # [B, max_atoms, 3]
+    pred_type_logits: torch.Tensor,  # [B, max_atoms, num_elements]
+    target_coords: torch.Tensor,     # [B, max_atoms, 3]
+    target_types: torch.Tensor,      # [B, max_atoms] (long, 0 = padding)
+    target_lattice: torch.Tensor,    # [B, 6]
+    num_target_atoms: torch.Tensor,  # [B]
+    type_cost_weight: float = 0.5,   # Weight of type mismatch in the matching cost
+    label_smoothing: float = 0.05
+):
+    batch_size = pred_coords.size(0)
+    device = pred_coords.device
+    
+    total_coord_loss = 0.0
+    total_type_loss = 0.0
 
-    def periodic_chamfer_frac(self, pred_coords: torch.Tensor, target_coords: torch.Tensor, num_target_atoms: torch.Tensor) -> torch.Tensor:
-        batch_size = pred_coords.size(0)
-        total_chamfer = 0.0
+    for b in range(batch_size):
+        n = num_target_atoms[b].item()
+        if n == 0:
+            continue
 
-        for b in range(batch_size):
-            n_atoms = num_target_atoms[b].item()
-            pred_b = pred_coords[b, :n_atoms, :]
-            target_b = target_coords[b, :n_atoms, :]
+        # Slice active slots [n, ...]
+        p_c = pred_coords[b, :n]         # [n, 3]
+        t_c = target_coords[b, :n]       # [n, 3]
+        p_t = pred_type_logits[b, :n]    # [n, num_elements]
+        t_t = target_types[b, :n]        # [n]
 
-            # Periodic minimum-image difference in fractional space [-0.5, 0.5]
-            diff = pred_b.unsqueeze(1) - target_b.unsqueeze(0)
-            diff = diff - torch.round(diff)
-            dist_matrix = torch.sqrt((diff ** 2).sum(dim=-1) + 1e-8)
+        # 1. Pairwise periodic fractional distance matrix [n, n]
+        diff = p_c.unsqueeze(1) - t_c.unsqueeze(0)
+        diff = diff - torch.round(diff)
+        
+        # Approximate Cartesian scaling using lattice lengths (a, b, c)
+        lengths = target_lattice[b, :3].view(1, 1, 3)
+        dist_matrix = torch.sqrt(((diff * lengths) ** 2).sum(dim=-1) + 1e-8)
 
-            total_chamfer += torch.mean(torch.min(dist_matrix, dim=1)[0]) + torch.mean(torch.min(dist_matrix, dim=0)[0])
+        # 2. Pairwise negative log-likelihood (CE) matrix [n, n]
+        # log_probs[i, c] = log P(pred slot i is element c)
+        log_probs = F.log_softmax(p_t, dim=-1)
+        # Gather log prob of each target atom t_t[j] for every predicted slot i
+        ce_matrix = -log_probs[:, t_t]   # [n, n]
 
-        return total_chamfer / batch_size
+        # 3. Run Hungarian matching on combined cost matrix (detached)
+        cost_matrix = (dist_matrix + type_cost_weight * ce_matrix).detach().cpu().numpy()
+        pred_ind, target_ind = linear_sum_assignment(cost_matrix)
 
-    def forward(self, pred_lattice, pred_coords, pred_mask_logits, encoder_logits, target_lattice, target_coords, num_target_atoms):
-        lat_scale = torch.tensor([10.0, 10.0, 10.0, 180.0, 180.0, 180.0], device=pred_lattice.device)
-        loss_lattice = F.mse_loss(pred_lattice / lat_scale, target_lattice / lat_scale)
+        # Convert indices back to tensors on device
+        pred_ind_t = torch.tensor(pred_ind, dtype=torch.long, device=device)
+        target_ind_t = torch.tensor(target_ind, dtype=torch.long, device=device)
 
-        batch_size, max_atoms = pred_mask_logits.shape
-        target_mask = torch.zeros((batch_size, max_atoms), device=pred_lattice.device)
-        for b in range(batch_size):
-            target_mask[b, :num_target_atoms[b]] = 1.0
-        loss_mask = F.binary_cross_entropy_with_logits(pred_mask_logits, target_mask)
+        # 4. Accumulate differentiable losses on the matched pairs
+        matched_dist = dist_matrix[pred_ind_t, target_ind_t]
+        total_coord_loss += matched_dist.mean()
 
-        loss_coord = self.periodic_chamfer_frac(pred_coords, target_coords, num_target_atoms)
-        loss_kl = self.batch_marginal_kl(encoder_logits) if encoder_logits.size(0) > 1 else torch.tensor(0.0, device=pred_lattice.device)
+        matched_type_loss = F.cross_entropy(
+            p_t[pred_ind_t],
+            t_t[target_ind_t],
+            ignore_index=0,
+            label_smoothing=label_smoothing
+        )
+        total_type_loss += matched_type_loss
 
-        loss_recon = self.w_lattice * loss_lattice + self.w_mask * loss_mask + self.w_coord * loss_coord
-        total_loss = loss_recon + self.beta * loss_kl
+    return total_coord_loss / batch_size, total_type_loss / batch_size
+# class BinaryVAELoss(nn.Module):
+#     def __init__(self, w_lattice: float = 10.0, w_mask: float = 1.0, w_coord: float = 2.0, beta: float = 0.5):
+#         super().__init__()
+#         self.w_lattice = w_lattice
+#         self.w_mask = w_mask
+#         self.w_coord = w_coord
+#         self.beta = beta
 
-        return total_loss, {
-            "loss_total": total_loss.item(),
-            "loss_recon": loss_recon.item(),
-            "loss_lattice": loss_lattice.item(),
-            "loss_mask": loss_mask.item(),
-            "loss_coord": loss_coord.item(),
-            "loss_kl": loss_kl.item()
-        }
+#     def batch_marginal_kl(self, logits: torch.Tensor) -> torch.Tensor:
+#         """
+#         Encourages each bit to fire ~50% of the time across the batch while allowing
+#         individual crystals to have confident 0 or 1 assignments.
+#         """
+#         q = torch.sigmoid(logits)
+#         q_mean = torch.clamp(q.mean(dim=0), 1e-6, 1.0 - 1e-6)
+#         kl = q_mean * torch.log(q_mean / 0.5) + (1.0 - q_mean) * torch.log((1.0 - q_mean) / 0.5)
+#         return torch.sum(kl)
 
+#     def periodic_chamfer_frac(self, pred_coords: torch.Tensor, target_coords: torch.Tensor, num_target_atoms: torch.Tensor) -> torch.Tensor:
+#         batch_size = pred_coords.size(0)
+#         total_chamfer = 0.0
+
+#         for b in range(batch_size):
+#             n_atoms = num_target_atoms[b].item()
+#             pred_b = pred_coords[b, :n_atoms, :]
+#             target_b = target_coords[b, :n_atoms, :]
+
+#             # Periodic minimum-image difference in fractional space [-0.5, 0.5]
+#             diff = pred_b.unsqueeze(1) - target_b.unsqueeze(0)
+#             diff = diff - torch.round(diff)
+#             dist_matrix = torch.sqrt((diff ** 2).sum(dim=-1) + 1e-8)
+
+#             total_chamfer += torch.mean(torch.min(dist_matrix, dim=1)[0]) + torch.mean(torch.min(dist_matrix, dim=0)[0])
+
+#         return total_chamfer / batch_size
+
+#     def forward(self, pred_lattice, pred_coords, pred_mask_logits, encoder_logits, target_lattice, target_coords, num_target_atoms):
+#         lat_scale = torch.tensor([10.0, 10.0, 10.0, 180.0, 180.0, 180.0], device=pred_lattice.device)
+#         loss_lattice = F.mse_loss(pred_lattice / lat_scale, target_lattice / lat_scale)
+
+#         batch_size, max_atoms = pred_mask_logits.shape
+#         target_mask = torch.zeros((batch_size, max_atoms), device=pred_lattice.device)
+#         for b in range(batch_size):
+#             target_mask[b, :num_target_atoms[b]] = 1.0
+#         loss_mask = F.binary_cross_entropy_with_logits(pred_mask_logits, target_mask)
+
+#         loss_coord = self.periodic_chamfer_frac(pred_coords, target_coords, num_target_atoms)
+#         loss_kl = self.batch_marginal_kl(encoder_logits) if encoder_logits.size(0) > 1 else torch.tensor(0.0, device=pred_lattice.device)
+
+#         loss_recon = self.w_lattice * loss_lattice + self.w_mask * loss_mask + self.w_coord * loss_coord
+#         total_loss = loss_recon + self.beta * loss_kl
+
+#         return total_loss, {
+#             "loss_total": total_loss.item(),
+#             "loss_recon": loss_recon.item(),
+#             "loss_lattice": loss_lattice.item(),
+#             "loss_mask": loss_mask.item(),
+#             "loss_coord": loss_coord.item(),
+#             "loss_kl": loss_kl.item()
+#         }
 class InfoMaxBinaryVAELoss(nn.Module):
-    def __init__(self, w_lattice: float = 10.0, w_mask: float = 1.0, w_coord: float = 10.0, beta: float = 0.05):
+    def __init__(self, w_lattice: float = 10.0, w_mask: float = 1.0, w_coord: float = 10.0, w_type: float = 2.0, beta: float = 0.05, label_smoothing: float = 0.05):
         super().__init__()
         self.w_lattice = w_lattice
         self.w_mask = w_mask
         self.w_coord = w_coord
+        self.w_type = w_type
         self.beta = beta
+        self.label_smoothing = label_smoothing
 
     def mutual_info_regularizer(self, logits: torch.Tensor) -> torch.Tensor:
         q = torch.clamp(torch.sigmoid(logits), 1e-6, 1.0 - 1e-6)
@@ -385,8 +460,20 @@ class InfoMaxBinaryVAELoss(nn.Module):
             total_chamfer += torch.mean(torch.min(dist_matrix, dim=1)[0]) + torch.mean(torch.min(dist_matrix, dim=0)[0])
         return total_chamfer / batch_size
 
-    def forward(self, pred_lattice, pred_coords, pred_mask_logits, encoder_logits, target_lattice, target_coords, num_target_atoms):
-        lat_scale = torch.tensor([10.0, 10.0, 10.0, 180.0, 180.0, 180.0], device=pred_lattice.device)
+    def forward(
+        self,
+        pred_lattice,
+        pred_coords,
+        pred_mask_logits,
+        pred_type_logits,      # [B, max_atoms, num_elements]
+        encoder_logits,
+        target_lattice,
+        target_coords,
+        target_types,          # [B, max_atoms] (long, 0 = padding)
+        num_target_atoms
+    ):
+        # Updated length scale for MP-20/Perovskites 
+        lat_scale = torch.tensor([20.0, 20.0, 20.0, 180.0, 180.0, 180.0], device=pred_lattice.device)
         loss_lattice = F.mse_loss(pred_lattice / lat_scale, target_lattice / lat_scale)
 
         batch_size, max_atoms = pred_mask_logits.shape
@@ -394,12 +481,33 @@ class InfoMaxBinaryVAELoss(nn.Module):
         for b in range(batch_size):
             target_mask[b, :num_target_atoms[b]] = 1.0
         loss_mask = F.binary_cross_entropy_with_logits(pred_mask_logits, target_mask)
+        
+        loss_type = F.cross_entropy(
+            pred_type_logits.view(-1, pred_type_logits.size(-1)),
+            target_types.view(-1),
+            ignore_index=0,
+            label_smoothing=self.label_smoothing
+        )
 
-        # loss_coord = self.periodic_chamfer_frac(pred_coords, target_coords, num_target_atoms)
-        loss_coord = periodic_hungarian_coord_loss(pred_coords, target_coords, target_lattice, num_target_atoms)
+        loss_coord, loss_type = periodic_hungarian_joint_loss(
+            pred_coords=pred_coords,
+            pred_type_logits=pred_type_logits,
+            target_coords=target_coords,
+            target_types=target_types,
+            target_lattice=target_lattice,
+            num_target_atoms=num_target_atoms,
+            type_cost_weight=0.5,
+            label_smoothing=self.label_smoothing
+        )
+
         loss_mi = self.mutual_info_regularizer(encoder_logits) if encoder_logits.size(0) > 1 else torch.tensor(0.0, device=pred_lattice.device)
 
-        loss_recon = self.w_lattice * loss_lattice + self.w_mask * loss_mask + self.w_coord * loss_coord
+        loss_recon = (
+            self.w_lattice * loss_lattice
+            + self.w_mask * loss_mask
+            + self.w_coord * loss_coord
+            + self.w_type * loss_type
+        )
         total_loss = loss_recon + self.beta * loss_mi
 
         return total_loss, {
@@ -408,6 +516,7 @@ class InfoMaxBinaryVAELoss(nn.Module):
             "loss_lattice": loss_lattice.item(),
             "loss_mask": loss_mask.item(),
             "loss_coord": loss_coord.item(),
+            "loss_type": loss_type.item(),
             "loss_kl": loss_mi.item()
         }
 
