@@ -18,8 +18,18 @@ K_BITS = 32
 MAX_ATOMS = 24
 BATCH_SIZE = 32
 
-train_df = pd.read_csv("./data/MP_20/train.csv")
-test_df = pd.read_csv("./data/MP_20/test.csv")
+carbon_train = pd.read_csv("./data/carbon_24/train.csv").assign(source="carbon_24")
+carbon_test = pd.read_csv("./data/carbon_24/test.csv").assign(source="carbon_24")
+
+mp_train = pd.read_csv("./data/MP_20/train.csv").assign(source="mp_20")
+mp_test = pd.read_csv("./data/MP_20/test.csv").assign(source="mp_20")
+
+perov_train = pd.read_csv("./data/perov_5/train.csv").assign(source="perov_5")
+perov_test = pd.read_csv("./data/perov_5/test.csv").assign(source="perov_5")
+
+train_df = pd.concat([carbon_train, mp_train, perov_train], ignore_index=True)
+test_df = pd.concat([carbon_test, mp_test, perov_test], ignore_index=True)
+train_df = train_df.sample(frac=1.0, random_state=42).reset_index(drop=True)
 
 train_dataset = CIFDataset(train_df, cif_col="cif", radius=5.0, max_num_nbr=12, max_atoms=MAX_ATOMS)
 test_dataset = CIFDataset(test_df, cif_col="cif", radius=5.0, max_num_nbr=12, max_atoms=MAX_ATOMS)
