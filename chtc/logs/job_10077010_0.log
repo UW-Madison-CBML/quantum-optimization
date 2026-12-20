@@ -1,0 +1,53 @@
+000 (10077010.000.000) 2026-12-19 14:03:37 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10077010.000.000) 2026-12-19 14:03:45 Started transferring input files
+	Transferring to host: <128.105.68.168:9618?addrs=[2607-f388-2200-100-b62e-99ff-feb7-2dcb]-9618+128.105.68.168-9618&alias=gpulab2003.chtc.wisc.edu&noUDP&sock=interactive3_1_19081_0a61_29643>
+...
+040 (10077010.000.000) 2026-12-19 14:03:45 Finished transferring input files
+...
+001 (10077010.000.000) 2026-12-19 14:03:45 Job executing on host: <128.105.68.168:9618?addrs=[2607-f388-2200-100-b62e-99ff-feb7-2dcb]-9618+128.105.68.168-9618&alias=gpulab2003.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: interactive3_1@gpulab2003.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_617aab32 }
+	CondorScratchDir = "/var/lib/condor/execute/slot3/dir_2747794/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_617aab32 = [ Id = "GPU-617aab32"; Vendor = "NVIDIA"; Capability = 7.5; DeviceName = "NVIDIA GeForce RTX 2080 Ti"; DeviceUuid = "617aab32-5f65-443c-8910-fed1edb0e508"; ECCEnabled = false; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:DA:00.0"; GlobalMemoryMb = 10823; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10077010.000.000) 2026-12-19 14:03:54 Image size of job updated: 1500
+	0  -  MemoryUsage of job (MB)
+	260  -  ResidentSetSize of job (KB)
+...
+006 (10077010.000.000) 2026-12-19 14:08:55 Image size of job updated: 65400
+	24  -  MemoryUsage of job (MB)
+	24388  -  ResidentSetSize of job (KB)
+...
+006 (10077010.000.000) 2026-12-19 14:13:56 Image size of job updated: 65400
+	1350  -  MemoryUsage of job (MB)
+	1382456  -  ResidentSetSize of job (KB)
+...
+040 (10077010.000.000) 2026-12-19 14:13:56 Started transferring output files
+...
+040 (10077010.000.000) 2026-12-19 14:13:56 Finished transferring output files
+...
+005 (10077010.000.000) 2026-12-19 14:13:56 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 00:04:33, Sys 0 00:00:02  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:04:33, Sys 0 00:00:02  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	24  -  Run Bytes Sent By Job
+	56092572  -  Run Bytes Received By Job
+	24  -  Total Bytes Sent By Job
+	56092572  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :     0.45        4         4 
+	   Disk (KB)            : 54886    20971520  20971520 
+	   GPUs                 :                 1         1 "GPU-617aab32"
+	   IoHeavy              :                           0 
+	   Memory (MB)          :  1350       16384     16384 
+	   TimeExecute (s)      :   611                       
+	   TimeSlotBusy (s)     :   612                       
+...

@@ -1,0 +1,71 @@
+000 (10077284.000.000) 2026-12-19 14:35:25 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10077284.000.000) 2026-12-19 14:35:50 Started transferring input files
+	Transferring to host: <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=slot2_6_512441_cabf_31376>
+...
+040 (10077284.000.000) 2026-12-19 14:35:51 Finished transferring input files
+...
+001 (10077284.000.000) 2026-12-19 14:36:04 Job executing on host: <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_6@bhaskargpu4000.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_bee6bd7c }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_220865/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_bee6bd7c = [ Id = "GPU-bee6bd7c"; Vendor = "NVIDIA"; Capability = 9.0; DeviceName = "NVIDIA H200"; DeviceUuid = "bee6bd7c-a970-67bb-25a5-205d6a595502"; ECCEnabled = true; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:CB:00.0"; GlobalMemoryMb = 143166; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10077284.000.000) 2026-12-19 14:41:04 Image size of job updated: 1660
+	1660  -  MemoryUsage of job (MB)
+	1700556  -  ResidentSetSize of job (KB)
+...
+006 (10077284.000.000) 2026-12-19 14:46:04 Image size of job updated: 1668
+	1668  -  MemoryUsage of job (MB)
+	1708256  -  ResidentSetSize of job (KB)
+...
+006 (10077284.000.000) 2026-12-19 14:51:05 Image size of job updated: 1671
+	1671  -  MemoryUsage of job (MB)
+	1711140  -  ResidentSetSize of job (KB)
+...
+006 (10077284.000.000) 2026-12-19 14:56:05 Image size of job updated: 1672
+	1672  -  MemoryUsage of job (MB)
+	1712160  -  ResidentSetSize of job (KB)
+...
+006 (10077284.000.000) 2026-12-19 15:01:06 Image size of job updated: 1672
+	1672  -  MemoryUsage of job (MB)
+	1712168  -  ResidentSetSize of job (KB)
+...
+006 (10077284.000.000) 2026-12-19 15:06:06 Image size of job updated: 1672
+	1672  -  MemoryUsage of job (MB)
+	1712172  -  ResidentSetSize of job (KB)
+...
+022 (10077284.000.000) 2026-12-19 15:25:30 Job disconnected, attempting to reconnect
+    Local schedd and job shadow died, schedd now running again
+    Trying to reconnect to slot2_6@bhaskargpu4000.chtc.wisc.edu <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=startd>
+...
+023 (10077284.000.000) 2026-12-19 15:29:15 Job reconnected to slot2_6@bhaskargpu4000.chtc.wisc.edu
+    startd address: <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=startd>
+    starter address: <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=slot2_6_512441_cabf_31376>
+...
+006 (10077284.000.000) 2026-12-19 16:48:18 Image size of job updated: 1750
+	1674  -  MemoryUsage of job (MB)
+	1750000  -  ResidentSetSize of job (KB)
+...
+005 (10077284.000.000) 2026-12-19 16:48:19 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 02:10:53, Sys 0 00:00:11  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 02:35:01, Sys 0 00:00:14  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	117230454  -  Run Bytes Sent By Job
+	0  -  Run Bytes Received By Job
+	117230454  -  Total Bytes Sent By Job
+	70839953  -  Total Bytes Received By Job
+	Partitionable Resources :     Usage  Request Allocated 
+	   Cpus                 :      1.00        4         4 
+	   Disk (KB)            : 183916    20971520  20971520 
+	   Memory (MB)          :   1674       16384     16384 
+	   TimeExecute (s)      :   7934                       
+	   TimeSlotBusy (s)     :   7949                       
+...

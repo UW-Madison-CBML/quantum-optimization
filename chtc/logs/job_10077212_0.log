@@ -1,0 +1,50 @@
+000 (10077212.000.000) 2026-12-19 14:15:02 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10077212.000.000) 2026-12-19 14:15:09 Started transferring input files
+	Transferring to host: <128.105.68.166:9618?addrs=[2607-f388-2200-100-b62e-99ff-feb7-2e2d]-9618+128.105.68.166-9618&alias=gpulab2001.chtc.wisc.edu&noUDP&sock=interactive3_1_2595671_c8e9_32666>
+...
+040 (10077212.000.000) 2026-12-19 14:15:09 Finished transferring input files
+...
+001 (10077212.000.000) 2026-12-19 14:15:18 Job executing on host: <128.105.68.166:9618?addrs=[2607-f388-2200-100-b62e-99ff-feb7-2e2d]-9618+128.105.68.166-9618&alias=gpulab2001.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: interactive3_1@gpulab2001.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_ddbde25a }
+	CondorScratchDir = "/var/lib/condor/execute/slot3/dir_2611104/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_ddbde25a = [ Id = "GPU-ddbde25a"; Vendor = "NVIDIA"; Capability = 7.5; DeviceName = "NVIDIA GeForce RTX 2080 Ti"; DeviceUuid = "ddbde25a-1e55-47ba-5b5c-254470a6ec01"; ECCEnabled = false; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:DB:00.0"; GlobalMemoryMb = 10823; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10077212.000.000) 2026-12-19 14:20:19 Image size of job updated: 65400
+	24  -  MemoryUsage of job (MB)
+	24472  -  ResidentSetSize of job (KB)
+...
+006 (10077212.000.000) 2026-12-19 14:24:57 Image size of job updated: 65400
+	1354  -  MemoryUsage of job (MB)
+	1387152  -  ResidentSetSize of job (KB)
+...
+040 (10077212.000.000) 2026-12-19 14:24:57 Started transferring output files
+...
+040 (10077212.000.000) 2026-12-19 14:24:57 Finished transferring output files
+...
+005 (10077212.000.000) 2026-12-19 14:24:57 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 00:05:59, Sys 0 00:00:02  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:05:59, Sys 0 00:00:02  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	10639054  -  Run Bytes Sent By Job
+	56150026  -  Run Bytes Received By Job
+	10639054  -  Total Bytes Sent By Job
+	56150026  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :     0.71        4         4 
+	   Disk (KB)            : 65314    20971520  20971520 
+	   GPUs                 :     0.05        1         1 "GPU-ddbde25a"
+	   GpusMemory (MB)      :  1081                       
+	   IoHeavy              :                           0 
+	   Memory (MB)          :  1354       16384     16384 
+	   TimeExecute (s)      :   511                       
+	   TimeSlotBusy (s)     :   588                       
+...
