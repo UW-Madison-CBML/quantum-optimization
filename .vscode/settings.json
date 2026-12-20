@@ -1,0 +1,7 @@
+{
+    "scm.graph.showIncomingChanges": false,
+    "scm.graph.showOutgoingChanges": false,
+    "gitlens.graph.showCommitMessageBody": false,
+    "gitlens.graph.showAgentAttribution": false,
+    "gitlens.graph.showUpstreamStatus": false
+}

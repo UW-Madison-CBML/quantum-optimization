@@ -39,10 +39,10 @@ test_dataloader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False,
 
 encoder = MaterialBinaryVAEEncoder(
     num_elements=100,
-    hidden_dim=64,
+    hidden_dim=128,
     latent_bits=K_BITS,
     num_gaussians=32,
-    cutoff=5.0
+    cutoff=6.0
 )
 
 decoder = MaterialDecoder(latent_bits=K_BITS, max_atoms=MAX_ATOMS, num_elements=100, hidden_dim=64)
