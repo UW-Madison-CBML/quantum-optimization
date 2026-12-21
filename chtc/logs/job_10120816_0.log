@@ -1,0 +1,94 @@
+000 (10120816.000.000) 2026-12-20 00:02:49 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10120816.000.000) 2026-12-20 00:05:00 Started transferring input files
+	Transferring to host: <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=slot2_6_512441_cabf_32439>
+...
+040 (10120816.000.000) 2026-12-20 00:05:00 Finished transferring input files
+...
+001 (10120816.000.000) 2026-12-20 00:05:00 Job executing on host: <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_6@bhaskargpu4000.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_bee6bd7c }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_644410/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_bee6bd7c = [ Id = "GPU-bee6bd7c"; Vendor = "NVIDIA"; Capability = 9.0; DeviceName = "NVIDIA H200"; DeviceUuid = "bee6bd7c-a970-67bb-25a5-205d6a595502"; ECCEnabled = true; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:CB:00.0"; GlobalMemoryMb = 143166; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10120816.000.000) 2026-12-20 00:05:09 Image size of job updated: 390
+	390  -  MemoryUsage of job (MB)
+	400184  -  ResidentSetSize of job (KB)
+...
+006 (10120816.000.000) 2026-12-20 00:10:10 Image size of job updated: 1685
+	1685  -  MemoryUsage of job (MB)
+	1725448  -  ResidentSetSize of job (KB)
+...
+006 (10120816.000.000) 2026-12-20 00:15:11 Image size of job updated: 1693
+	1693  -  MemoryUsage of job (MB)
+	1733700  -  ResidentSetSize of job (KB)
+...
+006 (10120816.000.000) 2026-12-20 00:20:11 Image size of job updated: 1694
+	1694  -  MemoryUsage of job (MB)
+	1734904  -  ResidentSetSize of job (KB)
+...
+006 (10120816.000.000) 2026-12-20 00:25:12 Image size of job updated: 1694
+	1694  -  MemoryUsage of job (MB)
+	1734956  -  ResidentSetSize of job (KB)
+...
+006 (10120816.000.000) 2026-12-20 00:30:12 Image size of job updated: 1694
+	1694  -  MemoryUsage of job (MB)
+	1734964  -  ResidentSetSize of job (KB)
+...
+006 (10120816.000.000) 2026-12-20 00:35:13 Image size of job updated: 1694
+	1694  -  MemoryUsage of job (MB)
+	1734980  -  ResidentSetSize of job (KB)
+...
+006 (10120816.000.000) 2026-12-20 00:40:13 Image size of job updated: 1694
+	1694  -  MemoryUsage of job (MB)
+	1734988  -  ResidentSetSize of job (KB)
+...
+006 (10120816.000.000) 2026-12-20 00:45:14 Image size of job updated: 1694
+	1694  -  MemoryUsage of job (MB)
+	1734996  -  ResidentSetSize of job (KB)
+...
+006 (10120816.000.000) 2026-12-20 00:55:15 Image size of job updated: 1694
+	1694  -  MemoryUsage of job (MB)
+	1735368  -  ResidentSetSize of job (KB)
+...
+006 (10120816.000.000) 2026-12-20 01:00:16 Image size of job updated: 1695
+	1695  -  MemoryUsage of job (MB)
+	1736036  -  ResidentSetSize of job (KB)
+...
+006 (10120816.000.000) 2026-12-20 02:05:22 Image size of job updated: 1695
+	1695  -  MemoryUsage of job (MB)
+	1736168  -  ResidentSetSize of job (KB)
+...
+006 (10120816.000.000) 2026-12-20 02:16:57 Image size of job updated: 1696
+	1696  -  MemoryUsage of job (MB)
+	1737196  -  ResidentSetSize of job (KB)
+...
+040 (10120816.000.000) 2026-12-20 02:16:57 Started transferring output files
+...
+040 (10120816.000.000) 2026-12-20 02:16:58 Finished transferring output files
+...
+005 (10120816.000.000) 2026-12-20 02:16:58 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 02:11:14, Sys 0 00:00:07  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 02:11:14, Sys 0 00:00:07  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	313670079  -  Run Bytes Sent By Job
+	70839886  -  Run Bytes Received By Job
+	313670079  -  Total Bytes Sent By Job
+	70839886  -  Total Bytes Received By Job
+	Partitionable Resources :     Usage  Request Allocated Assigned
+	   Cpus                 :      1.00        4         4 
+	   Disk (KB)            : 375784    20971520  20971520 
+	   GPUs                 :      0.27        1         1 "GPU-bee6bd7c"
+	   GpusMemory (MB)      :   1494                       
+	   IoHeavy              :                            0 
+	   Memory (MB)          :   1696       16384     16384 
+	   TimeExecute (s)      :   7917                       
+	   TimeSlotBusy (s)     :   7919                       
+...

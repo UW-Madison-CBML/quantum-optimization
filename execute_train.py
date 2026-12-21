@@ -45,7 +45,7 @@ encoder = MaterialBinaryVAEEncoder(
     cutoff=6.0
 )
 
-decoder = MaterialDecoder(latent_bits=K_BITS, max_atoms=MAX_ATOMS, num_elements=100, hidden_dim=64)
+decoder = MaterialDecoder(latent_bits=K_BITS, max_atoms=MAX_ATOMS, num_elements=100, hidden_dim=128)
 full_vae = FullBinaryVAE(encoder, decoder)
 
 # criterion = BinaryVAELoss(w_lattice=1.0, w_mask=1.0, w_coord=5.0, beta=0.1)
