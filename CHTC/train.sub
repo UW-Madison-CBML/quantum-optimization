@@ -1,7 +1,12 @@
+arguments = $(run_name) $(datasets)
+datasets = ./data/carbon_24
+name = default_run
+
 universe = container
 container_image = docker://barkailazimy/bvae_qevo:latest
 
 executable = CHTC/run_train.sh
+arguments = $(run_name) $(datasets)
 
 transfer_input_files = execute_train.py, src, data
 
@@ -10,14 +15,15 @@ when_to_transfer_output = ON_EXIT_OR_EVICT
 
 # Automatically sends back everything inside the checkpoints folder
 transfer_output_files = checkpoints
-
-# Optional: rename the returned folder per job so multiple runs don't overwrite each other
-transfer_output_remaps = "checkpoints = checkpoints_$(Cluster)_$(Process)"
+transfer_output_remaps = "checkpoints = checkpoints_$(run_name)"
 
 # Logs
-output = chtc/logs/job_$(Cluster)_$(Process).out
-error  = chtc/logs/job_$(Cluster)_$(Process).err
-log    = chtc/logs/job_$(Cluster)_$(Process).log
+transfer_output_files = checkpoints
+transfer_output_remaps = "checkpoints = checkpoints_$(run_name)"
+
+output = CHTC/logs/$(run_name).out
+error  = CHTC/logs/$(run_name).err
+log    = CHTC/logs/$(run_name).log
 
 # Hardware requests
 request_cpus = 4

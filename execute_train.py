@@ -12,23 +12,46 @@ from pymatgen.analysis.structure_matcher import StructureMatcher
 from src.train import CIFDataset, collate_vae_batch, train_binary_vae_pipeline, parse_cif_for_vae, evaluate_binary_vae, decode_to_pymatgen_structure
 from src.model import MaterialBinaryVAEEncoder, MaterialDecoder, FullBinaryVAE, InfoMaxBinaryVAELoss
 
+import argparse
+
+parser = argparse.ArgumentParser(description="")
+
+# Optional argument with type conversion and a default
+parser.add_argument("-b", "--bits", type=int, default=32, help="number of bits")
+
+parser.add_argument("-d", "--datasets", nargs="+", required=True, help="datasets to train on")
+
+args = parser.parse_args()
+
 
 # Parameters
 K_BITS = 32
 MAX_ATOMS = 24
 BATCH_SIZE = 32
 
-carbon_train = pd.read_csv("./data/carbon_24/train.csv").assign(source="carbon_24")
-carbon_test = pd.read_csv("./data/carbon_24/test.csv").assign(source="carbon_24")
+# carbon_train = pd.read_csv("./data/carbon_24/train.csv").assign(source="carbon_24")
+# carbon_test = pd.read_csv("./data/carbon_24/test.csv").assign(source="carbon_24")
 
-mp_train = pd.read_csv("./data/MP_20/train.csv").assign(source="mp_20")
-mp_test = pd.read_csv("./data/MP_20/test.csv").assign(source="mp_20")
+# mp_train = pd.read_csv("./data/MP_20/train.csv").assign(source="mp_20")
+# mp_test = pd.read_csv("./data/MP_20/test.csv").assign(source="mp_20")
 
-perov_train = pd.read_csv("./data/perov_5/train.csv").assign(source="perov_5")
-perov_test = pd.read_csv("./data/perov_5/test.csv").assign(source="perov_5")
+# perov_train = pd.read_csv("./data/perov_5/train.csv").assign(source="perov_5")
+# perov_test = pd.read_csv("./data/perov_5/test.csv").assign(source="perov_5")
 
-train_df = pd.concat([carbon_train, mp_train, perov_train], ignore_index=True)
-test_df = pd.concat([carbon_test, mp_test, perov_test], ignore_index=True)
+# train_df = pd.concat([carbon_train, mp_train, perov_train], ignore_index=True)
+# test_df = pd.concat([carbon_test, mp_test, perov_test], ignore_index=True)
+
+datasets_train = []
+datasets_test = []
+
+for dataset in args.datasets:
+    datasets_train.append(pd.read_csv(dataset+"/train.csv"))
+    datasets_test.append(pd.read_csv(dataset+"/test.csv"))
+
+
+train_df = pd.concat(datasets_train, ignore_index=True)
+test_df = pd.concat(datasets_test, ignore_index=True)
+
 train_df = train_df.sample(frac=1.0, random_state=42).reset_index(drop=True)
 
 train_dataset = CIFDataset(train_df, cif_col="cif", radius=5.0, max_num_nbr=12, max_atoms=MAX_ATOMS)
