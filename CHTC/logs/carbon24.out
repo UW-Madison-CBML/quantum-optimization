@@ -1,0 +1,161 @@
+=== Training Binary VAE on Device: cuda ===
+Epoch [01/160] | Train Loss: 2.0629 (Rec: 2.0629, Coord: 1.067 Å, Type: 0.563) | β: 0.0000
+Epoch [02/160] | Train Loss: 1.7386 (Rec: 1.7386, Coord: 1.049 Å, Type: 0.426) | β: 0.0000
+Epoch [03/160] | Train Loss: 1.7275 (Rec: 1.7275, Coord: 1.047 Å, Type: 0.425) | β: 0.0000
+Epoch [04/160] | Train Loss: 1.7214 (Rec: 1.7214, Coord: 1.046 Å, Type: 0.425) | β: 0.0000
+Epoch [05/160] | Train Loss: 1.7115 (Rec: 1.7115, Coord: 1.040 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6986 (Coord: 1.037 Å) | Unique: 574/2030 [Best Saved]
+Epoch [06/160] | Train Loss: 1.7057 (Rec: 1.7057, Coord: 1.035 Å, Type: 0.425) | β: 0.0000
+Epoch [07/160] | Train Loss: 1.7039 (Rec: 1.7039, Coord: 1.032 Å, Type: 0.425) | β: 0.0000
+Epoch [08/160] | Train Loss: 1.6984 (Rec: 1.6984, Coord: 1.030 Å, Type: 0.425) | β: 0.0000
+Epoch [09/160] | Train Loss: 1.6982 (Rec: 1.6982, Coord: 1.030 Å, Type: 0.425) | β: 0.0000
+Epoch [10/160] | Train Loss: 1.6935 (Rec: 1.6935, Coord: 1.027 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6901 (Coord: 1.030 Å) | Unique: 573/2030 [Best Saved]
+Epoch [11/160] | Train Loss: 1.6893 (Rec: 1.6893, Coord: 1.025 Å, Type: 0.425) | β: 0.0000
+Epoch [12/160] | Train Loss: 1.6902 (Rec: 1.6902, Coord: 1.025 Å, Type: 0.425) | β: 0.0000
+Epoch [13/160] | Train Loss: 1.6861 (Rec: 1.6861, Coord: 1.022 Å, Type: 0.425) | β: 0.0000
+Epoch [14/160] | Train Loss: 1.6869 (Rec: 1.6869, Coord: 1.023 Å, Type: 0.425) | β: 0.0000
+Epoch [15/160] | Train Loss: 1.6830 (Rec: 1.6830, Coord: 1.021 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6846 (Coord: 1.033 Å) | Unique: 614/2030 [Best Saved]
+Epoch [16/160] | Train Loss: 1.6817 (Rec: 1.6817, Coord: 1.020 Å, Type: 0.425) | β: 0.0000
+Epoch [17/160] | Train Loss: 1.6810 (Rec: 1.6810, Coord: 1.020 Å, Type: 0.425) | β: 0.0000
+Epoch [18/160] | Train Loss: 1.6786 (Rec: 1.6786, Coord: 1.019 Å, Type: 0.425) | β: 0.0000
+Epoch [19/160] | Train Loss: 1.6750 (Rec: 1.6750, Coord: 1.018 Å, Type: 0.425) | β: 0.0000
+Epoch [20/160] | Train Loss: 1.6756 (Rec: 1.6756, Coord: 1.018 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6779 (Coord: 1.028 Å) | Unique: 597/2030 [Best Saved]
+Epoch [21/160] | Train Loss: 1.6778 (Rec: 1.6778, Coord: 1.018 Å, Type: 0.425) | β: 0.0000
+Epoch [22/160] | Train Loss: 1.6747 (Rec: 1.6747, Coord: 1.017 Å, Type: 0.425) | β: 0.0000
+Epoch [23/160] | Train Loss: 1.6717 (Rec: 1.6717, Coord: 1.015 Å, Type: 0.425) | β: 0.0000
+Epoch [24/160] | Train Loss: 1.6739 (Rec: 1.6739, Coord: 1.015 Å, Type: 0.425) | β: 0.0000
+Epoch [25/160] | Train Loss: 1.6726 (Rec: 1.6726, Coord: 1.015 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6785 (Coord: 1.026 Å) | Unique: 643/2030
+Epoch [26/160] | Train Loss: 1.6716 (Rec: 1.6716, Coord: 1.014 Å, Type: 0.425) | β: 0.0000
+Epoch [27/160] | Train Loss: 1.6695 (Rec: 1.6695, Coord: 1.014 Å, Type: 0.425) | β: 0.0000
+Epoch [28/160] | Train Loss: 1.6697 (Rec: 1.6697, Coord: 1.014 Å, Type: 0.425) | β: 0.0000
+Epoch [29/160] | Train Loss: 1.6656 (Rec: 1.6656, Coord: 1.013 Å, Type: 0.425) | β: 0.0000
+Epoch [30/160] | Train Loss: 1.6666 (Rec: 1.6666, Coord: 1.012 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6753 (Coord: 1.028 Å) | Unique: 683/2030 [Best Saved]
+Epoch [31/160] | Train Loss: 1.6673 (Rec: 1.6673, Coord: 1.012 Å, Type: 0.425) | β: 0.0000
+Epoch [32/160] | Train Loss: 1.6638 (Rec: 1.6638, Coord: 1.010 Å, Type: 0.425) | β: 0.0000
+Epoch [33/160] | Train Loss: 1.6653 (Rec: 1.6653, Coord: 1.011 Å, Type: 0.425) | β: 0.0000
+Epoch [34/160] | Train Loss: 1.6644 (Rec: 1.6644, Coord: 1.010 Å, Type: 0.425) | β: 0.0000
+Epoch [35/160] | Train Loss: 1.6615 (Rec: 1.6615, Coord: 1.010 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6747 (Coord: 1.027 Å) | Unique: 695/2030 [Best Saved]
+Epoch [36/160] | Train Loss: 1.6643 (Rec: 1.6643, Coord: 1.009 Å, Type: 0.425) | β: 0.0000
+Epoch [37/160] | Train Loss: 1.6618 (Rec: 1.6618, Coord: 1.010 Å, Type: 0.425) | β: 0.0000
+Epoch [38/160] | Train Loss: 1.6606 (Rec: 1.6606, Coord: 1.009 Å, Type: 0.425) | β: 0.0000
+Epoch [39/160] | Train Loss: 1.6604 (Rec: 1.6604, Coord: 1.009 Å, Type: 0.425) | β: 0.0000
+Epoch [40/160] | Train Loss: 1.6596 (Rec: 1.6596, Coord: 1.008 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6724 (Coord: 1.027 Å) | Unique: 659/2030 [Best Saved]
+Epoch [41/160] | Train Loss: 1.6595 (Rec: 1.6595, Coord: 1.007 Å, Type: 0.425) | β: 0.0000
+Epoch [42/160] | Train Loss: 1.6569 (Rec: 1.6569, Coord: 1.006 Å, Type: 0.425) | β: 0.0000
+Epoch [43/160] | Train Loss: 1.6573 (Rec: 1.6573, Coord: 1.007 Å, Type: 0.425) | β: 0.0000
+Epoch [44/160] | Train Loss: 1.6579 (Rec: 1.6579, Coord: 1.006 Å, Type: 0.425) | β: 0.0000
+Epoch [45/160] | Train Loss: 1.6586 (Rec: 1.6586, Coord: 1.006 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6696 (Coord: 1.025 Å) | Unique: 683/2030 [Best Saved]
+Epoch [46/160] | Train Loss: 1.6536 (Rec: 1.6536, Coord: 1.005 Å, Type: 0.425) | β: 0.0000
+Epoch [47/160] | Train Loss: 1.6555 (Rec: 1.6555, Coord: 1.004 Å, Type: 0.425) | β: 0.0000
+Epoch [48/160] | Train Loss: 1.6531 (Rec: 1.6531, Coord: 1.004 Å, Type: 0.425) | β: 0.0000
+Epoch [49/160] | Train Loss: 1.6548 (Rec: 1.6548, Coord: 1.004 Å, Type: 0.425) | β: 0.0000
+Epoch [50/160] | Train Loss: 1.6524 (Rec: 1.6524, Coord: 1.003 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6752 (Coord: 1.027 Å) | Unique: 747/2030
+Epoch [51/160] | Train Loss: 1.6548 (Rec: 1.6548, Coord: 1.005 Å, Type: 0.425) | β: 0.0000
+Epoch [52/160] | Train Loss: 1.6542 (Rec: 1.6542, Coord: 1.004 Å, Type: 0.425) | β: 0.0000
+Epoch [53/160] | Train Loss: 1.6515 (Rec: 1.6515, Coord: 1.002 Å, Type: 0.425) | β: 0.0000
+Epoch [54/160] | Train Loss: 1.6511 (Rec: 1.6511, Coord: 1.003 Å, Type: 0.425) | β: 0.0000
+Epoch [55/160] | Train Loss: 1.6503 (Rec: 1.6503, Coord: 1.002 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6738 (Coord: 1.028 Å) | Unique: 721/2030
+Epoch [56/160] | Train Loss: 1.6514 (Rec: 1.6514, Coord: 1.002 Å, Type: 0.425) | β: 0.0000
+Epoch [57/160] | Train Loss: 1.6497 (Rec: 1.6497, Coord: 1.002 Å, Type: 0.425) | β: 0.0000
+Epoch [58/160] | Train Loss: 1.6511 (Rec: 1.6511, Coord: 1.001 Å, Type: 0.425) | β: 0.0000
+Epoch [59/160] | Train Loss: 1.6524 (Rec: 1.6524, Coord: 1.001 Å, Type: 0.425) | β: 0.0000
+Epoch [60/160] | Train Loss: 1.6507 (Rec: 1.6507, Coord: 1.002 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6721 (Coord: 1.028 Å) | Unique: 722/2030
+Epoch [61/160] | Train Loss: 1.6483 (Rec: 1.6483, Coord: 0.999 Å, Type: 0.425) | β: 0.0000
+Epoch [62/160] | Train Loss: 1.6482 (Rec: 1.6482, Coord: 1.001 Å, Type: 0.425) | β: 0.0000
+Epoch [63/160] | Train Loss: 1.6486 (Rec: 1.6486, Coord: 0.999 Å, Type: 0.425) | β: 0.0000
+Epoch [64/160] | Train Loss: 1.6490 (Rec: 1.6490, Coord: 0.999 Å, Type: 0.425) | β: 0.0000
+Epoch [65/160] | Train Loss: 1.6491 (Rec: 1.6491, Coord: 0.999 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6722 (Coord: 1.029 Å) | Unique: 759/2030
+Epoch [66/160] | Train Loss: 1.6487 (Rec: 1.6487, Coord: 0.999 Å, Type: 0.425) | β: 0.0000
+Epoch [67/160] | Train Loss: 1.6449 (Rec: 1.6449, Coord: 0.998 Å, Type: 0.425) | β: 0.0000
+Epoch [68/160] | Train Loss: 1.6459 (Rec: 1.6459, Coord: 0.997 Å, Type: 0.425) | β: 0.0000
+Epoch [69/160] | Train Loss: 1.6473 (Rec: 1.6473, Coord: 0.998 Å, Type: 0.425) | β: 0.0000
+Epoch [70/160] | Train Loss: 1.6482 (Rec: 1.6482, Coord: 0.999 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6741 (Coord: 1.030 Å) | Unique: 750/2030
+Epoch [71/160] | Train Loss: 1.6442 (Rec: 1.6442, Coord: 0.997 Å, Type: 0.425) | β: 0.0000
+Epoch [72/160] | Train Loss: 1.6441 (Rec: 1.6441, Coord: 0.997 Å, Type: 0.425) | β: 0.0000
+Epoch [73/160] | Train Loss: 1.6443 (Rec: 1.6443, Coord: 0.997 Å, Type: 0.425) | β: 0.0000
+Epoch [74/160] | Train Loss: 1.6456 (Rec: 1.6456, Coord: 0.997 Å, Type: 0.425) | β: 0.0000
+Epoch [75/160] | Train Loss: 1.6421 (Rec: 1.6421, Coord: 0.996 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6764 (Coord: 1.032 Å) | Unique: 831/2030
+Epoch [76/160] | Train Loss: 1.6427 (Rec: 1.6427, Coord: 0.996 Å, Type: 0.425) | β: 0.0000
+Epoch [77/160] | Train Loss: 1.6436 (Rec: 1.6436, Coord: 0.996 Å, Type: 0.425) | β: 0.0000
+Epoch [78/160] | Train Loss: 1.6434 (Rec: 1.6434, Coord: 0.995 Å, Type: 0.425) | β: 0.0000
+Epoch [79/160] | Train Loss: 1.6448 (Rec: 1.6448, Coord: 0.996 Å, Type: 0.425) | β: 0.0000
+Epoch [80/160] | Train Loss: 1.6415 (Rec: 1.6415, Coord: 0.995 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6732 (Coord: 1.030 Å) | Unique: 768/2030
+Epoch [81/160] | Train Loss: 1.6426 (Rec: 1.6426, Coord: 0.995 Å, Type: 0.425) | β: 0.0000
+Epoch [82/160] | Train Loss: 1.6416 (Rec: 1.6416, Coord: 0.994 Å, Type: 0.425) | β: 0.0000
+Epoch [83/160] | Train Loss: 1.6397 (Rec: 1.6397, Coord: 0.993 Å, Type: 0.425) | β: 0.0000
+Epoch [84/160] | Train Loss: 1.6410 (Rec: 1.6410, Coord: 0.994 Å, Type: 0.425) | β: 0.0000
+Epoch [85/160] | Train Loss: 1.6406 (Rec: 1.6406, Coord: 0.994 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6732 (Coord: 1.031 Å) | Unique: 795/2030
+Epoch [86/160] | Train Loss: 1.6405 (Rec: 1.6405, Coord: 0.993 Å, Type: 0.425) | β: 0.0000
+Epoch [87/160] | Train Loss: 1.6380 (Rec: 1.6380, Coord: 0.992 Å, Type: 0.425) | β: 0.0000
+Epoch [88/160] | Train Loss: 1.6385 (Rec: 1.6385, Coord: 0.993 Å, Type: 0.425) | β: 0.0000
+Epoch [89/160] | Train Loss: 1.6406 (Rec: 1.6406, Coord: 0.992 Å, Type: 0.425) | β: 0.0000
+Epoch [90/160] | Train Loss: 1.6405 (Rec: 1.6405, Coord: 0.992 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6720 (Coord: 1.029 Å) | Unique: 782/2030
+Epoch [91/160] | Train Loss: 1.6396 (Rec: 1.6396, Coord: 0.992 Å, Type: 0.425) | β: 0.0000
+Epoch [92/160] | Train Loss: 1.6391 (Rec: 1.6391, Coord: 0.992 Å, Type: 0.425) | β: 0.0000
+Epoch [93/160] | Train Loss: 1.6385 (Rec: 1.6385, Coord: 0.992 Å, Type: 0.425) | β: 0.0000
+Epoch [94/160] | Train Loss: 1.6371 (Rec: 1.6371, Coord: 0.992 Å, Type: 0.425) | β: 0.0000
+Epoch [95/160] | Train Loss: 1.6365 (Rec: 1.6365, Coord: 0.991 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6726 (Coord: 1.030 Å) | Unique: 796/2030
+Epoch [96/160] | Train Loss: 1.6375 (Rec: 1.6375, Coord: 0.991 Å, Type: 0.425) | β: 0.0000
+Epoch [97/160] | Train Loss: 1.6365 (Rec: 1.6365, Coord: 0.990 Å, Type: 0.425) | β: 0.0000
+Epoch [98/160] | Train Loss: 1.6381 (Rec: 1.6381, Coord: 0.991 Å, Type: 0.425) | β: 0.0000
+Epoch [99/160] | Train Loss: 1.6353 (Rec: 1.6353, Coord: 0.990 Å, Type: 0.425) | β: 0.0000
+Epoch [100/160] | Train Loss: 1.6348 (Rec: 1.6348, Coord: 0.990 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6743 (Coord: 1.032 Å) | Unique: 798/2030
+Epoch [101/160] | Train Loss: 1.6375 (Rec: 1.6375, Coord: 0.990 Å, Type: 0.425) | β: 0.0000
+Epoch [102/160] | Train Loss: 1.6343 (Rec: 1.6343, Coord: 0.988 Å, Type: 0.425) | β: 0.0000
+Epoch [103/160] | Train Loss: 1.6386 (Rec: 1.6386, Coord: 0.990 Å, Type: 0.425) | β: 0.0000
+Epoch [104/160] | Train Loss: 1.6343 (Rec: 1.6343, Coord: 0.989 Å, Type: 0.425) | β: 0.0000
+Epoch [105/160] | Train Loss: 1.6336 (Rec: 1.6336, Coord: 0.988 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6716 (Coord: 1.029 Å) | Unique: 814/2030
+Epoch [106/160] | Train Loss: 1.6337 (Rec: 1.6337, Coord: 0.988 Å, Type: 0.425) | β: 0.0000
+Epoch [107/160] | Train Loss: 1.6341 (Rec: 1.6341, Coord: 0.989 Å, Type: 0.425) | β: 0.0000
+Epoch [108/160] | Train Loss: 1.6340 (Rec: 1.6340, Coord: 0.989 Å, Type: 0.425) | β: 0.0000
+Epoch [109/160] | Train Loss: 1.6337 (Rec: 1.6337, Coord: 0.988 Å, Type: 0.425) | β: 0.0000
+Epoch [110/160] | Train Loss: 1.6334 (Rec: 1.6334, Coord: 0.988 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6729 (Coord: 1.031 Å) | Unique: 833/2030
+Epoch [111/160] | Train Loss: 1.6328 (Rec: 1.6328, Coord: 0.988 Å, Type: 0.425) | β: 0.0000
+Epoch [112/160] | Train Loss: 1.6305 (Rec: 1.6305, Coord: 0.986 Å, Type: 0.425) | β: 0.0000
+Epoch [113/160] | Train Loss: 1.6321 (Rec: 1.6321, Coord: 0.987 Å, Type: 0.425) | β: 0.0000
+Epoch [114/160] | Train Loss: 1.6312 (Rec: 1.6312, Coord: 0.987 Å, Type: 0.425) | β: 0.0000
+Epoch [115/160] | Train Loss: 1.6305 (Rec: 1.6305, Coord: 0.986 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6731 (Coord: 1.031 Å) | Unique: 828/2030
+Epoch [116/160] | Train Loss: 1.6318 (Rec: 1.6318, Coord: 0.986 Å, Type: 0.425) | β: 0.0000
+Epoch [117/160] | Train Loss: 1.6294 (Rec: 1.6294, Coord: 0.986 Å, Type: 0.425) | β: 0.0000
+Epoch [118/160] | Train Loss: 1.6337 (Rec: 1.6337, Coord: 0.987 Å, Type: 0.425) | β: 0.0000
+Epoch [119/160] | Train Loss: 1.6290 (Rec: 1.6290, Coord: 0.985 Å, Type: 0.425) | β: 0.0000
+Epoch [120/160] | Train Loss: 1.6317 (Rec: 1.6317, Coord: 0.986 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6733 (Coord: 1.031 Å) | Unique: 858/2030
+Epoch [121/160] | Train Loss: 1.6287 (Rec: 1.6287, Coord: 0.985 Å, Type: 0.425) | β: 0.0000
+Epoch [122/160] | Train Loss: 1.6291 (Rec: 1.6291, Coord: 0.985 Å, Type: 0.425) | β: 0.0000
+Epoch [123/160] | Train Loss: 1.6290 (Rec: 1.6290, Coord: 0.984 Å, Type: 0.425) | β: 0.0000
+Epoch [124/160] | Train Loss: 1.6277 (Rec: 1.6277, Coord: 0.984 Å, Type: 0.425) | β: 0.0000
+Epoch [125/160] | Train Loss: 1.6292 (Rec: 1.6292, Coord: 0.984 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6742 (Coord: 1.033 Å) | Unique: 832/2030
+Epoch [126/160] | Train Loss: 1.6274 (Rec: 1.6274, Coord: 0.984 Å, Type: 0.425) | β: 0.0000
+Epoch [127/160] | Train Loss: 1.6283 (Rec: 1.6283, Coord: 0.985 Å, Type: 0.425) | β: 0.0000
+Epoch [128/160] | Train Loss: 1.6271 (Rec: 1.6271, Coord: 0.984 Å, Type: 0.425) | β: 0.0000
+Epoch [129/160] | Train Loss: 1.6303 (Rec: 1.6303, Coord: 0.983 Å, Type: 0.426) | β: 0.0000
+Epoch [130/160] | Train Loss: 1.6281 (Rec: 1.6281, Coord: 0.984 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6808 (Coord: 1.032 Å) | Unique: 832/2030
+Epoch [131/160] | Train Loss: 1.6278 (Rec: 1.6278, Coord: 0.983 Å, Type: 0.425) | β: 0.0000
+Epoch [132/160] | Train Loss: 1.6275 (Rec: 1.6275, Coord: 0.983 Å, Type: 0.425) | β: 0.0000
+Epoch [133/160] | Train Loss: 1.6253 (Rec: 1.6253, Coord: 0.982 Å, Type: 0.425) | β: 0.0000
+Epoch [134/160] | Train Loss: 1.6274 (Rec: 1.6274, Coord: 0.983 Å, Type: 0.425) | β: 0.0000
+Epoch [135/160] | Train Loss: 1.6260 (Rec: 1.6260, Coord: 0.982 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6737 (Coord: 1.033 Å) | Unique: 891/2030
+Epoch [136/160] | Train Loss: 1.6263 (Rec: 1.6263, Coord: 0.981 Å, Type: 0.425) | β: 0.0000
+Epoch [137/160] | Train Loss: 1.6246 (Rec: 1.6246, Coord: 0.981 Å, Type: 0.425) | β: 0.0000
+Epoch [138/160] | Train Loss: 1.6253 (Rec: 1.6253, Coord: 0.981 Å, Type: 0.425) | β: 0.0000
+Epoch [139/160] | Train Loss: 1.6264 (Rec: 1.6264, Coord: 0.982 Å, Type: 0.425) | β: 0.0000
+Epoch [140/160] | Train Loss: 1.6244 (Rec: 1.6244, Coord: 0.981 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6726 (Coord: 1.031 Å) | Unique: 878/2030
+Epoch [141/160] | Train Loss: 1.6239 (Rec: 1.6239, Coord: 0.981 Å, Type: 0.425) | β: 0.0000
+Epoch [142/160] | Train Loss: 1.6220 (Rec: 1.6220, Coord: 0.979 Å, Type: 0.425) | β: 0.0000
+Epoch [143/160] | Train Loss: 1.6226 (Rec: 1.6226, Coord: 0.979 Å, Type: 0.425) | β: 0.0000
+Epoch [144/160] | Train Loss: 1.6241 (Rec: 1.6241, Coord: 0.981 Å, Type: 0.425) | β: 0.0000
+Epoch [145/160] | Train Loss: 1.6240 (Rec: 1.6240, Coord: 0.980 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6729 (Coord: 1.032 Å) | Unique: 891/2030
+Epoch [146/160] | Train Loss: 1.6215 (Rec: 1.6215, Coord: 0.979 Å, Type: 0.425) | β: 0.0000
+Epoch [147/160] | Train Loss: 1.6225 (Rec: 1.6225, Coord: 0.980 Å, Type: 0.425) | β: 0.0000
+Epoch [148/160] | Train Loss: 1.6217 (Rec: 1.6217, Coord: 0.978 Å, Type: 0.425) | β: 0.0000
+Epoch [149/160] | Train Loss: 1.6224 (Rec: 1.6224, Coord: 0.979 Å, Type: 0.425) | β: 0.0000
+Epoch [150/160] | Train Loss: 1.6228 (Rec: 1.6228, Coord: 0.979 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6735 (Coord: 1.032 Å) | Unique: 883/2030
+Epoch [151/160] | Train Loss: 1.6229 (Rec: 1.6229, Coord: 0.979 Å, Type: 0.425) | β: 0.0000
+Epoch [152/160] | Train Loss: 1.6201 (Rec: 1.6201, Coord: 0.977 Å, Type: 0.425) | β: 0.0000
+Epoch [153/160] | Train Loss: 1.6196 (Rec: 1.6196, Coord: 0.977 Å, Type: 0.425) | β: 0.0000
+Epoch [154/160] | Train Loss: 1.6210 (Rec: 1.6210, Coord: 0.978 Å, Type: 0.425) | β: 0.0000
+Epoch [155/160] | Train Loss: 1.6199 (Rec: 1.6199, Coord: 0.977 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6733 (Coord: 1.032 Å) | Unique: 891/2030
+Epoch [156/160] | Train Loss: 1.6191 (Rec: 1.6191, Coord: 0.976 Å, Type: 0.425) | β: 0.0000
+Epoch [157/160] | Train Loss: 1.6177 (Rec: 1.6177, Coord: 0.975 Å, Type: 0.425) | β: 0.0000
+Epoch [158/160] | Train Loss: 1.6184 (Rec: 1.6184, Coord: 0.976 Å, Type: 0.425) | β: 0.0000
+Epoch [159/160] | Train Loss: 1.6187 (Rec: 1.6187, Coord: 0.976 Å, Type: 0.425) | β: 0.0000
+Epoch [160/160] | Train Loss: 1.6187 (Rec: 1.6187, Coord: 0.976 Å, Type: 0.425) | β: 0.0000 || Test Rec: 1.6731 (Coord: 1.032 Å) | Unique: 905/2030

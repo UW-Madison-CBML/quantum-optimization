@@ -114,3 +114,75 @@
 	IoHeavy = 0
 	Memory = 16384
 ...
+006 (10216128.000.000) 2026-12-21 01:31:53 Image size of job updated: 1417
+	1417  -  MemoryUsage of job (MB)
+	1451312  -  ResidentSetSize of job (KB)
+...
+006 (10216128.000.000) 2026-12-21 01:36:54 Image size of job updated: 1423
+	1423  -  MemoryUsage of job (MB)
+	1457776  -  ResidentSetSize of job (KB)
+...
+006 (10216128.000.000) 2026-12-21 01:41:55 Image size of job updated: 1423
+	1423  -  MemoryUsage of job (MB)
+	1457816  -  ResidentSetSize of job (KB)
+...
+006 (10216128.000.000) 2026-12-21 01:46:56 Image size of job updated: 1424
+	1424  -  MemoryUsage of job (MB)
+	1459092  -  ResidentSetSize of job (KB)
+...
+006 (10216128.000.000) 2026-12-21 01:51:57 Image size of job updated: 1425
+	1425  -  MemoryUsage of job (MB)
+	1460120  -  ResidentSetSize of job (KB)
+...
+006 (10216128.000.000) 2026-12-21 01:56:58 Image size of job updated: 1425
+	1425  -  MemoryUsage of job (MB)
+	1460124  -  ResidentSetSize of job (KB)
+...
+006 (10216128.000.000) 2026-12-21 02:07:00 Image size of job updated: 1425
+	1425  -  MemoryUsage of job (MB)
+	1460132  -  ResidentSetSize of job (KB)
+...
+006 (10216128.000.000) 2026-12-21 02:17:03 Image size of job updated: 1425
+	1425  -  MemoryUsage of job (MB)
+	1460136  -  ResidentSetSize of job (KB)
+...
+006 (10216128.000.000) 2026-12-21 02:32:04 Image size of job updated: 1425
+	1425  -  MemoryUsage of job (MB)
+	1460140  -  ResidentSetSize of job (KB)
+...
+006 (10216128.000.000) 2026-12-21 02:42:05 Image size of job updated: 1425
+	1425  -  MemoryUsage of job (MB)
+	1460144  -  ResidentSetSize of job (KB)
+...
+006 (10216128.000.000) 2026-12-21 03:12:10 Image size of job updated: 1425
+	1425  -  MemoryUsage of job (MB)
+	1460148  -  ResidentSetSize of job (KB)
+...
+006 (10216128.000.000) 2026-12-21 03:17:46 Image size of job updated: 1426
+	1426  -  MemoryUsage of job (MB)
+	1461192  -  ResidentSetSize of job (KB)
+...
+040 (10216128.000.000) 2026-12-21 03:17:46 Started transferring output files
+...
+040 (10216128.000.000) 2026-12-21 03:17:46 Finished transferring output files
+...
+005 (10216128.000.000) 2026-12-21 03:17:47 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 01:49:01, Sys 0 00:00:21  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 01:49:01, Sys 0 00:00:21  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	313621379  -  Run Bytes Sent By Job
+	70840626  -  Run Bytes Received By Job
+	313621379  -  Total Bytes Sent By Job
+	70840626  -  Total Bytes Received By Job
+	Partitionable Resources :     Usage  Request Allocated Assigned
+	   Cpus                 :      0           4         4 
+	   Disk (KB)            : 375740    20971520  20971520 
+	   GPUs                 :      0.25        1         1 "GPU-5ce66687"
+	   GpusMemory (MB)      :   1369                       
+	   IoHeavy              :                            0 
+	   Memory (MB)          :   1426       16384     16384 
+	   TimeExecute (s)      :   6653                       
+	   TimeSlotBusy (s)     :   6662                       
+...

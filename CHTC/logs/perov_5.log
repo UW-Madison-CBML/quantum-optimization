@@ -20,3 +20,43 @@
 	310  -  MemoryUsage of job (MB)
 	318304  -  ResidentSetSize of job (KB)
 ...
+006 (10216129.000.000) 2026-12-21 01:32:39 Image size of job updated: 1277
+	1277  -  MemoryUsage of job (MB)
+	1308620  -  ResidentSetSize of job (KB)
+...
+006 (10216129.000.000) 2026-12-21 01:37:40 Image size of job updated: 1277
+	1277  -  MemoryUsage of job (MB)
+	1308632  -  ResidentSetSize of job (KB)
+...
+006 (10216129.000.000) 2026-12-21 01:42:41 Image size of job updated: 1278
+	1278  -  MemoryUsage of job (MB)
+	1308688  -  ResidentSetSize of job (KB)
+...
+006 (10216129.000.000) 2026-12-21 02:00:06 Image size of job updated: 1279
+	1279  -  MemoryUsage of job (MB)
+	1309712  -  ResidentSetSize of job (KB)
+...
+040 (10216129.000.000) 2026-12-21 02:00:06 Started transferring output files
+...
+040 (10216129.000.000) 2026-12-21 02:00:07 Finished transferring output files
+...
+005 (10216129.000.000) 2026-12-21 02:00:08 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 00:32:15, Sys 0 00:00:03  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:32:15, Sys 0 00:00:03  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	313539902  -  Run Bytes Sent By Job
+	70840626  -  Run Bytes Received By Job
+	313539902  -  Total Bytes Sent By Job
+	70840626  -  Total Bytes Received By Job
+	Partitionable Resources :     Usage  Request Allocated Assigned
+	   Cpus                 :      0.99        4         4 
+	   Disk (KB)            : 375656    20971520  20971520 
+	   GPUs                 :      0.28        1         1 "GPU-2b3b464e"
+	   GpusMemory (MB)      :   1452                       
+	   IoHeavy              :                            0 
+	   Memory (MB)          :   1279       16384     16384 
+	   TimeExecute (s)      :   1957                       
+	   TimeSlotBusy (s)     :   1958                       
+...
