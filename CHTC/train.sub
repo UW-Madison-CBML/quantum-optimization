@@ -1,6 +1,11 @@
-arguments = $(run_name) $(datasets)
-datasets = ./data/carbon_24
-name = default_run
+if ! defined run_name
+    run_name = default_run
+endif
+
+if ! defined datasets
+    datasets = ./data/carbon_24
+endif
+
 
 universe = container
 container_image = docker://barkailazimy/bvae_qevo:latest
@@ -17,10 +22,7 @@ when_to_transfer_output = ON_EXIT_OR_EVICT
 transfer_output_files = checkpoints
 transfer_output_remaps = "checkpoints = checkpoints_$(run_name)"
 
-# Logs
-transfer_output_files = checkpoints
-transfer_output_remaps = "checkpoints = checkpoints_$(run_name)"
-
+# logs
 output = CHTC/logs/$(run_name).out
 error  = CHTC/logs/$(run_name).err
 log    = CHTC/logs/$(run_name).log

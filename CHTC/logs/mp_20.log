@@ -1,0 +1,116 @@
+000 (10216124.000.000) 2026-12-21 01:17:17 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10216124.000.000) 2026-12-21 01:17:34 Started transferring input files
+	Transferring to host: <128.105.68.166:9618?addrs=[2607-f388-2200-100-b62e-99ff-feb7-2e2d]-9618+128.105.68.166-9618&alias=gpulab2001.chtc.wisc.edu&noUDP&sock=interactive3_1_2595671_c8e9_37144>
+...
+040 (10216124.000.000) 2026-12-21 01:17:34 Finished transferring input files
+...
+001 (10216124.000.000) 2026-12-21 01:17:34 Job executing on host: <128.105.68.166:9618?addrs=[2607-f388-2200-100-b62e-99ff-feb7-2e2d]-9618+128.105.68.166-9618&alias=gpulab2001.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: interactive3_1@gpulab2001.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_ddbde25a }
+	CondorScratchDir = "/var/lib/condor/execute/slot3/dir_3572317/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_ddbde25a = [ Id = "GPU-ddbde25a"; Vendor = "NVIDIA"; Capability = 7.5; DeviceName = "NVIDIA GeForce RTX 2080 Ti"; DeviceUuid = "ddbde25a-1e55-47ba-5b5c-254470a6ec01"; ECCEnabled = false; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:DB:00.0"; GlobalMemoryMb = 10823; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10216124.000.000) 2026-12-21 01:17:43 Image size of job updated: 1500
+	0  -  MemoryUsage of job (MB)
+	264  -  ResidentSetSize of job (KB)
+...
+000 (10216125.000.000) 2026-12-21 01:20:02 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10216125.000.000) 2026-12-21 01:20:12 Started transferring input files
+	Transferring to host: <128.105.68.168:9618?addrs=[2607-f388-2200-100-b62e-99ff-feb7-2dcb]-9618+128.105.68.168-9618&alias=gpulab2003.chtc.wisc.edu&noUDP&sock=interactive3_1_19081_0a61_33584>
+...
+040 (10216125.000.000) 2026-12-21 01:20:12 Finished transferring input files
+...
+001 (10216125.000.000) 2026-12-21 01:20:18 Job executing on host: <128.105.68.168:9618?addrs=[2607-f388-2200-100-b62e-99ff-feb7-2dcb]-9618+128.105.68.168-9618&alias=gpulab2003.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: interactive3_1@gpulab2003.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_617aab32 }
+	CondorScratchDir = "/var/lib/condor/execute/slot3/dir_3825823/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_617aab32 = [ Id = "GPU-617aab32"; Vendor = "NVIDIA"; Capability = 7.5; DeviceName = "NVIDIA GeForce RTX 2080 Ti"; DeviceUuid = "617aab32-5f65-443c-8910-fed1edb0e508"; ECCEnabled = false; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:DA:00.0"; GlobalMemoryMb = 10823; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10216125.000.000) 2026-12-21 01:20:26 Image size of job updated: 1500
+	0  -  MemoryUsage of job (MB)
+	260  -  ResidentSetSize of job (KB)
+...
+006 (10216124.000.000) 2026-12-21 01:20:35 Image size of job updated: 1500
+	341  -  MemoryUsage of job (MB)
+	350092  -  ResidentSetSize of job (KB)
+...
+040 (10216124.000.000) 2026-12-21 01:20:35 Started transferring output files
+...
+040 (10216124.000.000) 2026-12-21 01:20:35 Finished transferring output files
+...
+005 (10216124.000.000) 2026-12-21 01:20:35 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	0  -  Run Bytes Sent By Job
+	70840626  -  Run Bytes Received By Job
+	0  -  Total Bytes Sent By Job
+	70840626  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :        0        4         4 
+	   Disk (KB)            :    69270 20971520  20971520 
+	   GPUs                 :                 1         1 "GPU-ddbde25a"
+	   IoHeavy              :                           0 
+	   Memory (MB)          :      341    16384     16384 
+	   TimeExecute (s)      :      181                    
+	   TimeSlotBusy (s)     :      182                    
+...
+006 (10216125.000.000) 2026-12-21 01:23:20 Image size of job updated: 1500
+	0  -  MemoryUsage of job (MB)
+	824  -  ResidentSetSize of job (KB)
+...
+040 (10216125.000.000) 2026-12-21 01:23:20 Started transferring output files
+...
+040 (10216125.000.000) 2026-12-21 01:23:20 Finished transferring output files
+...
+005 (10216125.000.000) 2026-12-21 01:23:20 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	24  -  Run Bytes Sent By Job
+	70840626  -  Run Bytes Received By Job
+	24  -  Total Bytes Sent By Job
+	70840626  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :     0.00        4         4 
+	   Disk (KB)            : 69214    20971520  20971520 
+	   GPUs                 :                 1         1 "GPU-617aab32"
+	   IoHeavy              :                           0 
+	   Memory (MB)          :     0       16384     16384 
+	   TimeExecute (s)      :   182                       
+	   TimeSlotBusy (s)     :   188                       
+...
+000 (10216128.000.000) 2026-12-21 01:26:30 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10216128.000.000) 2026-12-21 01:26:44 Started transferring input files
+	Transferring to host: <128.105.68.97:9618?addrs=[2607-f388-2200-100-ac0-ebff-fe99-a130]-9618+128.105.68.97-9618&alias=gpu2005.chtc.wisc.edu&noUDP&sock=slot2_3_2469502_4f7f_35945>
+...
+040 (10216128.000.000) 2026-12-21 01:26:45 Finished transferring input files
+...
+001 (10216128.000.000) 2026-12-21 01:26:53 Job executing on host: <128.105.68.97:9618?addrs=[2607-f388-2200-100-ac0-ebff-fe99-a130]-9618+128.105.68.97-9618&alias=gpu2005.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_3@gpu2005.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_5ce66687 }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_2375020/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_5ce66687 = [ Id = "GPU-5ce66687"; Vendor = "NVIDIA"; Capability = 8.0; DeviceName = "NVIDIA A100-SXM4-80GB"; DeviceUuid = "5ce66687-4f41-8399-b7ac-3295282816bb"; ECCEnabled = true; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:C1:00.0"; GlobalMemoryMb = 81154; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...

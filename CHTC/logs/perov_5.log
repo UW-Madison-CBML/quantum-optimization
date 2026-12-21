@@ -1,0 +1,22 @@
+000 (10216129.000.000) 2026-12-21 01:26:43 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10216129.000.000) 2026-12-21 01:27:29 Started transferring input files
+	Transferring to host: <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=slot2_4_512441_cabf_35484>
+...
+040 (10216129.000.000) 2026-12-21 01:27:29 Finished transferring input files
+...
+001 (10216129.000.000) 2026-12-21 01:27:29 Job executing on host: <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_4@bhaskargpu4000.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_2b3b464e }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_3563155/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_2b3b464e = [ Id = "GPU-2b3b464e"; Vendor = "NVIDIA"; Capability = 9.0; DeviceName = "NVIDIA H200"; DeviceUuid = "2b3b464e-d09b-39af-baea-082ec2b3925f"; ECCEnabled = true; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:9B:00.0"; GlobalMemoryMb = 143166; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10216129.000.000) 2026-12-21 01:27:38 Image size of job updated: 310
+	310  -  MemoryUsage of job (MB)
+	318304  -  ResidentSetSize of job (KB)
+...
