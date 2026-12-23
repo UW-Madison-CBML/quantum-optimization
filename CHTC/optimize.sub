@@ -1,0 +1,32 @@
+if ! defined run_name
+    run_name = default_run
+endif
+
+universe = container
+container_image = docker://barkailazimy/bvae_qevo:latest
+
+executable = CHTC/optimize.sh
+
+transfer_input_files = optimize_material.py, src, saved_models
+
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT_OR_EVICT
+
+# Automatically sends back everything inside the checkpoints folder
+transfer_output_files = results
+transfer_output_remaps = "results = qevo_results/$(run_name)"
+
+# logs
+output = CHTC/logs/$(run_name).out
+error  = CHTC/logs/$(run_name).err
+log    = CHTC/logs/$(run_name).log
+
+# Hardware requests
+request_cpus = 4
+request_memory = 16GB
+request_disk = 20GB
+request_gpus = 1
++WantGPULab = true
++GPUJobLength = "short"
+
+queue
