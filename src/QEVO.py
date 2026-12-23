@@ -27,6 +27,7 @@ import json
 import os
 import time
 from qiskit_algorithms.optimizers import SPSA
+from typing import Callable, Optional, List, Dict, Tuple
 
 class QEVOMaterialOptimizer:
     def __init__(
