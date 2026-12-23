@@ -16,7 +16,7 @@ from src.model import MaterialBinaryVAEEncoder, MaterialDecoder, FullBinaryVAE, 
 from src.SurrogateMaterialEvaluator import MultiPropertyMaterialEvaluator
 
 # load model
-
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # Parameters
 K_BITS = 32
@@ -38,7 +38,7 @@ bvae = FullBinaryVAE(encoder, decoder)
 checkpoint = torch.load(
     "./saved_models/checkpoints_mp_20/best_binary_vae.pt",
     weights_only=True,
-    map_location=torch.device("cpu")
+    map_location=device
 )
 
 # 2. Extract only the model weights
