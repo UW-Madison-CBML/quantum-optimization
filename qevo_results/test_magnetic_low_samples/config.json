@@ -1,0 +1,14 @@
+{
+  "num_qubits": 32,
+  "layers": 3,
+  "max_bond_dim": 64,
+  "maxiter": 2000,
+  "num_samples": 500,
+  "a": 0.15,
+  "c": 0.1,
+  "alpha": 0.602,
+  "gamma": 0.101,
+  "blocking": false,
+  "second_order": false,
+  "seed": 42
+}

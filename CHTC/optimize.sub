@@ -4,6 +4,7 @@ endif
 
 universe = container
 container_image = docker://barkailazimy/bvae_qevo:latest
+docker_pull_policy = always
 
 executable = CHTC/optimize.sh
 
