@@ -206,8 +206,9 @@ class QEVOMaterialOptimizer:
         gamma: float = 0.101,
         initial_params: Optional[np.ndarray] = None,
         checkpoint_every: int = 25,
-        blocking: bool = False,
+        blocking: bool = True,
         second_order: bool = False,
+        resamplings: int = 10,
         run_name: Optional[str] = None,
     ):
         """
@@ -351,6 +352,7 @@ class QEVOMaterialOptimizer:
             maxiter=maxiter,
             blocking=blocking,
             second_order=second_order,
+            resamplings=resamplings
             learning_rate=learning_rate,
             perturbation=perturbation,
             callback=spsa_callback,

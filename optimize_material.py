@@ -141,7 +141,7 @@ def qevo_loss_mp20_permanent_magnet(bitstring: str) -> float:
     struct = structure_from_bitstring(bvae, bitstring)
     props = evaluator.evaluate_all(struct)
     if not props["valid_geom"] or np.isnan(props["mag_density_muB_A3"]):
-        return 100.0
+        return 10.0
     smact_penalty = 0.0 if props["smact_valid"] else 5.0
     return props["formation_energy_eV_atom"] - 10.0 * props["mag_density_muB_A3"] + smact_penalty
 
@@ -156,17 +156,35 @@ def qevo_loss_carbon24_superhard(bitstring: str) -> float:
 
 
 
+# qevo = QEVOMaterialOptimizer(
+#     num_qubits=32,
+#     layers=3,
+#     candidate_evaluator=qevo_loss_mp20_permanent_magnet,
+#     max_bond_dim=64,
+#     results_dir="./",
+# )
+
+# opt_result, history = qevo.optimize(
+#     maxiter=2000,
+#     num_samples=500,
+#     checkpoint_every=25,
+#     run_name="results",
+# )
+
 qevo = QEVOMaterialOptimizer(
     num_qubits=32,
-    layers=3,
+    layers=1,               # Start shallower (64 params) so purity collapses faster
     candidate_evaluator=qevo_loss_mp20_permanent_magnet,
     max_bond_dim=64,
     results_dir="./",
 )
 
 opt_result, history = qevo.optimize(
-    maxiter=2000,
-    num_samples=500,
+    maxiter=1000,
+    num_samples=2048,
+    a=0.3,
+    c=0.15,
+    blocking=True,
     checkpoint_every=25,
-    run_name="results",
+    run_name="results_tuned",
 )
