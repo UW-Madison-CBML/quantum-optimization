@@ -1,0 +1,392 @@
+000 (10365763.000.000) 2026-12-25 15:28:22 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10365763.000.000) 2026-12-25 15:28:54 Started transferring input files
+	Transferring to host: <128.105.76.54:9618?addrs=[2607-f388-2200-100-625e-65ff-fe9f-117c]-9618+128.105.76.54-9618&alias=gpu5001.chtc.wisc.edu&noUDP&sock=slot2_2_574418_31f8_42034>
+...
+040 (10365763.000.000) 2026-12-25 15:28:54 Finished transferring input files
+...
+001 (10365763.000.000) 2026-12-25 15:29:02 Job executing on host: <128.105.76.54:9618?addrs=[2607-f388-2200-100-625e-65ff-fe9f-117c]-9618+128.105.76.54-9618&alias=gpu5001.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_2@gpu5001.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_05f642b4 }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_2728968/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_05f642b4 = [ Id = "GPU-05f642b4"; Vendor = "NVIDIA"; Capability = 9.0; DeviceName = "NVIDIA H200"; DeviceUuid = "05f642b4-b41a-2802-d1b6-e4c97e8b9503"; ECCEnabled = true; Integrated = false; NvidiaDriver = "590.48.01"; DriverVersion = 13.1; DevicePciBusId = "0000:3B:00.0"; GlobalMemoryMb = 143158; MaxSupportedVersion = 13010 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10365763.000.000) 2026-12-25 15:34:02 Image size of job updated: 1407
+	1407  -  MemoryUsage of job (MB)
+	1440948  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 15:44:03 Image size of job updated: 1409
+	1409  -  MemoryUsage of job (MB)
+	1443712  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 15:59:07 Image size of job updated: 1411
+	1411  -  MemoryUsage of job (MB)
+	1445372  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 16:04:07 Image size of job updated: 1411
+	1411  -  MemoryUsage of job (MB)
+	1445556  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 16:09:07 Image size of job updated: 1413
+	1413  -  MemoryUsage of job (MB)
+	1447724  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 16:14:09 Image size of job updated: 1413
+	1413  -  MemoryUsage of job (MB)
+	1447848  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 16:19:10 Image size of job updated: 1415
+	1415  -  MemoryUsage of job (MB)
+	1449960  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 16:24:11 Image size of job updated: 1417
+	1417  -  MemoryUsage of job (MB)
+	1451976  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 16:29:11 Image size of job updated: 1418
+	1418  -  MemoryUsage of job (MB)
+	1453008  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 16:34:11 Image size of job updated: 1421
+	1421  -  MemoryUsage of job (MB)
+	1455408  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 16:39:11 Image size of job updated: 1421
+	1421  -  MemoryUsage of job (MB)
+	1455936  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 16:44:11 Image size of job updated: 1425
+	1425  -  MemoryUsage of job (MB)
+	1460080  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 16:49:11 Image size of job updated: 1433
+	1433  -  MemoryUsage of job (MB)
+	1467568  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 16:54:11 Image size of job updated: 1433
+	1433  -  MemoryUsage of job (MB)
+	1467880  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 16:59:12 Image size of job updated: 1435
+	1435  -  MemoryUsage of job (MB)
+	1469920  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 17:04:13 Image size of job updated: 1438
+	1438  -  MemoryUsage of job (MB)
+	1473332  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 17:09:14 Image size of job updated: 1439
+	1439  -  MemoryUsage of job (MB)
+	1474160  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 17:19:14 Image size of job updated: 1443
+	1443  -  MemoryUsage of job (MB)
+	1477680  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 17:29:16 Image size of job updated: 1444
+	1444  -  MemoryUsage of job (MB)
+	1478852  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 17:34:17 Image size of job updated: 1445
+	1445  -  MemoryUsage of job (MB)
+	1479820  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 17:39:17 Image size of job updated: 1447
+	1447  -  MemoryUsage of job (MB)
+	1481748  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 17:44:17 Image size of job updated: 1449
+	1449  -  MemoryUsage of job (MB)
+	1483952  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 17:49:17 Image size of job updated: 1450
+	1450  -  MemoryUsage of job (MB)
+	1485796  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 17:54:18 Image size of job updated: 1451
+	1451  -  MemoryUsage of job (MB)
+	1486404  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 17:59:20 Image size of job updated: 1460
+	1460  -  MemoryUsage of job (MB)
+	1495192  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 18:04:21 Image size of job updated: 1462
+	1462  -  MemoryUsage of job (MB)
+	1497536  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 18:09:21 Image size of job updated: 1463
+	1463  -  MemoryUsage of job (MB)
+	1498228  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 18:14:21 Image size of job updated: 1465
+	1465  -  MemoryUsage of job (MB)
+	1500640  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 18:19:21 Image size of job updated: 1465
+	1465  -  MemoryUsage of job (MB)
+	1500832  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 18:24:21 Image size of job updated: 1468
+	1468  -  MemoryUsage of job (MB)
+	1503904  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 18:34:21 Image size of job updated: 1471
+	1471  -  MemoryUsage of job (MB)
+	1506420  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 18:39:22 Image size of job updated: 1473
+	1473  -  MemoryUsage of job (MB)
+	1508644  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 18:44:22 Image size of job updated: 1474
+	1474  -  MemoryUsage of job (MB)
+	1509848  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 18:49:23 Image size of job updated: 1476
+	1476  -  MemoryUsage of job (MB)
+	1512320  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 18:54:24 Image size of job updated: 1477
+	1477  -  MemoryUsage of job (MB)
+	1513216  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 18:59:24 Image size of job updated: 1479
+	1479  -  MemoryUsage of job (MB)
+	1514720  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 19:04:25 Image size of job updated: 1484
+	1484  -  MemoryUsage of job (MB)
+	1520128  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 19:24:26 Image size of job updated: 1485
+	1485  -  MemoryUsage of job (MB)
+	1521320  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 19:29:27 Image size of job updated: 1487
+	1487  -  MemoryUsage of job (MB)
+	1522956  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 19:34:28 Image size of job updated: 1489
+	1489  -  MemoryUsage of job (MB)
+	1525204  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 19:39:28 Image size of job updated: 1490
+	1490  -  MemoryUsage of job (MB)
+	1526344  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 19:49:30 Image size of job updated: 1492
+	1492  -  MemoryUsage of job (MB)
+	1528744  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 19:54:30 Image size of job updated: 1493
+	1493  -  MemoryUsage of job (MB)
+	1529700  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 19:59:30 Image size of job updated: 1499
+	1499  -  MemoryUsage of job (MB)
+	1535828  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 20:14:33 Image size of job updated: 1500
+	1500  -  MemoryUsage of job (MB)
+	1536552  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 20:19:34 Image size of job updated: 1501
+	1501  -  MemoryUsage of job (MB)
+	1537028  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 20:24:34 Image size of job updated: 1506
+	1506  -  MemoryUsage of job (MB)
+	1542640  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 20:29:34 Image size of job updated: 1521
+	1521  -  MemoryUsage of job (MB)
+	1558092  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 20:34:35 Image size of job updated: 1522
+	1522  -  MemoryUsage of job (MB)
+	1559244  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 20:39:36 Image size of job updated: 1532
+	1532  -  MemoryUsage of job (MB)
+	1569128  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 20:44:37 Image size of job updated: 1533
+	1533  -  MemoryUsage of job (MB)
+	1570316  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 20:49:39 Image size of job updated: 1534
+	1534  -  MemoryUsage of job (MB)
+	1571516  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 20:54:40 Image size of job updated: 1538
+	1538  -  MemoryUsage of job (MB)
+	1575276  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 20:59:41 Image size of job updated: 1539
+	1539  -  MemoryUsage of job (MB)
+	1576840  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 21:04:41 Image size of job updated: 1541
+	1541  -  MemoryUsage of job (MB)
+	1578004  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 21:09:41 Image size of job updated: 1576
+	1576  -  MemoryUsage of job (MB)
+	1614316  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 21:14:42 Image size of job updated: 1626
+	1626  -  MemoryUsage of job (MB)
+	1665140  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 21:19:42 Image size of job updated: 1654
+	1654  -  MemoryUsage of job (MB)
+	1694300  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 21:24:42 Image size of job updated: 1656
+	1656  -  MemoryUsage of job (MB)
+	1695892  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 21:29:43 Image size of job updated: 1658
+	1658  -  MemoryUsage of job (MB)
+	1698440  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 21:34:44 Image size of job updated: 1660
+	1660  -  MemoryUsage of job (MB)
+	1700072  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 21:39:46 Image size of job updated: 1661
+	1661  -  MemoryUsage of job (MB)
+	1701160  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 21:44:47 Image size of job updated: 1662
+	1662  -  MemoryUsage of job (MB)
+	1702372  -  ResidentSetSize of job (KB)
+...
+006 (10365763.000.000) 2026-12-25 21:48:49 Image size of job updated: 1663
+	1663  -  MemoryUsage of job (MB)
+	1703568  -  ResidentSetSize of job (KB)
+...
+040 (10365763.000.000) 2026-12-25 21:48:49 Started transferring output files
+...
+040 (10365763.000.000) 2026-12-25 21:48:49 Finished transferring output files
+...
+021 (10365763.000.000) 2026-12-25 21:48:49 Error from starter on slot2_2@gpu5001.chtc.wisc.edu:
+	STARTER at 2607:f388:2200:100:625e:65ff:fe9f:117c failed to send file(s) to <[2607:f388:2200:100:eaeb:d3ff:fea7:d05e]:9618>: |Error: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot2/dir_2728968/scratch/results: (errno 2) No such file or directory; SHADOW failed to receive file(s) from <[2607:f388:2200:100:625e:65ff:fe9f:117c]:42597>
+	Code 13 Subcode 2
+...
+004 (10365763.000.000) 2026-12-25 21:48:49 Job was evicted. Code 1023 Subcode 0
+	(0) CPU times
+		Usr 0 13:17:39, Sys 0 00:03:38  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+	0  -  Run Bytes Sent By Job
+	81026490  -  Run Bytes Received By Job
+	Reason: via condor_rm (by user blazimy)
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :     2.11        4         4 
+	   Disk (KB)            : 85676    20971520  20971520 
+	   GPUs                 :     0.16        1         1 "GPU-05f642b4"
+	   GpusMemory (MB)      :  2023                       
+	   IoHeavy              :                           0 
+	   Memory (MB)          :  1663       16384     16384 
+	   TimeExecute (s)      : 22742                       
+	   TimeSlotBusy (s)     : 22796                       
+...
+009 (10365763.000.000) 2026-12-25 21:48:49 Job was aborted.
+	via condor_rm (by user blazimy)
+...
+000 (10366259.000.000) 2026-12-25 21:53:31 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10366259.000.000) 2026-12-25 21:55:22 Started transferring input files
+	Transferring to host: <128.105.69.54:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5346]-9618+128.105.69.54-9618&alias=hsharma-chtcgpu4000.chtc.wisc.edu&noUDP&sock=slot3_1_3309219_e6c1_49657>
+...
+040 (10366259.000.000) 2026-12-25 21:55:22 Finished transferring input files
+...
+001 (10366259.000.000) 2026-12-25 21:55:31 Job executing on host: <128.105.69.54:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5346]-9618+128.105.69.54-9618&alias=hsharma-chtcgpu4000.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot3_1@hsharma-chtcgpu4000.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_a9b6d71d }
+	CondorScratchDir = "/var/lib/condor/execute/slot3/dir_3287048/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_a9b6d71d = [ Id = "GPU-a9b6d71d"; Vendor = "NVIDIA"; Capability = 9.0; DeviceName = "NVIDIA H200"; DeviceUuid = "a9b6d71d-db2a-cb39-9c58-5475922200d6"; ECCEnabled = true; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:4C:00.0"; GlobalMemoryMb = 143166; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10366259.000.000) 2026-12-25 22:00:32 Image size of job updated: 1261
+	1261  -  MemoryUsage of job (MB)
+	1291564  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 22:05:32 Image size of job updated: 1271
+	1271  -  MemoryUsage of job (MB)
+	1302320  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 22:30:34 Image size of job updated: 1272
+	1272  -  MemoryUsage of job (MB)
+	1302992  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 22:40:34 Image size of job updated: 1275
+	1275  -  MemoryUsage of job (MB)
+	1306016  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 22:45:34 Image size of job updated: 1277
+	1277  -  MemoryUsage of job (MB)
+	1307904  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 22:50:35 Image size of job updated: 1279
+	1279  -  MemoryUsage of job (MB)
+	1310092  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 23:00:37 Image size of job updated: 1279
+	1279  -  MemoryUsage of job (MB)
+	1310404  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 23:05:38 Image size of job updated: 1280
+	1280  -  MemoryUsage of job (MB)
+	1311036  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 23:10:38 Image size of job updated: 1294
+	1294  -  MemoryUsage of job (MB)
+	1325668  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 23:15:38 Image size of job updated: 1295
+	1295  -  MemoryUsage of job (MB)
+	1326860  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 23:20:39 Image size of job updated: 1296
+	1296  -  MemoryUsage of job (MB)
+	1327908  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 23:25:40 Image size of job updated: 1298
+	1298  -  MemoryUsage of job (MB)
+	1329520  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 23:30:41 Image size of job updated: 1300
+	1300  -  MemoryUsage of job (MB)
+	1331848  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 23:35:42 Image size of job updated: 1301
+	1301  -  MemoryUsage of job (MB)
+	1332872  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 23:40:44 Image size of job updated: 1303
+	1303  -  MemoryUsage of job (MB)
+	1334452  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 23:45:44 Image size of job updated: 1305
+	1305  -  MemoryUsage of job (MB)
+	1336912  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 23:50:44 Image size of job updated: 1308
+	1308  -  MemoryUsage of job (MB)
+	1339444  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-25 23:55:45 Image size of job updated: 1315
+	1315  -  MemoryUsage of job (MB)
+	1346664  -  ResidentSetSize of job (KB)
+...

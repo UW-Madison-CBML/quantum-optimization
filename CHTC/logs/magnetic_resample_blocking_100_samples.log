@@ -1,0 +1,128 @@
+000 (10365779.000.000) 2026-12-25 15:44:42 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10365779.000.000) 2026-12-25 15:57:36 Started transferring input files
+	Transferring to host: <128.105.76.53:9618?addrs=[2607-f388-2200-100-b65c-b5ff-fe81-e536]-9618+128.105.76.53-9618&alias=gpu5000.chtc.wisc.edu&noUDP&sock=slot2_8_101082_29c8_24244>
+...
+040 (10365779.000.000) 2026-12-25 15:57:36 Finished transferring input files
+...
+001 (10365779.000.000) 2026-12-25 15:57:45 Job executing on host: <128.105.76.53:9618?addrs=[2607-f388-2200-100-b65c-b5ff-fe81-e536]-9618+128.105.76.53-9618&alias=gpu5000.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_8@gpu5000.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_3382ea72 }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_835753/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_3382ea72 = [ Id = "GPU-3382ea72"; Vendor = "NVIDIA"; Capability = 9.0; DeviceName = "NVIDIA H200"; DeviceUuid = "3382ea72-50fa-0a39-fadc-7124df384bbe"; ECCEnabled = true; Integrated = false; NvidiaDriver = "590.48.01"; DriverVersion = 13.1; DevicePciBusId = "0000:DB:00.0"; GlobalMemoryMb = 143158; MaxSupportedVersion = 13010 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10365779.000.000) 2026-12-25 16:02:47 Image size of job updated: 1415
+	1415  -  MemoryUsage of job (MB)
+	1449800  -  ResidentSetSize of job (KB)
+...
+006 (10365779.000.000) 2026-12-25 16:17:50 Image size of job updated: 1417
+	1417  -  MemoryUsage of job (MB)
+	1451908  -  ResidentSetSize of job (KB)
+...
+006 (10365779.000.000) 2026-12-25 16:22:51 Image size of job updated: 1420
+	1420  -  MemoryUsage of job (MB)
+	1455016  -  ResidentSetSize of job (KB)
+...
+006 (10365779.000.000) 2026-12-25 16:37:54 Image size of job updated: 1440
+	1440  -  MemoryUsage of job (MB)
+	1475272  -  ResidentSetSize of job (KB)
+...
+006 (10365779.000.000) 2026-12-25 16:42:55 Image size of job updated: 1529
+	1529  -  MemoryUsage of job (MB)
+	1565700  -  ResidentSetSize of job (KB)
+...
+006 (10365779.000.000) 2026-12-25 16:46:49 Image size of job updated: 1544
+	1544  -  MemoryUsage of job (MB)
+	1581168  -  ResidentSetSize of job (KB)
+...
+040 (10365779.000.000) 2026-12-25 16:46:49 Started transferring output files
+...
+040 (10365779.000.000) 2026-12-25 16:46:49 Finished transferring output files
+...
+021 (10365779.000.000) 2026-12-25 16:46:49 Error from starter on slot2_8@gpu5000.chtc.wisc.edu:
+	STARTER at 2607:f388:2200:100:b65c:b5ff:fe81:e536 failed to send file(s) to <[2607:f388:2200:100:eaeb:d3ff:fea7:d05e]:9618>: |Error: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot2/dir_835753/scratch/results: (errno 2) No such file or directory; SHADOW failed to receive file(s) from <[2607:f388:2200:100:b65c:b5ff:fe81:e536]:36815>
+	Code 13 Subcode 2
+...
+004 (10365779.000.000) 2026-12-25 16:46:49 Job was evicted. Code 12 Subcode 2
+	(0) CPU times
+		Usr 0 01:40:55, Sys 0 00:00:26  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+	0  -  Run Bytes Sent By Job
+	81026511  -  Run Bytes Received By Job
+	Reason: Transfer output files failure at execution point slot2_8@gpu5000.chtc.wisc.edu while sending files to access point ap2002. Details: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot2/dir_835753/scratch/results: (errno 2) No such file or directory
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :     2.10        4         4 
+	   Disk (KB)            : 85676    20971520  20971520 
+	   GPUs                 :     0.16        1         1 "GPU-3382ea72"
+	   GpusMemory (MB)      :  2045                       
+	   IoHeavy              :                           0 
+	   Memory (MB)          :  1544       16384     16384 
+	   TimeExecute (s)      :  2893                       
+	   TimeSlotBusy (s)     :  2953                       
+...
+012 (10365779.000.000) 2026-12-25 16:46:49 Job was held.
+	Transfer output files failure at execution point slot2_8@gpu5000.chtc.wisc.edu while sending files to access point ap2002. Details: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot2/dir_835753/scratch/results: (errno 2) No such file or directory
+	Code 12 Subcode 2
+...
+009 (10365779.000.000) 2026-12-25 21:48:47 Job was aborted.
+	via condor_rm (by user blazimy)
+...
+000 (10366249.000.000) 2026-12-25 21:49:29 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10366249.000.000) 2026-12-25 21:51:17 Started transferring input files
+	Transferring to host: <128.105.68.5:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fe53-f4a0]-9618+128.105.68.5-9618&alias=gpulab2005.chtc.wisc.edu&noUDP&sock=slot2_4_3665483_1e59_47941>
+...
+040 (10366249.000.000) 2026-12-25 21:51:18 Finished transferring input files
+...
+001 (10366249.000.000) 2026-12-25 21:51:26 Job executing on host: <128.105.68.5:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fe53-f4a0]-9618+128.105.68.5-9618&alias=gpulab2005.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_4@gpulab2005.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_fb408d80 }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_3975317/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_fb408d80 = [ Id = "GPU-fb408d80"; Vendor = "NVIDIA"; Capability = 8.0; DeviceName = "NVIDIA A100-SXM4-40GB"; DeviceUuid = "fb408d80-a280-f774-c4b8-7390fd55f4c0"; ECCEnabled = true; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:C1:00.0"; GlobalMemoryMb = 40442; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10366249.000.000) 2026-12-25 21:56:26 Image size of job updated: 1214
+	1214  -  MemoryUsage of job (MB)
+	1243904  -  ResidentSetSize of job (KB)
+...
+006 (10366249.000.000) 2026-12-25 22:51:34 Image size of job updated: 1221
+	1221  -  MemoryUsage of job (MB)
+	1250756  -  ResidentSetSize of job (KB)
+...
+006 (10366249.000.000) 2026-12-25 23:01:35 Image size of job updated: 1223
+	1223  -  MemoryUsage of job (MB)
+	1252976  -  ResidentSetSize of job (KB)
+...
+040 (10366249.000.000) 2026-12-25 23:06:37 Started transferring output files
+...
+040 (10366249.000.000) 2026-12-25 23:06:37 Finished transferring output files
+...
+005 (10366249.000.000) 2026-12-25 23:06:37 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 02:30:01, Sys 0 00:00:43  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 02:30:01, Sys 0 00:00:43  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	46251  -  Run Bytes Sent By Job
+	81026505  -  Run Bytes Received By Job
+	46251  -  Total Bytes Sent By Job
+	81026505  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :     2.01        4         4 
+	   Disk (KB)            : 85273    20971520  20971520 
+	   GPUs                 :     0.16        1         1 "GPU-fb408d80"
+	   GpusMemory (MB)      :  1560                       
+	   IoHeavy              :                           0 
+	   Memory (MB)          :  1223       16384     16384 
+	   TimeExecute (s)      :  4508                       
+	   TimeSlotBusy (s)     :  4520                       
+...

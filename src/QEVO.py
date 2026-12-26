@@ -352,7 +352,7 @@ class QEVOMaterialOptimizer:
             maxiter=maxiter,
             blocking=blocking,
             second_order=second_order,
-            resamplings=resamplings
+            resamplings=resamplings,
             learning_rate=learning_rate,
             perturbation=perturbation,
             callback=spsa_callback,

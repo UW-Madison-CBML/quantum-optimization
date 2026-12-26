@@ -1,0 +1,223 @@
+000 (10365741.000.000) 2026-12-25 15:15:25 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10365741.000.000) 2026-12-25 15:15:52 Started transferring input files
+	Transferring to host: <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=slot2_1_512441_cabf_48383>
+...
+040 (10365741.000.000) 2026-12-25 15:15:52 Finished transferring input files
+...
+001 (10365741.000.000) 2026-12-25 15:15:53 Job executing on host: <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_1@bhaskargpu4000.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_a6385676 }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_3685566/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_a6385676 = [ Id = "GPU-a6385676"; Vendor = "NVIDIA"; Capability = 9.0; DeviceName = "NVIDIA H200"; DeviceUuid = "a6385676-e469-d8bf-78bf-e936ea0e7758"; ECCEnabled = true; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:19:00.0"; GlobalMemoryMb = 143166; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10365741.000.000) 2026-12-25 15:15:57 Image size of job updated: 326
+	326  -  MemoryUsage of job (MB)
+	334132  -  ResidentSetSize of job (KB)
+...
+040 (10365741.000.000) 2026-12-25 15:15:57 Started transferring output files
+...
+040 (10365741.000.000) 2026-12-25 15:15:57 Finished transferring output files
+...
+021 (10365741.000.000) 2026-12-25 15:15:57 Error from starter on slot2_1@bhaskargpu4000.chtc.wisc.edu:
+	STARTER at 2607:f388:2200:100:e29d:73ff:fe7b:5316 failed to send file(s) to <[2607:f388:2200:100:eaeb:d3ff:fea7:d05e]:9618>: |Error: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot2/dir_3685566/scratch/results: (errno 2) No such file or directory; SHADOW failed to receive file(s) from <[2607:f388:2200:100:e29d:73ff:fe7b:5316]:37077>
+	Code 13 Subcode 2
+...
+004 (10365741.000.000) 2026-12-25 15:15:57 Job was evicted. Code 12 Subcode 2
+	(0) CPU times
+		Usr 0 00:00:02, Sys 0 00:00:00  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+	0  -  Run Bytes Sent By Job
+	81026491  -  Run Bytes Received By Job
+	Reason: Transfer output files failure at execution point slot2_1@bhaskargpu4000.chtc.wisc.edu while sending files to access point ap2002. Details: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot2/dir_3685566/scratch/results: (errno 2) No such file or directory
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :     0.79        4         4 
+	   Disk (KB)            : 79344    20971520  20971520 
+	   GPUs                 :                 1         1 "GPU-a6385676"
+	   IoHeavy              :                           0 
+	   Memory (MB)          :   326       16384     16384 
+	   TimeExecute (s)      :     4                       
+	   TimeSlotBusy (s)     :     5                       
+...
+012 (10365741.000.000) 2026-12-25 15:15:57 Job was held.
+	Transfer output files failure at execution point slot2_1@bhaskargpu4000.chtc.wisc.edu while sending files to access point ap2002. Details: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot2/dir_3685566/scratch/results: (errno 2) No such file or directory
+	Code 12 Subcode 2
+...
+009 (10365741.000.000) 2026-12-25 15:17:05 Job was aborted.
+	via condor_rm (by user blazimy)
+...
+000 (10365743.000.000) 2026-12-25 15:17:10 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10365743.000.000) 2026-12-25 15:17:48 Started transferring input files
+	Transferring to host: <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=slot2_1_512441_cabf_48398>
+...
+040 (10365743.000.000) 2026-12-25 15:17:48 Finished transferring input files
+...
+001 (10365743.000.000) 2026-12-25 15:17:48 Job executing on host: <128.105.76.46:9618?addrs=[2607-f388-2200-100-e29d-73ff-fe7b-5316]-9618+128.105.76.46-9618&alias=bhaskargpu4000.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_1@bhaskargpu4000.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_a6385676 }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_3698180/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_a6385676 = [ Id = "GPU-a6385676"; Vendor = "NVIDIA"; Capability = 9.0; DeviceName = "NVIDIA H200"; DeviceUuid = "a6385676-e469-d8bf-78bf-e936ea0e7758"; ECCEnabled = true; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:19:00.0"; GlobalMemoryMb = 143166; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10365743.000.000) 2026-12-25 15:17:53 Image size of job updated: 339
+	339  -  MemoryUsage of job (MB)
+	347488  -  ResidentSetSize of job (KB)
+...
+040 (10365743.000.000) 2026-12-25 15:17:53 Started transferring output files
+...
+040 (10365743.000.000) 2026-12-25 15:17:53 Finished transferring output files
+...
+021 (10365743.000.000) 2026-12-25 15:17:53 Error from starter on slot2_1@bhaskargpu4000.chtc.wisc.edu:
+	STARTER at 2607:f388:2200:100:e29d:73ff:fe7b:5316 failed to send file(s) to <[2607:f388:2200:100:eaeb:d3ff:fea7:d05e]:9618>: |Error: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot2/dir_3698180/scratch/results: (errno 2) No such file or directory; SHADOW failed to receive file(s) from <[2607:f388:2200:100:e29d:73ff:fe7b:5316]:46291>
+	Code 13 Subcode 2
+...
+004 (10365743.000.000) 2026-12-25 15:17:53 Job was evicted. Code 12 Subcode 2
+	(0) CPU times
+		Usr 0 00:00:03, Sys 0 00:00:00  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+	0  -  Run Bytes Sent By Job
+	81026491  -  Run Bytes Received By Job
+	Reason: Transfer output files failure at execution point slot2_1@bhaskargpu4000.chtc.wisc.edu while sending files to access point ap2002. Details: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot2/dir_3698180/scratch/results: (errno 2) No such file or directory
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :     0.92        4         4 
+	   Disk (KB)            : 79344    20971520  20971520 
+	   GPUs                 :                 1         1 "GPU-a6385676"
+	   IoHeavy              :                           0 
+	   Memory (MB)          :   339       16384     16384 
+	   TimeExecute (s)      :     5                       
+	   TimeSlotBusy (s)     :     5                       
+...
+012 (10365743.000.000) 2026-12-25 15:17:53 Job was held.
+	Transfer output files failure at execution point slot2_1@bhaskargpu4000.chtc.wisc.edu while sending files to access point ap2002. Details: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot2/dir_3698180/scratch/results: (errno 2) No such file or directory
+	Code 12 Subcode 2
+...
+000 (10365746.000.000) 2026-12-25 15:19:13 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10365746.000.000) 2026-12-25 15:19:21 Started transferring input files
+	Transferring to host: <128.105.68.166:9618?addrs=[2607-f388-2200-100-b62e-99ff-feb7-2e2d]-9618+128.105.68.166-9618&alias=gpulab2001.chtc.wisc.edu&noUDP&sock=interactive3_1_2595671_c8e9_50187>
+...
+040 (10365746.000.000) 2026-12-25 15:19:21 Finished transferring input files
+...
+001 (10365746.000.000) 2026-12-25 15:19:29 Job executing on host: <128.105.68.166:9618?addrs=[2607-f388-2200-100-b62e-99ff-feb7-2e2d]-9618+128.105.68.166-9618&alias=gpulab2001.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: interactive3_1@gpulab2001.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_ddbde25a }
+	CondorScratchDir = "/var/lib/condor/execute/slot3/dir_651588/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_ddbde25a = [ Id = "GPU-ddbde25a"; Vendor = "NVIDIA"; Capability = 7.5; DeviceName = "NVIDIA GeForce RTX 2080 Ti"; DeviceUuid = "ddbde25a-1e55-47ba-5b5c-254470a6ec01"; ECCEnabled = false; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:DB:00.0"; GlobalMemoryMb = 10823; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10365746.000.000) 2026-12-25 15:22:32 Image size of job updated: 1500
+	336  -  MemoryUsage of job (MB)
+	344304  -  ResidentSetSize of job (KB)
+...
+040 (10365746.000.000) 2026-12-25 15:22:32 Started transferring output files
+...
+040 (10365746.000.000) 2026-12-25 15:22:32 Finished transferring output files
+...
+021 (10365746.000.000) 2026-12-25 15:22:32 Error from starter on interactive3_1@gpulab2001.chtc.wisc.edu:
+	STARTER at 2607:f388:2200:100:b62e:99ff:feb7:2e2d failed to send file(s) to <[2607:f388:2200:100:eaeb:d3ff:fea7:d05e]:9618>: |Error: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot3/dir_651588/scratch/results: (errno 2) No such file or directory; SHADOW failed to receive file(s) from <[2607:f388:2200:100:b62e:99ff:feb7:2e2d]:36559>
+	Code 13 Subcode 2
+...
+004 (10365746.000.000) 2026-12-25 15:22:32 Job was evicted. Code 12 Subcode 2
+	(0) CPU times
+		Usr 0 00:00:04, Sys 0 00:00:01  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+	0  -  Run Bytes Sent By Job
+	81026491  -  Run Bytes Received By Job
+	Reason: Transfer output files failure at execution point interactive3_1@gpulab2001.chtc.wisc.edu while sending files to access point ap2002. Details: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot3/dir_651588/scratch/results: (errno 2) No such file or directory
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :     0.03        4         4 
+	   Disk (KB)            : 79189    20971520  20971520 
+	   GPUs                 :     0.03        1         1 "GPU-ddbde25a"
+	   GpusMemory (MB)      :   619                       
+	   IoHeavy              :                           0 
+	   Memory (MB)          :   336       16384     16384 
+	   TimeExecute (s)      :   181                       
+	   TimeSlotBusy (s)     :   192                       
+...
+012 (10365746.000.000) 2026-12-25 15:22:32 Job was held.
+	Transfer output files failure at execution point interactive3_1@gpulab2001.chtc.wisc.edu while sending files to access point ap2002. Details: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot3/dir_651588/scratch/results: (errno 2) No such file or directory
+	Code 12 Subcode 2
+...
+009 (10365743.000.000) 2026-12-25 15:22:50 Job was aborted.
+	via condor_rm (by user blazimy)
+...
+009 (10365746.000.000) 2026-12-25 15:22:50 Job was aborted.
+	via condor_rm (by user blazimy)
+...
+000 (10365752.000.000) 2026-12-25 15:22:58 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+009 (10365752.000.000) 2026-12-25 15:23:03 Job was aborted.
+	via condor_rm (by user blazimy)
+...
+000 (10365754.000.000) 2026-12-25 15:23:13 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10365754.000.000) 2026-12-25 15:23:44 Started transferring input files
+	Transferring to host: <128.105.76.51:9618?addrs=[2607-f388-2200-100-925a-8ff-fe34-15b6]-9618+128.105.76.51-9618&alias=zliu-chtcgpu5000.chtc.wisc.edu&noUDP&sock=slot3_5_944945_fc73_43851>
+...
+040 (10365754.000.000) 2026-12-25 15:23:44 Finished transferring input files
+...
+001 (10365754.000.000) 2026-12-25 15:23:53 Job executing on host: <128.105.76.51:9618?addrs=[2607-f388-2200-100-925a-8ff-fe34-15b6]-9618+128.105.76.51-9618&alias=zliu-chtcgpu5000.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot3_5@zliu-chtcgpu5000.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_2289d528 }
+	CondorScratchDir = "/var/lib/condor/execute/slot3/dir_1122097/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_2289d528 = [ Id = "GPU-2289d528"; Vendor = "NVIDIA"; Capability = 8.9; DeviceName = "NVIDIA L40S"; DeviceUuid = "2289d528-ae79-70d4-5610-0af3bd4d62ed"; ECCEnabled = true; Integrated = false; NvidiaDriver = "590.48.01"; DriverVersion = 13.1; DevicePciBusId = "0000:C1:00.0"; GlobalMemoryMb = 45460; MaxSupportedVersion = 13010 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10365754.000.000) 2026-12-25 15:28:53 Image size of job updated: 1336
+	1336  -  MemoryUsage of job (MB)
+	1368248  -  ResidentSetSize of job (KB)
+...
+006 (10365754.000.000) 2026-12-25 15:33:55 Image size of job updated: 1339
+	1339  -  MemoryUsage of job (MB)
+	1372032  -  ResidentSetSize of job (KB)
+...
+006 (10365754.000.000) 2026-12-25 15:38:56 Image size of job updated: 1345
+	1345  -  MemoryUsage of job (MB)
+	1377452  -  ResidentSetSize of job (KB)
+...
+040 (10365754.000.000) 2026-12-25 15:42:29 Started transferring output files
+...
+040 (10365754.000.000) 2026-12-25 15:42:29 Finished transferring output files
+...
+021 (10365754.000.000) 2026-12-25 15:42:29 Error from starter on slot3_5@zliu-chtcgpu5000.chtc.wisc.edu:
+	STARTER at 2607:f388:2200:100:925a:8ff:fe34:15b6 failed to send file(s) to <[2607:f388:2200:100:eaeb:d3ff:fea7:d05e]:9618>: |Error: 1 total failures: first failure: reading from file /var/lib/condor/execute/slot3/dir_1122097/scratch/results: (errno 2) No such file or directory; SHADOW failed to receive file(s) from <[2607:f388:2200:100:925a:8ff:fe34:15b6]:43271>
+	Code 13 Subcode 2
+...
+004 (10365754.000.000) 2026-12-25 15:42:29 Job was evicted. Code 1023 Subcode 0
+	(0) CPU times
+		Usr 0 00:39:44, Sys 0 00:00:11  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+	0  -  Run Bytes Sent By Job
+	81026492  -  Run Bytes Received By Job
+	Reason: via condor_rm (by user blazimy)
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :     2.27        4         4 
+	   Disk (KB)            : 85624    20971520  20971520 
+	   GPUs                 :     0.11        1         1 "GPU-2289d528"
+	   GpusMemory (MB)      :  1787                       
+	   IoHeavy              :                           0 
+	   Memory (MB)          :  1345       16384     16384 
+	   TimeExecute (s)      :  1054                       
+	   TimeSlotBusy (s)     :  1125                       
+...
+009 (10365754.000.000) 2026-12-25 15:42:29 Job was aborted.
+	via condor_rm (by user blazimy)
+...
