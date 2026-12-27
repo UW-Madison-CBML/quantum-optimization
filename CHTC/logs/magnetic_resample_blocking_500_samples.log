@@ -390,3 +390,47 @@
 	1315  -  MemoryUsage of job (MB)
 	1346664  -  ResidentSetSize of job (KB)
 ...
+006 (10366259.000.000) 2026-12-26 00:40:52 Image size of job updated: 1329
+	1329  -  MemoryUsage of job (MB)
+	1361008  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-26 00:50:53 Image size of job updated: 1333
+	1333  -  MemoryUsage of job (MB)
+	1365484  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-26 01:05:55 Image size of job updated: 1337
+	1337  -  MemoryUsage of job (MB)
+	1369552  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-26 01:36:00 Image size of job updated: 1338
+	1338  -  MemoryUsage of job (MB)
+	1371004  -  ResidentSetSize of job (KB)
+...
+006 (10366259.000.000) 2026-12-26 01:56:04 Image size of job updated: 1342
+	1342  -  MemoryUsage of job (MB)
+	1374704  -  ResidentSetSize of job (KB)
+...
+040 (10366259.000.000) 2026-12-26 02:07:00 Started transferring output files
+...
+040 (10366259.000.000) 2026-12-26 02:07:00 Finished transferring output files
+...
+005 (10366259.000.000) 2026-12-26 02:07:00 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 08:44:19, Sys 0 00:02:02  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 08:44:19, Sys 0 00:02:02  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	47207  -  Run Bytes Sent By Job
+	81026505  -  Run Bytes Received By Job
+	47207  -  Total Bytes Sent By Job
+	81026505  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :     2.10        4         4 
+	   Disk (KB)            : 85676    20971520  20971520 
+	   GPUs                 :     0.16        1         1 "GPU-a9b6d71d"
+	   GpusMemory (MB)      :  2254                       
+	   IoHeavy              :                           0 
+	   Memory (MB)          :  1342       16384     16384 
+	   TimeExecute (s)      : 15041                       
+	   TimeSlotBusy (s)     : 15098                       
+...

@@ -143,7 +143,7 @@ def qevo_loss_mp20_permanent_magnet(bitstring: str) -> float:
     if not props["valid_geom"] or np.isnan(props["mag_density_muB_A3"]):
         return 10.0
     smact_penalty = 0.0 if props["smact_valid"] else 5.0
-    return props["formation_energy_eV_atom"] - 10.0 * props["mag_density_muB_A3"] + smact_penalty
+    return np.clip(props["formation_energy_eV_atom"] - 10.0 * props["mag_density_muB_A3"] + smact_penalty, -10.0, 10.0)
 
 def qevo_loss_carbon24_superhard(bitstring: str) -> float:
     """Maximize Vickers hardness and density while keeping CHGNet energy low."""

@@ -1,0 +1,9 @@
+{
+  "final_loss": 4.867797893184182,
+  "best_loss": 4.868301332194383,
+  "nfev": 1101,
+  "total_iterations": 100,
+  "unique_evaluated_bitstrings": 563431,
+  "final_purity": 0.0,
+  "final_num_unique": 500
+}
