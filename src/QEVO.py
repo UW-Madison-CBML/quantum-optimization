@@ -47,6 +47,7 @@ class QEVOMaterialOptimizer:
         self.truncation_threshold = truncation_threshold
         self.results_dir = results_dir
         self.seed = seed
+        self.cvar_alpha = 0.2
 
         self._score_cache: Dict[str, float] = {}
         self.history: List[Dict] = []
@@ -119,25 +120,50 @@ class QEVOMaterialOptimizer:
         job = self.backend.run(bound_qc, shots=num_samples)
         counts = job.result().get_counts()
 
-        total_score = 0.0
-        for bitstring, count in counts.items():
-            score = self._eval_cached(bitstring)
-            total_score += count * score
+        # 1. Collect (score, count) pairs for all sampled bitstrings
+        scored_counts = [
+            (float(self._eval_cached(bitstring)), int(count))
+            for bitstring, count in counts.items()
+        ]
 
-        mean_loss = float(total_score / num_samples)
+        # 2. Sort from lowest (best) to highest (worst) score
+        scored_counts.sort(key=lambda pair: pair[0])
+
+        # 3. Compute CVaR over the lowest cvar_alpha fraction of shots
+        cvar_alpha = getattr(self, "cvar_alpha", 0.2)  # e.g., 0.2 = best 20% of shots
+        cvar_alpha = float(np.clip(cvar_alpha, 1.0 / max(num_samples, 1), 1.0))
+
+        target_shots = max(1, int(np.ceil(cvar_alpha * num_samples)))
+        remaining_shots = target_shots
+        cvar_weighted_sum = 0.0
+
+        for score, count in scored_counts:
+            if remaining_shots <= 0:
+                break
+            used = min(count, remaining_shots)
+            cvar_weighted_sum += score * used
+            remaining_shots -= used
+
+        cvar_loss = float(cvar_weighted_sum / target_shots)
+
+        # Optional: keep standard mean_loss in _last_stats for logging/comparison
+        mean_loss = float(sum(score * count for score, count in scored_counts) / max(num_samples, 1))
+
         num_unique = len(counts)
         purity = float(1.0 - (num_unique / num_samples))
 
         self._last_stats = {
-            "loss": mean_loss,
+            "loss": cvar_loss,
+            "mean_loss": mean_loss,
+            "cvar_alpha": cvar_alpha,
             "num_samples": num_samples,
             "num_unique": num_unique,
             "purity": purity,
         }
 
         if return_metrics:
-            return mean_loss, num_unique, purity
-        return mean_loss
+            return cvar_loss, num_unique, purity
+        return cvar_loss
 
     def get_top_candidates(
         self,
