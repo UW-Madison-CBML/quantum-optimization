@@ -180,7 +180,7 @@ qevo = QEVOMaterialOptimizer(
 )
 
 opt_result, history = qevo.optimize(
-    maxiter=100,
+    maxiter=500,
     num_samples=500,
     a=0.3,
     c=0.15,
