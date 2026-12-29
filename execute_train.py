@@ -10,7 +10,7 @@ from torch.utils.data import Dataset, DataLoader
 from pymatgen.analysis.structure_matcher import StructureMatcher
 
 from src.train import CIFDataset, collate_vae_batch, train_binary_vae_pipeline, parse_cif_for_vae, evaluate_binary_vae, decode_to_pymatgen_structure
-from src.model import MaterialBinaryVAEEncoder, MaterialDecoder, FullBinaryVAE, InfoMaxBinaryVAELoss
+from src.model import MaterialBinaryVAEEncoder, MaterialDecoder, FullBinaryVAE, InfoMaxBinaryVAELoss, ELEMENT_VOCABS
 
 import argparse
 
