@@ -9,6 +9,31 @@ from torch.utils.data import Dataset, DataLoader
 from pymatgen.analysis.structure_matcher import StructureMatcher
 from scipy.optimize import linear_sum_assignment
 
+def get_dataset_atomic_numbers(df, cif_col="cif") -> list[int]:
+    zs = set()
+    for cif in df[cif_col]:
+        s = Structure.from_str(cif, fmt="cif")
+        zs.update(site.specie.number for site in s)
+    return sorted(zs)
+
+ELEMENT_VOCABS = {
+    "carbon_24": [6],
+    # Common 56 elements in Perov-5 (can override with get_dataset_atomic_numbers(perov_df))
+    "perov_5": [
+        3, 4, 5, 7, 8, 9, 11, 12, 13, 14, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+        28, 29, 30, 31, 32, 33, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48, 49, 50, 
+        51, 52, 55, 56, 57, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83
+    ],
+    # All 89 elements in MP-20 (1..94 minus noble gases/unstable gaps)
+    "mp_20": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57,
+        58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75,
+        76, 77, 78, 79, 80, 81, 82, 83, 89, 90, 91, 92, 93, 94
+    ]
+}
+
 def cif_to_periodic_graph(cif_str: str, radius: float = 5.0, max_num_nbr: int = 12):
     """
     Parses a CIF string using Pymatgen and extracts periodic crystal graph edges/distances.
@@ -96,13 +121,37 @@ class EGNNLayer(nn.Module):
         h_new = self.node_mlp(torch.cat([h, m_i], dim=-1))
         h_out = h + h_new if h.shape == h_new.shape else h_new
         return self.norm(h_out)
-
 class MaterialBinaryVAEEncoder(nn.Module):
-    def __init__(self, num_elements: int = 100, hidden_dim: int = 128, latent_bits: int = 12, num_gaussians: int = 32, cutoff: float = 5.0):
+    def __init__(
+        self,
+        num_elements: int = None,
+        allowed_elements: str | list[int] | None = None,
+        hidden_dim: int = 128,
+        latent_bits: int = 12,
+        num_gaussians: int = 32,
+        cutoff: float = 5.0
+    ):
         super().__init__()
-        
+
+        # Derive compact embedding size (index 0 = padding, 1..K = active elements)
+        if allowed_elements is not None:
+            if isinstance(allowed_elements, str):
+                z_list = sorted(ELEMENT_VOCABS[allowed_elements])
+            else:
+                z_list = sorted(set(allowed_elements))
+            num_elements = len(z_list) + 1
+            z_to_idx = torch.zeros(120, dtype=torch.long)
+            for idx, z in enumerate(z_list, start=1):
+                z_to_idx[z] = idx
+            self.register_buffer("z_to_idx", z_to_idx)
+        else:
+            if num_elements is None:
+                num_elements = 100
+            self.z_to_idx = None  # Assumes caller (e.g., FullBinaryVAE) already mapped Z -> 0..K
+
+        self.num_elements = num_elements
         self.atom_emb = nn.Embedding(num_elements, hidden_dim, padding_idx=0)
-        
+
         self.rbf = GaussianRBF(start=0.0, stop=cutoff, num_gaussians=num_gaussians)
         self.egnn1 = EGNNLayer(hidden_dim, hidden_dim, edge_dim=num_gaussians)
         self.egnn2 = EGNNLayer(hidden_dim, hidden_dim, edge_dim=num_gaussians)
@@ -124,7 +173,23 @@ class MaterialBinaryVAEEncoder(nn.Module):
         # Whitens each bit channel across the batch (mean=0, std=1) -> prevents collapse
         self.bit_bn = nn.BatchNorm1d(latent_bits, affine=False)
 
-    def forward(self, atom_types, pos, edge_index, edge_dist, batch_idx=None, target_lattice=None, num_atoms=None, temp: float = 1.0, hard: bool = True):
+    def forward(
+        self,
+        atom_types,
+        pos,
+        edge_index,
+        edge_dist,
+        batch_idx=None,
+        target_lattice=None,
+        num_atoms=None,
+        temp: float = 1.0,
+        hard: bool = True
+    ):
+        atom_types = atom_types.long()
+        # If used standalone with allowed_elements, map raw Z -> compact index 0..K
+        if self.z_to_idx is not None:
+            atom_types = self.z_to_idx[atom_types]
+
         h = self.atom_emb(atom_types)
         edge_rbf = self.rbf(edge_dist)
         h = self.egnn1(h, pos, edge_index, edge_rbf)
@@ -143,7 +208,7 @@ class MaterialBinaryVAEEncoder(nn.Module):
 
         # Build explicit global cell invariants if lattice is provided
         if target_lattice is not None:
-            lat_scale = torch.tensor([10.0, 10.0, 10.0, 180.0, 180.0, 180.0], device=h.device)
+            lat_scale = torch.tensor([20.0, 20.0, 20.0, 180.0, 180.0, 180.0], device=h.device)
             norm_lat = target_lattice / lat_scale
             vol_proxy = (target_lattice[:, 0] * target_lattice[:, 1] * target_lattice[:, 2]).unsqueeze(-1) / (counts * 20.0)
             cell_feats = torch.cat([norm_lat, vol_proxy, counts / 24.0], dim=-1)
@@ -184,10 +249,11 @@ class ResidualDecoderBlock(nn.Module):
 
 
 class MaterialDecoder(nn.Module):
-    def __init__(self, latent_bits: int = 12, max_atoms: int = 24, num_elements: int = 100, hidden_dim: int = 256):
+    def __init__(self, latent_bits: int = 64, max_atoms: int = 24, num_elements: int = 2, hidden_dim: int = 256):
         super().__init__()
         self.max_atoms = max_atoms
         self.num_elements = num_elements
+        self.predict_types = (num_elements > 2)
 
         self.in_proj = nn.Sequential(
             nn.Linear(latent_bits, hidden_dim),
@@ -202,7 +268,11 @@ class MaterialDecoder(nn.Module):
         self.fc_lattice = nn.Linear(hidden_dim, 6)
         self.fc_coords = nn.Linear(hidden_dim, max_atoms * 3)
         self.fc_mask = nn.Linear(hidden_dim, max_atoms)
-        self.fc_types = nn.Linear(hidden_dim, max_atoms * num_elements)
+        
+        if self.predict_types:
+            self.fc_types = nn.Linear(hidden_dim, max_atoms * num_elements)
+        else:
+            self.fc_types = None
 
     def forward(self, z):
         h = self.res3(self.res2(self.res1(self.in_proj(z))))
@@ -215,27 +285,62 @@ class MaterialDecoder(nn.Module):
         frac_coords = torch.sigmoid(self.fc_coords(h).view(-1, self.max_atoms, 3))
         mask_logits = self.fc_mask(h)
         
-        type_logits = self.fc_types(h).view(-1, self.max_atoms, self.num_elements)
+        if self.predict_types:
+            type_logits = self.fc_types(h).view(-1, self.max_atoms, self.num_elements)
+        else:
+            type_logits = None
         
         return lattice_params, frac_coords, mask_logits, type_logits
 
-
 class FullBinaryVAE(nn.Module):
-    def __init__(self, encoder, decoder):
+    def __init__(self, encoder, decoder, allowed_elements: str | list[int] = "carbon_24"):
         super().__init__()
         self.encoder = encoder
         self.decoder = decoder
-        
+
+        # Resolve preset name or custom list of atomic numbers
+        if isinstance(allowed_elements, str):
+            if allowed_elements not in ELEMENT_VOCABS:
+                raise ValueError(f"Unknown preset '{allowed_elements}'. Choose from {list(ELEMENT_VOCABS.keys())}")
+            z_list = sorted(ELEMENT_VOCABS[allowed_elements])
+        else:
+            z_list = sorted(set(allowed_elements))
+
+        # Index 0 is reserved for padding; 1..K are the active atomic numbers
+        idx_to_z = torch.tensor([0] + z_list, dtype=torch.long)
+        z_to_idx = torch.zeros(120, dtype=torch.long)
+        for idx, z in enumerate(z_list, start=1):
+            z_to_idx[z] = idx
+
+        # Registered as buffers -> saved in checkpoints & automatically follow .to(device)
+        self.register_buffer("idx_to_z", idx_to_z)
+        self.register_buffer("z_to_idx", z_to_idx)
+
+        self.num_active_elements = len(z_list)
+        self.is_single_element = (self.num_active_elements == 1)
+
+    def encode_types(self, atomic_numbers: torch.Tensor) -> torch.Tensor:
+        """Maps raw atomic numbers Z -> compact class indices [0..K]."""
+        return self.z_to_idx[atomic_numbers.long()]
+
+    def decode_types(self, class_indices: torch.Tensor) -> torch.Tensor:
+        """Maps compact class indices [0..K] -> raw atomic numbers Z."""
+        return self.idx_to_z[class_indices.long()]
+
     def forward(self, atom_types, pos, edge_index, edge_dist, batch_idx=None, target_lattice=None, temp: float = 1.0, hard: bool = True):
+        # Convert raw Z -> compact class index before embedding
+        compact_types = self.encode_types(atom_types)
+
         discrete_z, enc_logits = self.encoder(
-            atom_types, pos, edge_index, edge_dist, batch_idx=batch_idx, target_lattice=target_lattice, temp=temp, hard=hard
+            compact_types, pos, edge_index, edge_dist,
+            batch_idx=batch_idx, target_lattice=target_lattice, temp=temp, hard=hard
         )
         pred_lattice, pred_coords, pred_mask_logits, pred_type_logits = self.decoder(discrete_z)
         return {
             "pred_lattice": pred_lattice,
             "pred_coords": pred_coords,
             "pred_mask_logits": pred_mask_logits,
-            "pred_type_logits": pred_type_logits,
+            "pred_type_logits": pred_type_logits,   # None if single-element (Carbon-24)
             "encoder_logits": enc_logits,
             "discrete_z": discrete_z
         }
@@ -300,67 +405,86 @@ def periodic_hungarian_coord_loss(
 
     return total_loss / batch_size
 
-
 def periodic_hungarian_joint_loss(
-    pred_coords: torch.Tensor,       # [B, max_atoms, 3]
-    pred_type_logits: torch.Tensor,  # [B, max_atoms, num_elements]
-    target_coords: torch.Tensor,     # [B, max_atoms, 3]
-    target_types: torch.Tensor,      # [B, max_atoms] (long, 0 = padding)
-    target_lattice: torch.Tensor,    # [B, 6]
-    num_target_atoms: torch.Tensor,  # [B]
-    type_cost_weight: float = 0.5,   # Weight of type mismatch in the matching cost
-    label_smoothing: float = 0.05
+    pred_coords: torch.Tensor,            # [B, max_atoms, 3]
+    pred_type_logits: torch.Tensor | None,# [B, max_atoms, num_elements] or None for single-element (e.g. Carbon-24)
+    target_coords: torch.Tensor,          # [B, max_atoms, 3]
+    target_types: torch.Tensor | None,    # [B, max_atoms] (long, compact indices 1..K, 0 = padding) or None
+    target_lattice: torch.Tensor,         # [B, 6] (a, b, c, alpha, beta, gamma)
+    num_target_atoms: torch.Tensor,       # [B] number of real atoms per crystal
+    type_cost_weight: float = 0.5,        # Weight of element mismatch inside the Hungarian cost matrix
+    label_smoothing: float = 0.05         # Smoothing for cross-entropy to help rare elements
 ):
+    """
+    Computes permutation-invariant coordinate and (optionally) element-type reconstruction losses
+    using periodic Hungarian matching.
+
+    - Single-element mode (pred_type_logits is None): matches purely on periodic Cartesian distance
+      and returns (loss_coord, 0.0), preserving exact Carbon-24 behavior.
+    - Multi-element mode: matches using a joint cost (distance + type_cost_weight * CE) so that
+      predicted atom slots stay aligned with the right chemical species, then accumulates
+      differentiable coordinate and cross-entropy losses on the matched pairs.
+    """
     batch_size = pred_coords.size(0)
     device = pred_coords.device
-    
-    total_coord_loss = 0.0
-    total_type_loss = 0.0
+
+    # Initialize as tensors on the right device so zero-loss cases stay autograd-safe
+    total_coord_loss = torch.tensor(0.0, device=device)
+    total_type_loss = torch.tensor(0.0, device=device)
+    predict_types = pred_type_logits is not None and target_types is not None
 
     for b in range(batch_size):
         n = num_target_atoms[b].item()
         if n == 0:
             continue
 
-        # Slice active slots [n, ...]
+        # Slice active (non-padded) atom slots [n, ...]
         p_c = pred_coords[b, :n]         # [n, 3]
         t_c = target_coords[b, :n]       # [n, 3]
-        p_t = pred_type_logits[b, :n]    # [n, num_elements]
-        t_t = target_types[b, :n]        # [n]
 
         # 1. Pairwise periodic fractional distance matrix [n, n]
+        # Wrap differences into [-0.5, 0.5] to respect periodic boundary conditions
         diff = p_c.unsqueeze(1) - t_c.unsqueeze(0)
         diff = diff - torch.round(diff)
-        
+
         # Approximate Cartesian scaling using lattice lengths (a, b, c)
         lengths = target_lattice[b, :3].view(1, 1, 3)
         dist_matrix = torch.sqrt(((diff * lengths) ** 2).sum(dim=-1) + 1e-8)
 
-        # 2. Pairwise negative log-likelihood (CE) matrix [n, n]
-        # log_probs[i, c] = log P(pred slot i is element c)
-        log_probs = F.log_softmax(p_t, dim=-1)
-        # Gather log prob of each target atom t_t[j] for every predicted slot i
-        ce_matrix = -log_probs[:, t_t]   # [n, n]
+        # 2. Build Hungarian matching cost matrix (detached from autograd)
+        if predict_types:
+            p_t = pred_type_logits[b, :n]    # [n, num_elements]
+            t_t = target_types[b, :n]        # [n] compact class indices (0 = pad, 1..K = active elements)
 
-        # 3. Run Hungarian matching on combined cost matrix (detached)
-        cost_matrix = (dist_matrix + type_cost_weight * ce_matrix).detach().cpu().numpy()
+            # Pairwise negative log-likelihood matrix [n, n]:
+            # ce_matrix[i, j] = -log P(predicted slot i is target atom j's element)
+            log_probs = F.log_softmax(p_t, dim=-1)
+            ce_matrix = -log_probs[:, t_t]
+
+            # Combine geometry + chemistry cost so slots align with both position and element
+            cost_matrix = (dist_matrix + type_cost_weight * ce_matrix).detach().cpu().numpy()
+        else:
+            # Single-element mode (e.g., Carbon-24): match purely on periodic distance
+            cost_matrix = dist_matrix.detach().cpu().numpy()
+
+        # 3. Solve optimal 1-to-1 slot assignment on CPU
         pred_ind, target_ind = linear_sum_assignment(cost_matrix)
-
-        # Convert indices back to tensors on device
         pred_ind_t = torch.tensor(pred_ind, dtype=torch.long, device=device)
         target_ind_t = torch.tensor(target_ind, dtype=torch.long, device=device)
 
-        # 4. Accumulate differentiable losses on the matched pairs
+        # 4. Accumulate differentiable coordinate loss on matched pairs
         matched_dist = dist_matrix[pred_ind_t, target_ind_t]
-        total_coord_loss += matched_dist.mean()
+        total_coord_loss = total_coord_loss + matched_dist.mean()
 
-        matched_type_loss = F.cross_entropy(
-            p_t[pred_ind_t],
-            t_t[target_ind_t],
-            ignore_index=0,
-            label_smoothing=label_smoothing
-        )
-        total_type_loss += matched_type_loss
+        # 5. Accumulate differentiable element-type cross-entropy on the exact same matched pairs
+        if predict_types:
+            matched_type_loss = F.cross_entropy(
+                p_t[pred_ind_t],
+                t_t[target_ind_t],
+                ignore_index=0,  # Ignore padding class index 0
+                label_smoothing=label_smoothing
+            )
+            total_type_loss = total_type_loss + matched_type_loss
 
     return total_coord_loss / batch_size, total_type_loss / batch_size
 # class BinaryVAELoss(nn.Module):

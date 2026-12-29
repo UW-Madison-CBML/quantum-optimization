@@ -9,6 +9,7 @@ from pymatgen.core import Structure
 from tqdm import tqdm
 from pymatgen.core import Structure, Lattice
 from pymatgen.analysis.structure_matcher import StructureMatcher
+import csv
 
 def parse_cif_for_vae(cif_str: str, radius: float = 5.0, max_num_nbr: int = 12, max_atoms: int = 24):
     struct = Structure.from_str(cif_str, fmt="cif")
@@ -118,13 +119,14 @@ def collate_vae_batch(batch):
         "num_target_atoms": torch.cat(num_target_atoms, dim=0)
     }
     
-def decode_to_pymatgen_structure(pred_lattice, pred_coords, pred_mask_logits, pred_type_logits, threshold: float = 0.5) -> Structure:
+def decode_to_pymatgen_structure(pred_lattice, pred_coords, pred_mask_logits, pred_type_logits, idx_to_z: torch.Tensor = None,  threshold: float = 0.5) -> Structure:
     """Converts single-sample decoder outputs into a Pymatgen Structure with predicted elements."""
     lat = pred_lattice.detach().cpu().numpy()
     lattice = Lattice.from_parameters(
         a=float(lat[0]), b=float(lat[1]), c=float(lat[2]),
         alpha=float(lat[3]), beta=float(lat[4]), gamma=float(lat[5])
     )
+    
     probs = torch.sigmoid(pred_mask_logits).detach().cpu()
     active = probs > threshold
     if active.sum().item() == 0:
@@ -132,11 +134,17 @@ def decode_to_pymatgen_structure(pred_lattice, pred_coords, pred_mask_logits, pr
 
     coords = (pred_coords[active].detach().cpu().numpy()) % 1.0
     
-    # Slice [:, 1:] so the decoder can never predict padding index 0
-    active_type_logits = pred_type_logits[active, 1:].detach().cpu()
-    species = (torch.argmax(active_type_logits, dim=-1) + 1).tolist()  # atomic numbers Z >= 1
+    if pred_type_logits is None:
+        # Single-element mode: read the sole element directly from idx_to_z[1]
+        z_val = int(idx_to_z[1].item()) if idx_to_z is not None else 6
+        species = [z_val] * len(coords)
+    else:
+        active_logits = pred_type_logits[active, 1:].detach().cpu()  # skip padding index 0
+        class_ids = torch.argmax(active_logits, dim=-1) + 1          # 1..K
+        species = idx_to_z.cpu()[class_ids].tolist() if idx_to_z is not None else class_ids.tolist()
 
     return Structure(lattice, species, coords)
+
 
 @torch.no_grad()
 def evaluate_binary_vae(
@@ -181,8 +189,8 @@ def evaluate_binary_vae(
         target_types = batch["target_types"].to(device)
 
         outputs = model(
-            atom_types, 
-            pos, 
+            atom_types,
+            pos,
             edge_index,
             edge_dist,
             batch_idx=batch_idx,
@@ -191,18 +199,26 @@ def evaluate_binary_vae(
             hard=True
         )
 
+        # Map raw atomic numbers Z -> compact class indices [0..K] for multi-element loss
+        pred_type_logits = outputs["pred_type_logits"]
+        compact_target_types = (
+            model.encode_types(target_types)
+            if pred_type_logits is not None
+            else target_types
+        )
+
         _, breakdown = criterion(
             outputs["pred_lattice"],
             outputs["pred_coords"],
             outputs["pred_mask_logits"],
-            outputs["pred_type_logits"],
+            pred_type_logits,
             outputs["encoder_logits"],
             target_lattice,
             target_coords,
-            target_types,
+            compact_target_types,
             num_target_atoms
         )
-        
+
         metrics["type"] += breakdown["loss_type"]
         metrics["total"] += breakdown["loss_total"]
         metrics["recon"] += breakdown["loss_recon"]
@@ -231,7 +247,8 @@ def evaluate_binary_vae(
                     outputs["pred_lattice"][b],
                     outputs["pred_coords"][b],
                     outputs["pred_mask_logits"][b],
-                    outputs["pred_type_logits"][b]
+                    pred_type_logits[b] if pred_type_logits is not None else None,
+                    idx_to_z=model.idx_to_z
                 )
                 rms_res = matcher.get_rms_dist(orig_struct, recon_struct)
                 if rms_res is not None:
@@ -305,7 +322,6 @@ def evaluate_bit_health(model: nn.Module, dataloader: DataLoader, device: torch.
     print(f"Dead/saturated bits (<5% or >95%): {dead_bits} / {z.size(1)}")
     print("Per-bit activation rates:", bit_rates.round(decimals=2).tolist())
 
-
 def train_binary_vae_pipeline(
     model: nn.Module,
     criterion: nn.Module,
@@ -317,15 +333,29 @@ def train_binary_vae_pipeline(
     warmup_epochs: int = 10,
     eval_every: int = 5,
     save_every: int = 10,
-    checkpoint_dir: str = "./vae_checkpoints"
+    checkpoint_dir: str = "./vae_checkpoints",
+    log_csv: str = "training_stats.csv"
 ):
     os.makedirs(checkpoint_dir, exist_ok=True)
+    csv_path = os.path.join(checkpoint_dir, log_csv)
+    csv_fields = [
+        "epoch", "lr", "temp", "beta",
+        "train_total", "train_recon", "train_lat", "train_mask", "train_coord", "train_type", "train_kl",
+        "test_total", "test_recon", "test_lat", "test_mask", "test_coord", "test_type", "test_kl",
+        "test_unique_bitstrings", "test_total_samples", "test_active_bits", "test_total_bits",
+        "test_match_rate", "test_mean_rms"
+    ]
+
+    with open(csv_path, mode="w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=csv_fields)
+        writer.writeheader()
+
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device)
 
     best_test_recon = float("inf")
-    print(f"=== Training Binary VAE on Device: {device} ===")
+    print(f"=== Training Binary VAE on Device: {device} (logging to {csv_path}) ===")
 
     for epoch in range(1, num_epochs + 1):
         model.train()
@@ -358,15 +388,23 @@ def train_binary_vae_pipeline(
                 hard=True
             )
 
+            # Map raw atomic numbers Z -> compact class indices [0..K] for multi-element loss
+            pred_type_logits = outputs["pred_type_logits"]
+            compact_target_types = (
+                model.encode_types(target_types)
+                if pred_type_logits is not None
+                else target_types
+            )
+
             loss, breakdown = criterion(
                 outputs["pred_lattice"],
                 outputs["pred_coords"],
                 outputs["pred_mask_logits"],
-                outputs["pred_type_logits"],
+                pred_type_logits,
                 outputs["encoder_logits"],
                 target_lattice,
                 target_coords,
-                target_types,
+                compact_target_types,
                 num_target_atoms
             )
 
@@ -393,6 +431,21 @@ def train_binary_vae_pipeline(
             f"β: {current_beta:.4f}"
         )
 
+        # Prepare CSV row for this epoch
+        row = {
+            "epoch": epoch,
+            "lr": optimizer.param_groups[0]["lr"],
+            "temp": current_temp,
+            "beta": current_beta,
+            "train_total": epoch_metrics["total"],
+            "train_recon": epoch_metrics["recon"],
+            "train_lat": epoch_metrics["lat"],
+            "train_mask": epoch_metrics["mask"],
+            "train_coord": epoch_metrics["coord"],
+            "train_type": epoch_metrics["type"],
+            "train_kl": epoch_metrics["kl"],
+        }
+
         # Periodic evaluation on test_dataloader
         if test_dataloader is not None and (epoch % eval_every == 0 or epoch == num_epochs):
             test_metrics = evaluate_binary_vae(
@@ -401,15 +454,30 @@ def train_binary_vae_pipeline(
                 test_dataloader=test_dataloader,
                 train_dataloader=dataloader,
                 device=device,
-                compute_rms=(epoch == num_epochs)  # Full StructureMatcher RMS on final epoch
+                compute_rms=(epoch == num_epochs)
             )
             log_msg += (
                 f" || Test Rec: {test_metrics['recon']:.4f} "
-                f"(Coord: {test_metrics['coord']:.3f} Å) | "
+                f"(Coord: {test_metrics['coord']:.3f} Å, Type: {test_metrics['type']:.3f}) | "
                 f"Unique: {test_metrics['unique_bitstrings']}/{test_metrics['total_samples']}"
             )
 
-            # Save best model based on held-out test reconstruction loss
+            row.update({
+                "test_total": test_metrics["total"],
+                "test_recon": test_metrics["recon"],
+                "test_lat": test_metrics["lat"],
+                "test_mask": test_metrics["mask"],
+                "test_coord": test_metrics["coord"],
+                "test_type": test_metrics["type"],
+                "test_kl": test_metrics["kl"],
+                "test_unique_bitstrings": test_metrics["unique_bitstrings"],
+                "test_total_samples": test_metrics["total_samples"],
+                "test_active_bits": test_metrics["active_bits"],
+                "test_total_bits": test_metrics["total_bits"],
+                "test_match_rate": test_metrics.get("match_rate", ""),
+                "test_mean_rms": test_metrics.get("mean_rms", ""),
+            })
+
             if test_metrics["recon"] < best_test_recon:
                 best_test_recon = test_metrics["recon"]
                 best_path = os.path.join(checkpoint_dir, "best_binary_vae.pt")
@@ -421,6 +489,11 @@ def train_binary_vae_pipeline(
                     "test_metrics": test_metrics
                 }, best_path)
                 log_msg += " [Best Saved]"
+
+        # Append row immediately so stats are preserved even if training is interrupted
+        with open(csv_path, mode="a", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=csv_fields)
+            writer.writerow(row)
 
         print(log_msg)
 
