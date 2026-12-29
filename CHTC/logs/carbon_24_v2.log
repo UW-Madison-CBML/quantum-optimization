@@ -1,0 +1,46 @@
+000 (10383968.000.000) 2026-12-29 17:20:39 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10383968.000.000) 2026-12-29 17:21:29 Started transferring input files
+	Transferring to host: <128.105.76.51:9618?addrs=[2607-f388-2200-100-925a-8ff-fe34-15b6]-9618+128.105.76.51-9618&alias=zliu-chtcgpu5000.chtc.wisc.edu&noUDP&sock=slot3_4_944945_fc73_60057>
+...
+040 (10383968.000.000) 2026-12-29 17:21:29 Finished transferring input files
+...
+001 (10383968.000.000) 2026-12-29 17:21:39 Job executing on host: <128.105.76.51:9618?addrs=[2607-f388-2200-100-925a-8ff-fe34-15b6]-9618+128.105.76.51-9618&alias=zliu-chtcgpu5000.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot3_4@zliu-chtcgpu5000.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_57c0fd58 }
+	CondorScratchDir = "/var/lib/condor/execute/slot3/dir_3714955/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_57c0fd58 = [ Id = "GPU-57c0fd58"; Vendor = "NVIDIA"; Capability = 8.9; DeviceName = "NVIDIA L40S"; DeviceUuid = "57c0fd58-86d9-a141-37fb-b93c6ea11f34"; ECCEnabled = true; Integrated = false; NvidiaDriver = "590.48.01"; DriverVersion = 13.1; DevicePciBusId = "0000:A1:00.0"; GlobalMemoryMb = 45460; MaxSupportedVersion = 13010 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10383968.000.000) 2026-12-29 17:23:14 Image size of job updated: 368
+	368  -  MemoryUsage of job (MB)
+	376836  -  ResidentSetSize of job (KB)
+...
+040 (10383968.000.000) 2026-12-29 17:23:14 Started transferring output files
+...
+040 (10383968.000.000) 2026-12-29 17:23:14 Finished transferring output files
+...
+005 (10383968.000.000) 2026-12-29 17:23:14 Job terminated.
+	(1) Normal termination (return value 1)
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	25503  -  Run Bytes Sent By Job
+	70920096  -  Run Bytes Received By Job
+	25503  -  Total Bytes Sent By Job
+	70920096  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :        0        4         4 
+	   Disk (KB)            :    69484 20971520  20971520 
+	   GPUs                 :                 1         1 "GPU-57c0fd58"
+	   GpusMemory (MB)      :      736                    
+	   IoHeavy              :                           0 
+	   Memory (MB)          :      368    16384     16384 
+	   TimeExecute (s)      :       33                    
+	   TimeSlotBusy (s)     :      105                    
+...

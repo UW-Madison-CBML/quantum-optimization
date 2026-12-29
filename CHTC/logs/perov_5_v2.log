@@ -1,0 +1,51 @@
+000 (10383962.000.000) 2026-12-29 17:18:07 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10383962.000.000) 2026-12-29 17:20:21 Started transferring input files
+	Transferring to host: <128.105.68.97:9618?addrs=[2607-f388-2200-100-ac0-ebff-fe99-a130]-9618+128.105.68.97-9618&alias=gpu2005.chtc.wisc.edu&noUDP&sock=slot2_4_2469502_4f7f_59807>
+...
+040 (10383962.000.000) 2026-12-29 17:20:21 Finished transferring input files
+...
+001 (10383962.000.000) 2026-12-29 17:20:30 Job executing on host: <128.105.68.97:9618?addrs=[2607-f388-2200-100-ac0-ebff-fe99-a130]-9618+128.105.68.97-9618&alias=gpu2005.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_4@gpu2005.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_5ce66687 }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_1245506/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_5ce66687 = [ Id = "GPU-5ce66687"; Vendor = "NVIDIA"; Capability = 8.0; DeviceName = "NVIDIA A100-SXM4-80GB"; DeviceUuid = "5ce66687-4f41-8399-b7ac-3295282816bb"; ECCEnabled = true; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:C1:00.0"; GlobalMemoryMb = 81154; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10383962.000.000) 2026-12-29 17:22:03 Image size of job updated: 400
+	400  -  MemoryUsage of job (MB)
+	410564  -  ResidentSetSize of job (KB)
+...
+040 (10383962.000.000) 2026-12-29 17:22:03 Started transferring output files
+...
+040 (10383962.000.000) 2026-12-29 17:22:03 Finished transferring output files
+...
+005 (10383962.000.000) 2026-12-29 17:22:04 Job terminated.
+	(1) Normal termination (return value 1)
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	34713  -  Run Bytes Sent By Job
+	70920096  -  Run Bytes Received By Job
+	34713  -  Total Bytes Sent By Job
+	70920096  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :        0        4         4 
+	   Disk (KB)            :    69488 20971520  20971520 
+	   GPUs                 :        0        1         1 "GPU-5ce66687"
+	   GpusMemory (MB)      :      785                    
+	   IoHeavy              :                           0 
+	   Memory (MB)          :      400    16384     16384 
+	   TimeExecute (s)      :       43                    
+	   TimeSlotBusy (s)     :      103                    
+...
+000 (10384021.000.000) 2026-12-29 17:33:56 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+009 (10384021.000.000) 2026-12-29 17:34:09 Job was aborted.
+	via condor_rm (by user blazimy)
+...
