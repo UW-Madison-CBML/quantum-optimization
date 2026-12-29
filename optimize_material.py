@@ -179,6 +179,10 @@ qevo = QEVOMaterialOptimizer(
     results_dir="./",
 )
 
+best_params, meta = QEVOMaterialOptimizer.load_checkpoint(
+    "./saved_models/best_checkpoint.npz"
+)
+
 opt_result, history = qevo.optimize(
     maxiter=500,
     num_samples=500,
