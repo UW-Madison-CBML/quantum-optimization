@@ -407,28 +407,17 @@ def periodic_hungarian_coord_loss(
 
 def periodic_hungarian_joint_loss(
     pred_coords: torch.Tensor,            # [B, max_atoms, 3]
-    pred_type_logits: torch.Tensor | None,# [B, max_atoms, num_elements] or None for single-element (e.g. Carbon-24)
+    pred_type_logits: torch.Tensor | None,# [B, max_atoms, num_elements] or None
     target_coords: torch.Tensor,          # [B, max_atoms, 3]
-    target_types: torch.Tensor | None,    # [B, max_atoms] (long, compact indices 1..K, 0 = padding) or None
+    target_types: torch.Tensor | None,    # [B, max_atoms] (0 = pad, 1..K = elements) or None
     target_lattice: torch.Tensor,         # [B, 6] (a, b, c, alpha, beta, gamma)
-    num_target_atoms: torch.Tensor,       # [B] number of real atoms per crystal
-    type_cost_weight: float = 0.5,        # Weight of element mismatch inside the Hungarian cost matrix
-    label_smoothing: float = 0.05         # Smoothing for cross-entropy to help rare elements
+    num_target_atoms: torch.Tensor,       # [B]
+    type_cost_weight: float = 0.25,       # Kept smaller so geometry still drives alignment early on
+    label_smoothing: float = 0.05
 ):
-    """
-    Computes permutation-invariant coordinate and (optionally) element-type reconstruction losses
-    using periodic Hungarian matching.
-
-    - Single-element mode (pred_type_logits is None): matches purely on periodic Cartesian distance
-      and returns (loss_coord, 0.0), preserving exact Carbon-24 behavior.
-    - Multi-element mode: matches using a joint cost (distance + type_cost_weight * CE) so that
-      predicted atom slots stay aligned with the right chemical species, then accumulates
-      differentiable coordinate and cross-entropy losses on the matched pairs.
-    """
     batch_size = pred_coords.size(0)
     device = pred_coords.device
 
-    # Initialize as tensors on the right device so zero-loss cases stay autograd-safe
     total_coord_loss = torch.tensor(0.0, device=device)
     total_type_loss = torch.tensor(0.0, device=device)
     predict_types = pred_type_logits is not None and target_types is not None
@@ -438,55 +427,138 @@ def periodic_hungarian_joint_loss(
         if n == 0:
             continue
 
-        # Slice active (non-padded) atom slots [n, ...]
-        p_c = pred_coords[b, :n]         # [n, 3]
-        t_c = target_coords[b, :n]       # [n, 3]
+        p_c = pred_coords[b, :n]                          # [n, 3]
+        t_c = target_coords[b, :n]                        # [n, 3]
+        lat_mat = lattice_params_to_matrix(target_lattice[b])  # [3, 3]
 
-        # 1. Pairwise periodic fractional distance matrix [n, n]
-        # Wrap differences into [-0.5, 0.5] to respect periodic boundary conditions
-        diff = p_c.unsqueeze(1) - t_c.unsqueeze(0)
-        diff = diff - torch.round(diff)
+        # 1. Restore translation invariance (origin anchoring) + exact Cartesian metric
+        pred_anchored = p_c.unsqueeze(0) - p_c.unsqueeze(1)    # [n_anchors, n_pred, 3]
+        target_anchored = t_c - t_c[0:1]                       # [n_target, 3]
 
-        # Approximate Cartesian scaling using lattice lengths (a, b, c)
-        lengths = target_lattice[b, :3].view(1, 1, 3)
-        dist_matrix = torch.sqrt(((diff * lengths) ** 2).sum(dim=-1) + 1e-8)
+        diff = pred_anchored.unsqueeze(2) - target_anchored.unsqueeze(0).unsqueeze(1)
+        diff = diff - torch.round(diff)                        # Periodic wrap [-0.5, 0.5]
+        cart_diff = torch.matmul(diff, lat_mat)                # True Ångström vectors
+        dists = torch.sqrt((cart_diff ** 2).sum(dim=-1) + 1e-8) # [n_anchors, n_pred, n_target]
 
-        # 2. Build Hungarian matching cost matrix (detached from autograd)
+        # Pick best origin anchor via fast Chamfer score
+        anchor_scores = dists.min(dim=2)[0].mean(dim=1) + dists.min(dim=1)[0].mean(dim=1)
+        best_anchor = torch.argmin(anchor_scores)
+        best_dist_matrix = dists[best_anchor]                  # [n, n]
+
+        # 2. Build Hungarian cost matrix (detached from autograd)
         if predict_types:
-            p_t = pred_type_logits[b, :n]    # [n, num_elements]
-            t_t = target_types[b, :n]        # [n] compact class indices (0 = pad, 1..K = active elements)
-
-            # Pairwise negative log-likelihood matrix [n, n]:
-            # ce_matrix[i, j] = -log P(predicted slot i is target atom j's element)
+            p_t = pred_type_logits[b, :n]
+            t_t = target_types[b, :n]
             log_probs = F.log_softmax(p_t, dim=-1)
             ce_matrix = -log_probs[:, t_t]
-
-            # Combine geometry + chemistry cost so slots align with both position and element
-            cost_matrix = (dist_matrix + type_cost_weight * ce_matrix).detach().cpu().numpy()
+            cost_matrix = (best_dist_matrix + type_cost_weight * ce_matrix).detach().cpu().numpy()
         else:
-            # Single-element mode (e.g., Carbon-24): match purely on periodic distance
-            cost_matrix = dist_matrix.detach().cpu().numpy()
+            cost_matrix = best_dist_matrix.detach().cpu().numpy()
 
-        # 3. Solve optimal 1-to-1 slot assignment on CPU
+        # 3. Solve optimal 1-to-1 slot assignment
         pred_ind, target_ind = linear_sum_assignment(cost_matrix)
         pred_ind_t = torch.tensor(pred_ind, dtype=torch.long, device=device)
         target_ind_t = torch.tensor(target_ind, dtype=torch.long, device=device)
 
-        # 4. Accumulate differentiable coordinate loss on matched pairs
-        matched_dist = dist_matrix[pred_ind_t, target_ind_t]
-        total_coord_loss = total_coord_loss + matched_dist.mean()
+        # 4. Accumulate differentiable coordinate & type losses
+        total_coord_loss = total_coord_loss + best_dist_matrix[pred_ind_t, target_ind_t].mean()
 
-        # 5. Accumulate differentiable element-type cross-entropy on the exact same matched pairs
         if predict_types:
             matched_type_loss = F.cross_entropy(
                 p_t[pred_ind_t],
                 t_t[target_ind_t],
-                ignore_index=0,  # Ignore padding class index 0
+                ignore_index=0,
                 label_smoothing=label_smoothing
             )
             total_type_loss = total_type_loss + matched_type_loss
 
     return total_coord_loss / batch_size, total_type_loss / batch_size
+
+# def periodic_hungarian_joint_loss(
+#     pred_coords: torch.Tensor,            # [B, max_atoms, 3]
+#     pred_type_logits: torch.Tensor | None,# [B, max_atoms, num_elements] or None for single-element (e.g. Carbon-24)
+#     target_coords: torch.Tensor,          # [B, max_atoms, 3]
+#     target_types: torch.Tensor | None,    # [B, max_atoms] (long, compact indices 1..K, 0 = padding) or None
+#     target_lattice: torch.Tensor,         # [B, 6] (a, b, c, alpha, beta, gamma)
+#     num_target_atoms: torch.Tensor,       # [B] number of real atoms per crystal
+#     type_cost_weight: float = 0.5,        # Weight of element mismatch inside the Hungarian cost matrix
+#     label_smoothing: float = 0.05         # Smoothing for cross-entropy to help rare elements
+# ):
+#     """
+#     Computes permutation-invariant coordinate and (optionally) element-type reconstruction losses
+#     using periodic Hungarian matching.
+
+#     - Single-element mode (pred_type_logits is None): matches purely on periodic Cartesian distance
+#       and returns (loss_coord, 0.0), preserving exact Carbon-24 behavior.
+#     - Multi-element mode: matches using a joint cost (distance + type_cost_weight * CE) so that
+#       predicted atom slots stay aligned with the right chemical species, then accumulates
+#       differentiable coordinate and cross-entropy losses on the matched pairs.
+#     """
+#     batch_size = pred_coords.size(0)
+#     device = pred_coords.device
+
+#     # Initialize as tensors on the right device so zero-loss cases stay autograd-safe
+#     total_coord_loss = torch.tensor(0.0, device=device)
+#     total_type_loss = torch.tensor(0.0, device=device)
+#     predict_types = pred_type_logits is not None and target_types is not None
+
+#     for b in range(batch_size):
+#         n = num_target_atoms[b].item()
+#         if n == 0:
+#             continue
+
+#         # Slice active (non-padded) atom slots [n, ...]
+#         p_c = pred_coords[b, :n]         # [n, 3]
+#         t_c = target_coords[b, :n]       # [n, 3]
+
+#         # 1. Pairwise periodic fractional distance matrix [n, n]
+#         # Wrap differences into [-0.5, 0.5] to respect periodic boundary conditions
+#         diff = p_c.unsqueeze(1) - t_c.unsqueeze(0)
+#         diff = diff - torch.round(diff)
+
+#         # Approximate Cartesian scaling using lattice lengths (a, b, c)
+#         lengths = target_lattice[b, :3].view(1, 1, 3)
+#         dist_matrix = torch.sqrt(((diff * lengths) ** 2).sum(dim=-1) + 1e-8)
+
+#         # 2. Build Hungarian matching cost matrix (detached from autograd)
+#         if predict_types:
+#             p_t = pred_type_logits[b, :n]    # [n, num_elements]
+#             t_t = target_types[b, :n]        # [n] compact class indices (0 = pad, 1..K = active elements)
+
+#             # Pairwise negative log-likelihood matrix [n, n]:
+#             # ce_matrix[i, j] = -log P(predicted slot i is target atom j's element)
+#             log_probs = F.log_softmax(p_t, dim=-1)
+#             ce_matrix = -log_probs[:, t_t]
+
+#             # Combine geometry + chemistry cost so slots align with both position and element
+#             cost_matrix = (dist_matrix + type_cost_weight * ce_matrix).detach().cpu().numpy()
+#         else:
+#             # Single-element mode (e.g., Carbon-24): match purely on periodic distance
+#             cost_matrix = dist_matrix.detach().cpu().numpy()
+
+#         # 3. Solve optimal 1-to-1 slot assignment on CPU
+#         pred_ind, target_ind = linear_sum_assignment(cost_matrix)
+#         pred_ind_t = torch.tensor(pred_ind, dtype=torch.long, device=device)
+#         target_ind_t = torch.tensor(target_ind, dtype=torch.long, device=device)
+
+#         # 4. Accumulate differentiable coordinate loss on matched pairs
+#         matched_dist = dist_matrix[pred_ind_t, target_ind_t]
+#         total_coord_loss = total_coord_loss + matched_dist.mean()
+
+#         # 5. Accumulate differentiable element-type cross-entropy on the exact same matched pairs
+#         if predict_types:
+#             matched_type_loss = F.cross_entropy(
+#                 p_t[pred_ind_t],
+#                 t_t[target_ind_t],
+#                 ignore_index=0,  # Ignore padding class index 0
+#                 label_smoothing=label_smoothing
+#             )
+#             total_type_loss = total_type_loss + matched_type_loss
+
+#     return total_coord_loss / batch_size, total_type_loss / batch_size
+
+
+
 # class BinaryVAELoss(nn.Module):
 #     def __init__(self, w_lattice: float = 10.0, w_mask: float = 1.0, w_coord: float = 2.0, beta: float = 0.5):
 #         super().__init__()
