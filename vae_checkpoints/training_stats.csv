@@ -1,2 +1,0 @@
-epoch,lr,temp,beta,train_total,train_recon,train_lat,train_mask,train_coord,train_type,train_kl,test_total,test_recon,test_lat,test_mask,test_coord,test_type,test_kl,test_unique_bitstrings,test_total_samples,test_active_bits,test_total_bits,test_match_rate,test_mean_rms
-1,0.001,1.0,0.0,2.6849070015087935,2.6849070015087935,0.0005640689100788145,0.012625879288854365,0.31084135921908096,1.5705327171674917,6.2074160777347185,,,,,,,,,,,,,

@@ -547,14 +547,25 @@ def periodic_hungarian_joint_loss(
 #             "loss_coord": loss_coord.item(),
 #             "loss_kl": loss_kl.item()
 #         }
+
 class InfoMaxBinaryVAELoss(nn.Module):
-    def __init__(self, w_lattice: float = 10.0, w_mask: float = 1.0, w_coord: float = 10.0, w_type: float = 2.0, beta: float = 0.05, label_smoothing: float = 0.05):
+    def __init__(
+        self,
+        w_lattice: float = 10.0,
+        w_mask: float = 1.0,
+        w_coord: float = 10.0,
+        w_type: float = 2.0,
+        beta: float = 0.05,
+        type_cost_weight: float = 0.5,
+        label_smoothing: float = 0.05
+    ):
         super().__init__()
         self.w_lattice = w_lattice
         self.w_mask = w_mask
         self.w_coord = w_coord
         self.w_type = w_type
         self.beta = beta
+        self.type_cost_weight = type_cost_weight
         self.label_smoothing = label_smoothing
 
     def mutual_info_regularizer(self, logits: torch.Tensor) -> torch.Tensor:
@@ -589,30 +600,25 @@ class InfoMaxBinaryVAELoss(nn.Module):
         pred_lattice,
         pred_coords,
         pred_mask_logits,
-        pred_type_logits,      # [B, max_atoms, num_elements]
+        pred_type_logits,      # [B, max_atoms, num_elements] or None (single-element mode)
         encoder_logits,
         target_lattice,
         target_coords,
-        target_types,          # [B, max_atoms] (long, 0 = padding)
+        target_types,          # [B, max_atoms] (long, compact indices 1..K, 0 = padding) or None
         num_target_atoms
     ):
-        # Updated length scale for MP-20/Perovskites 
+        # 1. Normalized lattice parameter MSE (scaled for MP-20 / Perovskites)
         lat_scale = torch.tensor([20.0, 20.0, 20.0, 180.0, 180.0, 180.0], device=pred_lattice.device)
         loss_lattice = F.mse_loss(pred_lattice / lat_scale, target_lattice / lat_scale)
 
+        # 2. Atom existence mask BCE
         batch_size, max_atoms = pred_mask_logits.shape
         target_mask = torch.zeros((batch_size, max_atoms), device=pred_lattice.device)
         for b in range(batch_size):
             target_mask[b, :num_target_atoms[b]] = 1.0
         loss_mask = F.binary_cross_entropy_with_logits(pred_mask_logits, target_mask)
-        
-        loss_type = F.cross_entropy(
-            pred_type_logits.view(-1, pred_type_logits.size(-1)),
-            target_types.view(-1),
-            ignore_index=0,
-            label_smoothing=self.label_smoothing
-        )
 
+        # 3. Permutation-invariant coordinate + (optional) element-type loss via Hungarian matching
         loss_coord, loss_type = periodic_hungarian_joint_loss(
             pred_coords=pred_coords,
             pred_type_logits=pred_type_logits,
@@ -620,18 +626,26 @@ class InfoMaxBinaryVAELoss(nn.Module):
             target_types=target_types,
             target_lattice=target_lattice,
             num_target_atoms=num_target_atoms,
-            type_cost_weight=0.5,
+            type_cost_weight=self.type_cost_weight,
             label_smoothing=self.label_smoothing
         )
 
-        loss_mi = self.mutual_info_regularizer(encoder_logits) if encoder_logits.size(0) > 1 else torch.tensor(0.0, device=pred_lattice.device)
+        # 4. Mutual information / KL regularizer on binary encoder logits
+        loss_mi = (
+            self.mutual_info_regularizer(encoder_logits)
+            if encoder_logits.size(0) > 1
+            else torch.tensor(0.0, device=pred_lattice.device)
+        )
 
+        # 5. Combine reconstruction terms (skip type loss in single-element mode)
         loss_recon = (
             self.w_lattice * loss_lattice
             + self.w_mask * loss_mask
             + self.w_coord * loss_coord
-            + self.w_type * loss_type
         )
+        if pred_type_logits is not None:
+            loss_recon = loss_recon + self.w_type * loss_type
+
         total_loss = loss_recon + self.beta * loss_mi
 
         return total_loss, {
@@ -640,39 +654,39 @@ class InfoMaxBinaryVAELoss(nn.Module):
             "loss_lattice": loss_lattice.item(),
             "loss_mask": loss_mask.item(),
             "loss_coord": loss_coord.item(),
-            "loss_type": loss_type.item(),
+            "loss_type": loss_type.item() if torch.is_tensor(loss_type) else float(loss_type),
             "loss_kl": loss_mi.item()
         }
 
-def decode_to_pymatgen_structure(
-    lattice_param: torch.Tensor,
-    frac_coords: torch.Tensor,
-    mask_logits: torch.Tensor,
-    threshold: float = 0.5
-) -> Structure:
-    """
-    Converts single-sample decoded PyTorch tensors into a Pymatgen Structure object.
-    """
-    # 1. Construct Pymatgen Lattice from [a, b, c, alpha, beta, gamma]
-    a, b, c, alpha, beta, gamma = lattice_param.detach().cpu().numpy()
-    lattice = Lattice.from_parameters(a, b, c, alpha, beta, gamma)
+# def decode_to_pymatgen_structure(
+#     lattice_param: torch.Tensor,
+#     frac_coords: torch.Tensor,
+#     mask_logits: torch.Tensor,
+#     threshold: float = 0.5
+# ) -> Structure:
+#     """
+#     Converts single-sample decoded PyTorch tensors into a Pymatgen Structure object.
+#     """
+#     # 1. Construct Pymatgen Lattice from [a, b, c, alpha, beta, gamma]
+#     a, b, c, alpha, beta, gamma = lattice_param.detach().cpu().numpy()
+#     lattice = Lattice.from_parameters(a, b, c, alpha, beta, gamma)
 
-    # 2. Filter active Carbon atom positions based on site probabilities
-    mask_probs = torch.sigmoid(mask_logits).detach().cpu().numpy()
-    active_indices = np.where(mask_probs >= threshold)[0]
+#     # 2. Filter active Carbon atom positions based on site probabilities
+#     mask_probs = torch.sigmoid(mask_logits).detach().cpu().numpy()
+#     active_indices = np.where(mask_probs >= threshold)[0]
 
-    # Fallback: If no site passes threshold, select top 4 highest probability sites
-    if len(active_indices) == 0:
-        active_indices = np.argsort(mask_probs)[-4:]
+#     # Fallback: If no site passes threshold, select top 4 highest probability sites
+#     if len(active_indices) == 0:
+#         active_indices = np.argsort(mask_probs)[-4:]
 
-    active_coords = frac_coords[active_indices].detach().cpu().numpy()
-    species = ["C"] * len(active_indices)
+#     active_coords = frac_coords[active_indices].detach().cpu().numpy()
+#     species = ["C"] * len(active_indices)
 
-    # 3. Instantiate Pymatgen Structure
-    reconstructed_structure = Structure(
-        lattice=lattice,
-        species=species,
-        coords=active_coords,
-        coords_are_cartesian=False
-    )
-    return reconstructed_structure
+#     # 3. Instantiate Pymatgen Structure
+#     reconstructed_structure = Structure(
+#         lattice=lattice,
+#         species=species,
+#         coords=active_coords,
+#         coords_are_cartesian=False
+#     )
+#     return reconstructed_structure
