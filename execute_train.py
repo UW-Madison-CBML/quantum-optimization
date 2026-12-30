@@ -60,7 +60,7 @@ test_dataset = CIFDataset(test_df, cif_col="cif", radius=5.0, max_num_nbr=12, ma
 train_dataloader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, collate_fn=collate_vae_batch)
 test_dataloader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False, collate_fn=collate_vae_batch)
 
-vocab = ELEMENT_VOCABS["perov_5"]  # or "carbon_24", "mp_20", or custom list[int]
+vocab = ELEMENT_VOCABS["mp_20"]  # or "carbon_24", "mp_20", or custom list[int]
 num_elements = len(vocab) + 1      # +1 for padding index 0
 
 encoder = MaterialBinaryVAEEncoder(
@@ -79,7 +79,7 @@ decoder = MaterialDecoder(
 full_vae = FullBinaryVAE(encoder, decoder, allowed_elements=vocab)
 
 # criterion = BinaryVAELoss(w_lattice=1.0, w_mask=1.0, w_coord=5.0, beta=0.1)
-criterion = InfoMaxBinaryVAELoss(w_lattice=10.0, w_mask=1.0, w_coord=1.0, w_type=1.5, beta=0.1)
+criterion = InfoMaxBinaryVAELoss(w_lattice=10.0, w_mask=1.0, w_coord=5.0, w_type=1.5, beta=0.1)
 
 train_binary_vae_pipeline(
     model=full_vae,
