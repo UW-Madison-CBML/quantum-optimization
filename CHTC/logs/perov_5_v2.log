@@ -49,3 +49,60 @@
 009 (10384021.000.000) 2026-12-29 17:34:09 Job was aborted.
 	via condor_rm (by user blazimy)
 ...
+000 (10384187.000.000) 2026-12-29 18:27:19 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10384187.000.000) 2026-12-29 18:35:55 Started transferring input files
+	Transferring to host: <128.105.68.103:9618?addrs=[2607-f388-2200-100-1270-fdff-fe74-930]-9618+128.105.68.103-9618&alias=gpu2011.chtc.wisc.edu&noUDP&sock=slot2_8_3647137_b3af_65983>
+...
+040 (10384187.000.000) 2026-12-29 18:35:55 Finished transferring input files
+...
+001 (10384187.000.000) 2026-12-29 18:36:04 Job executing on host: <128.105.68.103:9618?addrs=[2607-f388-2200-100-1270-fdff-fe74-930]-9618+128.105.68.103-9618&alias=gpu2011.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_8@gpu2011.chtc.wisc.edu
+	AvailableGPUs = { GPUs_MIG_c5e1d4fb_0f82_5359_95a5_168b9fca8f6e }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_2159476/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_MIG_c5e1d4fb_0f82_5359_95a5_168b9fca8f6e = [ Id = "MIG-c5e1d4fb-0f82-5359-95a5-168b9fca8f6e"; Vendor = "NVIDIA"; Capability = 8.0; DeviceName = "NVIDIA A100-SXM4-80GB MIG 3g.40gb"; DeviceUuid = "MIG-c5e1d4fb-0f82-5359-95a5-168b9fca8f6e"; ECCEnabled = true; ParentUuid = "GPU-d1034b45-7fcb-9289-5396-8d94887048ff"; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:C1:00.0"; GlobalMemoryMb = 40100; MigGpuInstanceId = 1; MaxSupportedVersion = 12080; MigComputeInstanceId = 0 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10384187.000.000) 2026-12-29 18:41:04 Image size of job updated: 1190
+	1190  -  MemoryUsage of job (MB)
+	1219092  -  ResidentSetSize of job (KB)
+...
+006 (10384187.000.000) 2026-12-29 18:46:05 Image size of job updated: 1190
+	1190  -  MemoryUsage of job (MB)
+	1219148  -  ResidentSetSize of job (KB)
+...
+006 (10384187.000.000) 2026-12-29 18:51:05 Image size of job updated: 1191
+	1191  -  MemoryUsage of job (MB)
+	1219640  -  ResidentSetSize of job (KB)
+...
+006 (10384187.000.000) 2026-12-29 19:06:08 Image size of job updated: 1192
+	1192  -  MemoryUsage of job (MB)
+	1220760  -  ResidentSetSize of job (KB)
+...
+040 (10384187.000.000) 2026-12-29 19:22:59 Started transferring output files
+...
+040 (10384187.000.000) 2026-12-29 19:23:00 Finished transferring output files
+...
+005 (10384187.000.000) 2026-12-29 19:23:01 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 00:46:11, Sys 0 00:00:04  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:46:11, Sys 0 00:00:04  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	452731468  -  Run Bytes Sent By Job
+	70920110  -  Run Bytes Received By Job
+	452731468  -  Total Bytes Sent By Job
+	70920110  -  Total Bytes Received By Job
+	Partitionable Resources :     Usage  Request Allocated Assigned
+	   Cpus                 :      0.99        4         4 
+	   Disk (KB)            : 511477    20971520  20971520 
+	   GPUs                 :                  1         1 "MIG-c5e1d4fb-0f82-5359-95a5-168b9fca8f6e"
+	   IoHeavy              :                            0 
+	   Memory (MB)          :   1192       16384     16384 
+	   TimeExecute (s)      :   2813                       
+	   TimeSlotBusy (s)     :   2825                       
+...

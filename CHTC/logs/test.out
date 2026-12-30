@@ -1,0 +1,6 @@
+=== Training Binary VAE on Device: cuda (logging to ./checkpoints/training_stats.csv) ===
+Epoch [01/05] | Train Loss: 5.1281 (Rec: 5.1281, Coord: 1.329 Å, Type: 2.327) | β: 0.0000
+Epoch [02/05] | Train Loss: 4.2541 (Rec: 4.2541, Coord: 1.248 Å, Type: 1.858) | β: 0.0000
+Epoch [03/05] | Train Loss: 3.9991 (Rec: 3.9991, Coord: 1.220 Å, Type: 1.717) | β: 0.0000
+Epoch [04/05] | Train Loss: 3.8393 (Rec: 3.8393, Coord: 1.203 Å, Type: 1.628) | β: 0.0000
+Epoch [05/05] | Train Loss: 3.7242 (Rec: 3.7242, Coord: 1.192 Å, Type: 1.562) | β: 0.0000 || Test Rec: nan (Coord: 1.182 Å, Type: nan) | Unique: 8458/9046

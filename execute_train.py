@@ -36,7 +36,7 @@ BATCH_SIZE = 32
 # mp_test = pd.read_csv("./data/MP_20/test.csv").assign(source="mp_20")
 
 # perov_train = pd.read_csv("./data/perov_5/train.csv").assign(source="perov_5")
-# perov_test = pd.read_csv("./data/perov_5/test.csv").assign(source="perov_5")
+# perov_test = pd.read_csv("g/data/perov_5/test.csv").assign(source="perov_5")
 
 # train_df = pd.concat([carbon_train, mp_train, perov_train], ignore_index=True)
 # test_df = pd.concat([carbon_test, mp_test, perov_test], ignore_index=True)
@@ -60,7 +60,7 @@ test_dataset = CIFDataset(test_df, cif_col="cif", radius=5.0, max_num_nbr=12, ma
 train_dataloader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, collate_fn=collate_vae_batch)
 test_dataloader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False, collate_fn=collate_vae_batch)
 
-vocab = ELEMENT_VOCABS["mp_20"]  # or "carbon_24", "mp_20", or custom list[int]
+vocab = ELEMENT_VOCABS["perov_5"]  # or "carbon_24", "mp_20", or custom list[int]
 num_elements = len(vocab) + 1      # +1 for padding index 0
 
 encoder = MaterialBinaryVAEEncoder(

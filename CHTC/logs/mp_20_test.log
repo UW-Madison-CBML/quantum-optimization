@@ -48,3 +48,93 @@
 	   TimeExecute (s)      :   304                       
 	   TimeSlotBusy (s)     :   305                       
 ...
+000 (10384050.000.000) 2026-12-29 17:49:34 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10384050.000.000) 2026-12-29 17:50:51 Started transferring input files
+	Transferring to host: <128.105.68.100:9618?addrs=[2607-f388-2200-100-ac0-ebff-fe99-9a48]-9618+128.105.68.100-9618&alias=gpu2008.chtc.wisc.edu&noUDP&sock=slot2_1_672975_847f_61565>
+...
+040 (10384050.000.000) 2026-12-29 17:50:51 Finished transferring input files
+...
+001 (10384050.000.000) 2026-12-29 17:51:05 Job executing on host: <128.105.68.100:9618?addrs=[2607-f388-2200-100-ac0-ebff-fe99-9a48]-9618+128.105.68.100-9618&alias=gpu2008.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot2_1@gpu2008.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_053b14fc }
+	CondorScratchDir = "/var/lib/condor/execute/slot2/dir_2700486/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_053b14fc = [ Id = "GPU-053b14fc"; Vendor = "NVIDIA"; Capability = 8.0; DeviceName = "NVIDIA A100-SXM4-80GB"; DeviceUuid = "053b14fc-1ed2-3761-5d42-b3b824feb7d6"; ECCEnabled = true; Integrated = false; NvidiaDriver = "570.195.03"; DriverVersion = 12.8; DevicePciBusId = "0000:01:00.0"; GlobalMemoryMb = 81154; MaxSupportedVersion = 12080 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10384050.000.000) 2026-12-29 17:56:06 Image size of job updated: 1406
+	1406  -  MemoryUsage of job (MB)
+	1440452  -  ResidentSetSize of job (KB)
+...
+006 (10384050.000.000) 2026-12-29 18:01:07 Image size of job updated: 1414
+	1414  -  MemoryUsage of job (MB)
+	1448636  -  ResidentSetSize of job (KB)
+...
+006 (10384050.000.000) 2026-12-29 18:06:07 Image size of job updated: 1414
+	1414  -  MemoryUsage of job (MB)
+	1448652  -  ResidentSetSize of job (KB)
+...
+006 (10384050.000.000) 2026-12-29 18:11:08 Image size of job updated: 1414
+	1414  -  MemoryUsage of job (MB)
+	1448664  -  ResidentSetSize of job (KB)
+...
+006 (10384050.000.000) 2026-12-29 18:16:08 Image size of job updated: 1414
+	1414  -  MemoryUsage of job (MB)
+	1448696  -  ResidentSetSize of job (KB)
+...
+006 (10384050.000.000) 2026-12-29 18:21:08 Image size of job updated: 1414
+	1414  -  MemoryUsage of job (MB)
+	1448700  -  ResidentSetSize of job (KB)
+...
+006 (10384050.000.000) 2026-12-29 18:26:09 Image size of job updated: 1414
+	1414  -  MemoryUsage of job (MB)
+	1448708  -  ResidentSetSize of job (KB)
+...
+006 (10384050.000.000) 2026-12-29 18:31:10 Image size of job updated: 1414
+	1414  -  MemoryUsage of job (MB)
+	1448728  -  ResidentSetSize of job (KB)
+...
+006 (10384050.000.000) 2026-12-29 18:36:10 Image size of job updated: 1414
+	1414  -  MemoryUsage of job (MB)
+	1448776  -  ResidentSetSize of job (KB)
+...
+006 (10384050.000.000) 2026-12-29 18:41:11 Image size of job updated: 1414
+	1414  -  MemoryUsage of job (MB)
+	1448780  -  ResidentSetSize of job (KB)
+...
+006 (10384050.000.000) 2026-12-29 18:46:12 Image size of job updated: 1414
+	1414  -  MemoryUsage of job (MB)
+	1448808  -  ResidentSetSize of job (KB)
+...
+006 (10384050.000.000) 2026-12-29 19:49:41 Image size of job updated: 1417
+	1417  -  MemoryUsage of job (MB)
+	1451836  -  ResidentSetSize of job (KB)
+...
+040 (10384050.000.000) 2026-12-29 19:49:41 Started transferring output files
+...
+040 (10384050.000.000) 2026-12-29 19:49:42 Finished transferring output files
+...
+005 (10384050.000.000) 2026-12-29 19:49:43 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 01:56:39, Sys 0 00:00:08  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 01:56:39, Sys 0 00:00:08  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	516466955  -  Run Bytes Sent By Job
+	70920108  -  Run Bytes Received By Job
+	516466955  -  Total Bytes Sent By Job
+	70920108  -  Total Bytes Received By Job
+	Partitionable Resources :     Usage  Request Allocated Assigned
+	   Cpus                 :      0.99        4         4 
+	   Disk (KB)            : 573948    20971520  20971520 
+	   GPUs                 :      0.25        1         1 "GPU-053b14fc"
+	   GpusMemory (MB)      :   1366                       
+	   IoHeavy              :                            0 
+	   Memory (MB)          :   1417       16384     16384 
+	   TimeExecute (s)      :   7066                       
+	   TimeSlotBusy (s)     :   7132                       
+...

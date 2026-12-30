@@ -44,3 +44,61 @@
 	   TimeExecute (s)      :       33                    
 	   TimeSlotBusy (s)     :      105                    
 ...
+000 (10384185.000.000) 2026-12-29 18:26:32 Job submitted from host: <128.105.68.113:9618?addrs=[2607-f388-2200-100-eaeb-d3ff-fea7-d05e]-9618+128.105.68.113-9618&alias=ap2002.chtc.wisc.edu&noUDP&sock=schedd>
+...
+040 (10384185.000.000) 2026-12-29 18:29:26 Started transferring input files
+	Transferring to host: <128.105.76.52:9618?addrs=[2607-f388-2200-100-b65c-b5ff-fe81-e53e]-9618+128.105.76.52-9618&alias=dbrundage-chtcgpu5000.chtc.wisc.edu&noUDP&sock=slot3_4_2254718_8d60_54247>
+...
+040 (10384185.000.000) 2026-12-29 18:29:26 Finished transferring input files
+...
+001 (10384185.000.000) 2026-12-29 18:29:35 Job executing on host: <128.105.76.52:9618?addrs=[2607-f388-2200-100-b65c-b5ff-fe81-e53e]-9618+128.105.76.52-9618&alias=dbrundage-chtcgpu5000.chtc.wisc.edu&noUDP&sock=startd>
+	SlotName: slot3_4@dbrundage-chtcgpu5000.chtc.wisc.edu
+	AvailableGPUs = { GPUs_GPU_9e89182b }
+	CondorScratchDir = "/var/lib/condor/execute/slot3/dir_3312586/scratch"
+	Cpus = 4
+	Disk = 20971520
+	GPUs = 1
+	GPUs_GPU_9e89182b = [ Id = "GPU-9e89182b"; Vendor = "NVIDIA"; Capability = 9.0; DeviceName = "NVIDIA H200"; DeviceUuid = "9e89182b-1441-30ac-d288-312c06ffa4ea"; ECCEnabled = true; Integrated = false; NvidiaDriver = "590.48.01"; DriverVersion = 13.1; DevicePciBusId = "0000:DB:00.0"; GlobalMemoryMb = 143158; MaxSupportedVersion = 13010 ]
+	IoHeavy = 0
+	Memory = 16384
+...
+006 (10384185.000.000) 2026-12-29 18:34:36 Image size of job updated: 1248
+	1248  -  MemoryUsage of job (MB)
+	1278412  -  ResidentSetSize of job (KB)
+...
+006 (10384185.000.000) 2026-12-29 18:39:37 Image size of job updated: 1248
+	1248  -  MemoryUsage of job (MB)
+	1278700  -  ResidentSetSize of job (KB)
+...
+006 (10384185.000.000) 2026-12-29 18:44:38 Image size of job updated: 1248
+	1248  -  MemoryUsage of job (MB)
+	1278892  -  ResidentSetSize of job (KB)
+...
+006 (10384185.000.000) 2026-12-29 18:48:09 Image size of job updated: 1248
+	1248  -  MemoryUsage of job (MB)
+	1278928  -  ResidentSetSize of job (KB)
+...
+040 (10384185.000.000) 2026-12-29 18:48:09 Started transferring output files
+...
+040 (10384185.000.000) 2026-12-29 18:48:10 Finished transferring output files
+...
+005 (10384185.000.000) 2026-12-29 18:48:10 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 00:14:14, Sys 0 00:00:01  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:14:14, Sys 0 00:00:01  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	438999548  -  Run Bytes Sent By Job
+	70920110  -  Run Bytes Received By Job
+	438999548  -  Total Bytes Sent By Job
+	70920110  -  Total Bytes Received By Job
+	Partitionable Resources :     Usage  Request Allocated Assigned
+	   Cpus                 :      0           4         4 
+	   Disk (KB)            : 498208    20971520  20971520 
+	   GPUs                 :      0.24        1         1 "GPU-9e89182b"
+	   GpusMemory (MB)      :   1597                       
+	   IoHeavy              :                            0 
+	   Memory (MB)          :   1248       16384     16384 
+	   TimeExecute (s)      :   1071                       
+	   TimeSlotBusy (s)     :   1124                       
+...

@@ -1,0 +1,161 @@
+=== Training Binary VAE on Device: cuda (logging to ./checkpoints/training_stats.csv) ===
+Epoch [01/160] | Train Loss: nan (Rec: nan, Coord: 1.068 Å, Type: nan) | β: 0.0000
+Epoch [02/160] | Train Loss: nan (Rec: nan, Coord: 1.055 Å, Type: nan) | β: 0.0000
+Epoch [03/160] | Train Loss: nan (Rec: nan, Coord: 1.042 Å, Type: nan) | β: 0.0000
+Epoch [04/160] | Train Loss: nan (Rec: nan, Coord: 1.039 Å, Type: nan) | β: 0.0000
+Epoch [05/160] | Train Loss: nan (Rec: nan, Coord: 1.033 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.029 Å, Type: nan) | Unique: 517/2030
+Epoch [06/160] | Train Loss: nan (Rec: nan, Coord: 1.031 Å, Type: nan) | β: 0.0000
+Epoch [07/160] | Train Loss: nan (Rec: nan, Coord: 1.029 Å, Type: nan) | β: 0.0000
+Epoch [08/160] | Train Loss: nan (Rec: nan, Coord: 1.027 Å, Type: nan) | β: 0.0000
+Epoch [09/160] | Train Loss: nan (Rec: nan, Coord: 1.025 Å, Type: nan) | β: 0.0000
+Epoch [10/160] | Train Loss: nan (Rec: nan, Coord: 1.024 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.023 Å, Type: nan) | Unique: 511/2030
+Epoch [11/160] | Train Loss: nan (Rec: nan, Coord: 1.022 Å, Type: nan) | β: 0.0000
+Epoch [12/160] | Train Loss: nan (Rec: nan, Coord: 1.021 Å, Type: nan) | β: 0.0000
+Epoch [13/160] | Train Loss: nan (Rec: nan, Coord: 1.021 Å, Type: nan) | β: 0.0000
+Epoch [14/160] | Train Loss: nan (Rec: nan, Coord: 1.020 Å, Type: nan) | β: 0.0000
+Epoch [15/160] | Train Loss: nan (Rec: nan, Coord: 1.021 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.023 Å, Type: nan) | Unique: 510/2030
+Epoch [16/160] | Train Loss: nan (Rec: nan, Coord: 1.018 Å, Type: nan) | β: 0.0000
+Epoch [17/160] | Train Loss: nan (Rec: nan, Coord: 1.017 Å, Type: nan) | β: 0.0000
+Epoch [18/160] | Train Loss: nan (Rec: nan, Coord: 1.015 Å, Type: nan) | β: 0.0000
+Epoch [19/160] | Train Loss: nan (Rec: nan, Coord: 1.017 Å, Type: nan) | β: 0.0000
+Epoch [20/160] | Train Loss: nan (Rec: nan, Coord: 1.015 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.023 Å, Type: nan) | Unique: 566/2030
+Epoch [21/160] | Train Loss: nan (Rec: nan, Coord: 1.014 Å, Type: nan) | β: 0.0000
+Epoch [22/160] | Train Loss: nan (Rec: nan, Coord: 1.014 Å, Type: nan) | β: 0.0000
+Epoch [23/160] | Train Loss: nan (Rec: nan, Coord: 1.014 Å, Type: nan) | β: 0.0000
+Epoch [24/160] | Train Loss: nan (Rec: nan, Coord: 1.014 Å, Type: nan) | β: 0.0000
+Epoch [25/160] | Train Loss: nan (Rec: nan, Coord: 1.013 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.023 Å, Type: nan) | Unique: 510/2030
+Epoch [26/160] | Train Loss: nan (Rec: nan, Coord: 1.013 Å, Type: nan) | β: 0.0000
+Epoch [27/160] | Train Loss: nan (Rec: nan, Coord: 1.014 Å, Type: nan) | β: 0.0000
+Epoch [28/160] | Train Loss: nan (Rec: nan, Coord: 1.012 Å, Type: nan) | β: 0.0000
+Epoch [29/160] | Train Loss: nan (Rec: nan, Coord: 1.011 Å, Type: nan) | β: 0.0000
+Epoch [30/160] | Train Loss: nan (Rec: nan, Coord: 1.012 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.021 Å, Type: nan) | Unique: 625/2030
+Epoch [31/160] | Train Loss: nan (Rec: nan, Coord: 1.011 Å, Type: nan) | β: 0.0000
+Epoch [32/160] | Train Loss: nan (Rec: nan, Coord: 1.010 Å, Type: nan) | β: 0.0000
+Epoch [33/160] | Train Loss: nan (Rec: nan, Coord: 1.010 Å, Type: nan) | β: 0.0000
+Epoch [34/160] | Train Loss: nan (Rec: nan, Coord: 1.008 Å, Type: nan) | β: 0.0000
+Epoch [35/160] | Train Loss: nan (Rec: nan, Coord: 1.009 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.023 Å, Type: nan) | Unique: 632/2030
+Epoch [36/160] | Train Loss: nan (Rec: nan, Coord: 1.008 Å, Type: nan) | β: 0.0000
+Epoch [37/160] | Train Loss: nan (Rec: nan, Coord: 1.007 Å, Type: nan) | β: 0.0000
+Epoch [38/160] | Train Loss: nan (Rec: nan, Coord: 1.007 Å, Type: nan) | β: 0.0000
+Epoch [39/160] | Train Loss: nan (Rec: nan, Coord: 1.007 Å, Type: nan) | β: 0.0000
+Epoch [40/160] | Train Loss: nan (Rec: nan, Coord: 1.007 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.024 Å, Type: nan) | Unique: 665/2030
+Epoch [41/160] | Train Loss: nan (Rec: nan, Coord: 1.005 Å, Type: nan) | β: 0.0000
+Epoch [42/160] | Train Loss: nan (Rec: nan, Coord: 1.005 Å, Type: nan) | β: 0.0000
+Epoch [43/160] | Train Loss: nan (Rec: nan, Coord: 1.005 Å, Type: nan) | β: 0.0000
+Epoch [44/160] | Train Loss: nan (Rec: nan, Coord: 1.005 Å, Type: nan) | β: 0.0000
+Epoch [45/160] | Train Loss: nan (Rec: nan, Coord: 1.003 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.026 Å, Type: nan) | Unique: 724/2030
+Epoch [46/160] | Train Loss: nan (Rec: nan, Coord: 1.004 Å, Type: nan) | β: 0.0000
+Epoch [47/160] | Train Loss: nan (Rec: nan, Coord: 1.003 Å, Type: nan) | β: 0.0000
+Epoch [48/160] | Train Loss: nan (Rec: nan, Coord: 1.003 Å, Type: nan) | β: 0.0000
+Epoch [49/160] | Train Loss: nan (Rec: nan, Coord: 1.002 Å, Type: nan) | β: 0.0000
+Epoch [50/160] | Train Loss: nan (Rec: nan, Coord: 1.003 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.025 Å, Type: nan) | Unique: 763/2030
+Epoch [51/160] | Train Loss: nan (Rec: nan, Coord: 1.002 Å, Type: nan) | β: 0.0000
+Epoch [52/160] | Train Loss: nan (Rec: nan, Coord: 1.002 Å, Type: nan) | β: 0.0000
+Epoch [53/160] | Train Loss: nan (Rec: nan, Coord: 1.001 Å, Type: nan) | β: 0.0000
+Epoch [54/160] | Train Loss: nan (Rec: nan, Coord: 1.000 Å, Type: nan) | β: 0.0000
+Epoch [55/160] | Train Loss: nan (Rec: nan, Coord: 1.000 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.023 Å, Type: nan) | Unique: 787/2030
+Epoch [56/160] | Train Loss: nan (Rec: nan, Coord: 0.999 Å, Type: nan) | β: 0.0000
+Epoch [57/160] | Train Loss: nan (Rec: nan, Coord: 1.000 Å, Type: nan) | β: 0.0000
+Epoch [58/160] | Train Loss: nan (Rec: nan, Coord: 0.999 Å, Type: nan) | β: 0.0000
+Epoch [59/160] | Train Loss: nan (Rec: nan, Coord: 0.999 Å, Type: nan) | β: 0.0000
+Epoch [60/160] | Train Loss: nan (Rec: nan, Coord: 0.998 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.028 Å, Type: nan) | Unique: 814/2030
+Epoch [61/160] | Train Loss: nan (Rec: nan, Coord: 0.998 Å, Type: nan) | β: 0.0000
+Epoch [62/160] | Train Loss: nan (Rec: nan, Coord: 0.998 Å, Type: nan) | β: 0.0000
+Epoch [63/160] | Train Loss: nan (Rec: nan, Coord: 0.999 Å, Type: nan) | β: 0.0000
+Epoch [64/160] | Train Loss: nan (Rec: nan, Coord: 0.997 Å, Type: nan) | β: 0.0000
+Epoch [65/160] | Train Loss: nan (Rec: nan, Coord: 0.997 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.026 Å, Type: nan) | Unique: 835/2030
+Epoch [66/160] | Train Loss: nan (Rec: nan, Coord: 0.995 Å, Type: nan) | β: 0.0000
+Epoch [67/160] | Train Loss: nan (Rec: nan, Coord: 0.995 Å, Type: nan) | β: 0.0000
+Epoch [68/160] | Train Loss: nan (Rec: nan, Coord: 0.995 Å, Type: nan) | β: 0.0000
+Epoch [69/160] | Train Loss: nan (Rec: nan, Coord: 0.995 Å, Type: nan) | β: 0.0000
+Epoch [70/160] | Train Loss: nan (Rec: nan, Coord: 0.994 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.027 Å, Type: nan) | Unique: 840/2030
+Epoch [71/160] | Train Loss: nan (Rec: nan, Coord: 0.994 Å, Type: nan) | β: 0.0000
+Epoch [72/160] | Train Loss: nan (Rec: nan, Coord: 0.993 Å, Type: nan) | β: 0.0000
+Epoch [73/160] | Train Loss: nan (Rec: nan, Coord: 0.994 Å, Type: nan) | β: 0.0000
+Epoch [74/160] | Train Loss: nan (Rec: nan, Coord: 0.994 Å, Type: nan) | β: 0.0000
+Epoch [75/160] | Train Loss: nan (Rec: nan, Coord: 0.993 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.028 Å, Type: nan) | Unique: 869/2030
+Epoch [76/160] | Train Loss: nan (Rec: nan, Coord: 0.993 Å, Type: nan) | β: 0.0000
+Epoch [77/160] | Train Loss: nan (Rec: nan, Coord: 0.993 Å, Type: nan) | β: 0.0000
+Epoch [78/160] | Train Loss: nan (Rec: nan, Coord: 0.992 Å, Type: nan) | β: 0.0000
+Epoch [79/160] | Train Loss: nan (Rec: nan, Coord: 0.992 Å, Type: nan) | β: 0.0000
+Epoch [80/160] | Train Loss: nan (Rec: nan, Coord: 0.992 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.027 Å, Type: nan) | Unique: 863/2030
+Epoch [81/160] | Train Loss: nan (Rec: nan, Coord: 0.991 Å, Type: nan) | β: 0.0000
+Epoch [82/160] | Train Loss: nan (Rec: nan, Coord: 0.991 Å, Type: nan) | β: 0.0000
+Epoch [83/160] | Train Loss: nan (Rec: nan, Coord: 0.989 Å, Type: nan) | β: 0.0000
+Epoch [84/160] | Train Loss: nan (Rec: nan, Coord: 0.989 Å, Type: nan) | β: 0.0000
+Epoch [85/160] | Train Loss: nan (Rec: nan, Coord: 0.988 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.027 Å, Type: nan) | Unique: 877/2030
+Epoch [86/160] | Train Loss: nan (Rec: nan, Coord: 0.989 Å, Type: nan) | β: 0.0000
+Epoch [87/160] | Train Loss: nan (Rec: nan, Coord: 0.987 Å, Type: nan) | β: 0.0000
+Epoch [88/160] | Train Loss: nan (Rec: nan, Coord: 0.989 Å, Type: nan) | β: 0.0000
+Epoch [89/160] | Train Loss: nan (Rec: nan, Coord: 0.988 Å, Type: nan) | β: 0.0000
+Epoch [90/160] | Train Loss: nan (Rec: nan, Coord: 0.987 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.028 Å, Type: nan) | Unique: 908/2030
+Epoch [91/160] | Train Loss: nan (Rec: nan, Coord: 0.988 Å, Type: nan) | β: 0.0000
+Epoch [92/160] | Train Loss: nan (Rec: nan, Coord: 0.986 Å, Type: nan) | β: 0.0000
+Epoch [93/160] | Train Loss: nan (Rec: nan, Coord: 0.987 Å, Type: nan) | β: 0.0000
+Epoch [94/160] | Train Loss: nan (Rec: nan, Coord: 0.986 Å, Type: nan) | β: 0.0000
+Epoch [95/160] | Train Loss: nan (Rec: nan, Coord: 0.986 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.029 Å, Type: nan) | Unique: 918/2030
+Epoch [96/160] | Train Loss: nan (Rec: nan, Coord: 0.986 Å, Type: nan) | β: 0.0000
+Epoch [97/160] | Train Loss: nan (Rec: nan, Coord: 0.985 Å, Type: nan) | β: 0.0000
+Epoch [98/160] | Train Loss: nan (Rec: nan, Coord: 0.985 Å, Type: nan) | β: 0.0000
+Epoch [99/160] | Train Loss: nan (Rec: nan, Coord: 0.984 Å, Type: nan) | β: 0.0000
+Epoch [100/160] | Train Loss: nan (Rec: nan, Coord: 0.984 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.028 Å, Type: nan) | Unique: 932/2030
+Epoch [101/160] | Train Loss: nan (Rec: nan, Coord: 0.985 Å, Type: nan) | β: 0.0000
+Epoch [102/160] | Train Loss: nan (Rec: nan, Coord: 0.983 Å, Type: nan) | β: 0.0000
+Epoch [103/160] | Train Loss: nan (Rec: nan, Coord: 0.984 Å, Type: nan) | β: 0.0000
+Epoch [104/160] | Train Loss: nan (Rec: nan, Coord: 0.982 Å, Type: nan) | β: 0.0000
+Epoch [105/160] | Train Loss: nan (Rec: nan, Coord: 0.983 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.029 Å, Type: nan) | Unique: 946/2030
+Epoch [106/160] | Train Loss: nan (Rec: nan, Coord: 0.982 Å, Type: nan) | β: 0.0000
+Epoch [107/160] | Train Loss: nan (Rec: nan, Coord: 0.981 Å, Type: nan) | β: 0.0000
+Epoch [108/160] | Train Loss: nan (Rec: nan, Coord: 0.980 Å, Type: nan) | β: 0.0000
+Epoch [109/160] | Train Loss: nan (Rec: nan, Coord: 0.980 Å, Type: nan) | β: 0.0000
+Epoch [110/160] | Train Loss: nan (Rec: nan, Coord: 0.979 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.030 Å, Type: nan) | Unique: 938/2030
+Epoch [111/160] | Train Loss: nan (Rec: nan, Coord: 0.979 Å, Type: nan) | β: 0.0000
+Epoch [112/160] | Train Loss: nan (Rec: nan, Coord: 0.979 Å, Type: nan) | β: 0.0000
+Epoch [113/160] | Train Loss: nan (Rec: nan, Coord: 0.980 Å, Type: nan) | β: 0.0000
+Epoch [114/160] | Train Loss: nan (Rec: nan, Coord: 0.979 Å, Type: nan) | β: 0.0000
+Epoch [115/160] | Train Loss: nan (Rec: nan, Coord: 0.978 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.031 Å, Type: nan) | Unique: 946/2030
+Epoch [116/160] | Train Loss: nan (Rec: nan, Coord: 0.979 Å, Type: nan) | β: 0.0000
+Epoch [117/160] | Train Loss: nan (Rec: nan, Coord: 0.978 Å, Type: nan) | β: 0.0000
+Epoch [118/160] | Train Loss: nan (Rec: nan, Coord: 0.978 Å, Type: nan) | β: 0.0000
+Epoch [119/160] | Train Loss: nan (Rec: nan, Coord: 0.977 Å, Type: nan) | β: 0.0000
+Epoch [120/160] | Train Loss: nan (Rec: nan, Coord: 0.978 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.031 Å, Type: nan) | Unique: 967/2030
+Epoch [121/160] | Train Loss: nan (Rec: nan, Coord: 0.977 Å, Type: nan) | β: 0.0000
+Epoch [122/160] | Train Loss: nan (Rec: nan, Coord: 0.976 Å, Type: nan) | β: 0.0000
+Epoch [123/160] | Train Loss: nan (Rec: nan, Coord: 0.977 Å, Type: nan) | β: 0.0000
+Epoch [124/160] | Train Loss: nan (Rec: nan, Coord: 0.975 Å, Type: nan) | β: 0.0000
+Epoch [125/160] | Train Loss: nan (Rec: nan, Coord: 0.975 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.029 Å, Type: nan) | Unique: 953/2030
+Epoch [126/160] | Train Loss: nan (Rec: nan, Coord: 0.974 Å, Type: nan) | β: 0.0000
+Epoch [127/160] | Train Loss: nan (Rec: nan, Coord: 0.974 Å, Type: nan) | β: 0.0000
+Epoch [128/160] | Train Loss: nan (Rec: nan, Coord: 0.975 Å, Type: nan) | β: 0.0000
+Epoch [129/160] | Train Loss: nan (Rec: nan, Coord: 0.973 Å, Type: nan) | β: 0.0000
+Epoch [130/160] | Train Loss: nan (Rec: nan, Coord: 0.974 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.029 Å, Type: nan) | Unique: 974/2030
+Epoch [131/160] | Train Loss: nan (Rec: nan, Coord: 0.973 Å, Type: nan) | β: 0.0000
+Epoch [132/160] | Train Loss: nan (Rec: nan, Coord: 0.973 Å, Type: nan) | β: 0.0000
+Epoch [133/160] | Train Loss: nan (Rec: nan, Coord: 0.973 Å, Type: nan) | β: 0.0000
+Epoch [134/160] | Train Loss: nan (Rec: nan, Coord: 0.971 Å, Type: nan) | β: 0.0000
+Epoch [135/160] | Train Loss: nan (Rec: nan, Coord: 0.970 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.031 Å, Type: nan) | Unique: 986/2030
+Epoch [136/160] | Train Loss: nan (Rec: nan, Coord: 0.972 Å, Type: nan) | β: 0.0000
+Epoch [137/160] | Train Loss: nan (Rec: nan, Coord: 0.971 Å, Type: nan) | β: 0.0000
+Epoch [138/160] | Train Loss: nan (Rec: nan, Coord: 0.970 Å, Type: nan) | β: 0.0000
+Epoch [139/160] | Train Loss: nan (Rec: nan, Coord: 0.970 Å, Type: nan) | β: 0.0000
+Epoch [140/160] | Train Loss: nan (Rec: nan, Coord: 0.969 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.030 Å, Type: nan) | Unique: 977/2030
+Epoch [141/160] | Train Loss: nan (Rec: nan, Coord: 0.970 Å, Type: nan) | β: 0.0000
+Epoch [142/160] | Train Loss: nan (Rec: nan, Coord: 0.969 Å, Type: nan) | β: 0.0000
+Epoch [143/160] | Train Loss: nan (Rec: nan, Coord: 0.968 Å, Type: nan) | β: 0.0000
+Epoch [144/160] | Train Loss: nan (Rec: nan, Coord: 0.966 Å, Type: nan) | β: 0.0000
+Epoch [145/160] | Train Loss: nan (Rec: nan, Coord: 0.967 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.032 Å, Type: nan) | Unique: 986/2030
+Epoch [146/160] | Train Loss: nan (Rec: nan, Coord: 0.969 Å, Type: nan) | β: 0.0000
+Epoch [147/160] | Train Loss: nan (Rec: nan, Coord: 0.966 Å, Type: nan) | β: 0.0000
+Epoch [148/160] | Train Loss: nan (Rec: nan, Coord: 0.963 Å, Type: nan) | β: 0.0000
+Epoch [149/160] | Train Loss: nan (Rec: nan, Coord: 0.966 Å, Type: nan) | β: 0.0000
+Epoch [150/160] | Train Loss: nan (Rec: nan, Coord: 0.967 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.034 Å, Type: nan) | Unique: 1005/2030
+Epoch [151/160] | Train Loss: nan (Rec: nan, Coord: 0.965 Å, Type: nan) | β: 0.0000
+Epoch [152/160] | Train Loss: nan (Rec: nan, Coord: 0.964 Å, Type: nan) | β: 0.0000
+Epoch [153/160] | Train Loss: nan (Rec: nan, Coord: 0.966 Å, Type: nan) | β: 0.0000
+Epoch [154/160] | Train Loss: nan (Rec: nan, Coord: 0.965 Å, Type: nan) | β: 0.0000
+Epoch [155/160] | Train Loss: nan (Rec: nan, Coord: 0.963 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.033 Å, Type: nan) | Unique: 995/2030
+Epoch [156/160] | Train Loss: nan (Rec: nan, Coord: 0.964 Å, Type: nan) | β: 0.0000
+Epoch [157/160] | Train Loss: nan (Rec: nan, Coord: 0.964 Å, Type: nan) | β: 0.0000
+Epoch [158/160] | Train Loss: nan (Rec: nan, Coord: 0.962 Å, Type: nan) | β: 0.0000
+Epoch [159/160] | Train Loss: nan (Rec: nan, Coord: 0.963 Å, Type: nan) | β: 0.0000
+Epoch [160/160] | Train Loss: nan (Rec: nan, Coord: 0.961 Å, Type: nan) | β: 0.0000 || Test Rec: nan (Coord: 1.032 Å, Type: nan) | Unique: 1008/2030
