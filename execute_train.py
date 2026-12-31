@@ -60,7 +60,7 @@ test_dataset = CIFDataset(test_df, cif_col="cif", radius=5.0, max_num_nbr=12, ma
 train_dataloader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, collate_fn=collate_vae_batch)
 test_dataloader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False, collate_fn=collate_vae_batch)
 
-vocab = ELEMENT_VOCABS["mp_20"]  # or "carbon_24", "mp_20", or custom list[int]
+vocab = ELEMENT_VOCABS["carbon_24"]  # or "carbon_24", "mp_20", or custom list[int]
 num_elements = len(vocab) + 1      # +1 for padding index 0
 
 encoder = MaterialBinaryVAEEncoder(

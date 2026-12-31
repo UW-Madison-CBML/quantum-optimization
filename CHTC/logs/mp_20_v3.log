@@ -52,3 +52,31 @@
 	1430  -  MemoryUsage of job (MB)
 	1464864  -  ResidentSetSize of job (KB)
 ...
+006 (10385656.000.000) 2026-12-30 15:54:07 Image size of job updated: 1432
+	1432  -  MemoryUsage of job (MB)
+	1467032  -  ResidentSetSize of job (KB)
+...
+040 (10385656.000.000) 2026-12-30 15:54:07 Started transferring output files
+...
+040 (10385656.000.000) 2026-12-30 15:54:08 Finished transferring output files
+...
+005 (10385656.000.000) 2026-12-30 15:54:08 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 01:49:26, Sys 0 00:00:10  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 01:49:26, Sys 0 00:00:10  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	516472909  -  Run Bytes Sent By Job
+	70921312  -  Run Bytes Received By Job
+	516472909  -  Total Bytes Sent By Job
+	70921312  -  Total Bytes Received By Job
+	Partitionable Resources :     Usage  Request Allocated Assigned
+	   Cpus                 :      0           4         4 
+	   Disk (KB)            : 573944    20971520  20971520 
+	   GPUs                 :      0.25        1         1 "GPU-5ce66687"
+	   GpusMemory (MB)      :   1359                       
+	   IoHeavy              :                            0 
+	   Memory (MB)          :   1432       16384     16384 
+	   TimeExecute (s)      :   6729                       
+	   TimeSlotBusy (s)     :   6731                       
+...
